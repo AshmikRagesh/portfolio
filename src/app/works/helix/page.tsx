@@ -334,32 +334,12 @@ const ROLLOUT = [
   },
 ];
 
-// The rollout in phases. `helix` is an illustrative count of each phase's 4 new tickets designed in Helix
+// The rollout in phases. Each title breaks at its "\n", so all four read as two lines. `helix` is an illustrative count of each phase's 4 new tickets designed in Helix
 const PHASES = [
-  {
-    when: "Jun – Jul",
-    title: "Foundations first",
-    detail: "Most new tickets still start in Figma.",
-    helix: 1,
-  },
-  {
-    when: "Jul – Aug",
-    title: "Components move across",
-    detail: "More tickets start in Helix as components arrive.",
-    helix: 2,
-  },
-  {
-    when: "August",
-    title: "Every ticket in Helix",
-    detail: "Figma drops out for new tickets.",
-    helix: 3,
-  },
-  {
-    when: "Now",
-    title: "Still growing",
-    detail: "The system grows with each ticket.",
-    helix: 4,
-  },
+  { when: "Jun – Jul", title: "Foundations\nfirst", helix: 1 },
+  { when: "Jul – Aug", title: "Components\nmove across", helix: 2 },
+  { when: "August", title: "Figma stops\nfor new tickets", helix: 3 },
+  { when: "Now", title: "Every ticket\nin Helix", helix: 4 },
 ];
 
 function Approach() {
@@ -397,13 +377,6 @@ const THREAD: ThreadItem[] = [
   { kind: "event", icon: "merged", who: "designer", name: "Designer", text: "merged commit 4f2a9c1 into main" },
 ];
 
-const CHANGE_PATH = [
-  { title: "Needed", text: "A ticket calls for a new component or a fix" },
-  { title: "Built", text: "Made in Helix and sent as a pull request" },
-  { title: "Reviewed", text: "Developers approve it or ask for changes" },
-  { title: "Merged", text: "Ready for every designer on that brand" },
-];
-
 function Output() {
   return (
     <Chapter id="output" num={5} title="Who keeps it right">
@@ -421,7 +394,7 @@ function Output() {
         <p>
           <Highlight>It&apos;s a shared system, with shared ownership.</Highlight>
         </p>
-        <ReviewThread title="feat(modal): add the Modal component" number={482} branch="feat/modal" items={THREAD} steps={CHANGE_PATH} />
+        <ReviewThread title="feat(modal): add the Modal component" number={482} branch="feat/modal" items={THREAD} />
       </Copy>
     </Chapter>
   );
