@@ -170,8 +170,8 @@ html[data-leaving] .page-enter {
 }
 
 /* ── Work card reveals ───────────────────────────────────────────────────────────
-   NDA works: the rubber stamp presses down the first time the card is hovered or
-   focused — on scroll-in for touch screens — and then stays (NdaStamp sets
+   NDA works: the rubber stamp presses down while the card is hovered or focused, and
+   lifts off after; on touch screens it stamps on scroll-in and stays (NdaStamp sets
    data-stamped on the card). Reduced motion shows the end states with no animation. */
 
 /* NDA stamp (and the case studies' Shipped stamp) — presses down once (first hover/focus), then stays */
@@ -201,6 +201,18 @@ html[data-leaving] .page-enter {
 }
 .group[data-stamped="true"] .stamp-thud {
   animation: stamp-thud 0.62s ease-out;
+}
+/* NDA work cards: with a mouse the stamp presses down on every hover or keyboard focus and
+   lifts off when the pointer leaves (touch keeps the scroll-in stamp above) */
+@media (hover: hover) {
+  .work-card:hover .nda-stamp,
+  .work-card:focus-visible .nda-stamp {
+    animation: stamp-press 0.62s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  .work-card:hover .stamp-thud,
+  .work-card:focus-visible .stamp-thud {
+    animation: stamp-thud 0.62s ease-out;
+  }
 }
 
 
@@ -378,6 +390,8 @@ html[data-leaving] .page-enter {
   .group[data-stamped="true"] .nda-stamp,
   .group[data-stamped="true"] .shipped-stamp { animation: none; opacity: 1; transform: rotate(-12deg); }
   .group[data-stamped="true"] .stamp-thud { animation: none; }
+  .work-card:hover .nda-stamp, .work-card:focus-visible .nda-stamp { animation: none; opacity: 1; transform: rotate(-12deg); }
+  .work-card:hover .stamp-thud, .work-card:focus-visible .stamp-thud { animation: none; }
   .signature path { transition: none; stroke-dashoffset: 0; }
   .gb-sheet::after { transition: none; }
   .host-breathe, .host-blink, .host-zz text, .host-sparkles path, .host-plunger, .host-dome, .host-rings path, .host-sweep, .host-glasses, .host-flick, .bella-stamp-thud { animation: none !important; }
