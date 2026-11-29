@@ -44,6 +44,8 @@ function TripMap({ trip, active, onPick, id }: { trip: Trip; active: number | nu
       marks.forEach((g) => g.setAttribute("transform", `${g.dataset.at} scale(${k})`));
     };
     if (reduced) return set(to);
+    // Already there (as on first build, zoomed out to zoomed out): nothing to animate
+    if (from.x === to.x && from.y === to.y && from.w === to.w && from.h === to.h) return;
     const start = performance.now();
     const DUR = 900;
     let raf = 0;

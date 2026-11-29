@@ -191,6 +191,13 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
   const [active, setActive] = useState<(number | null)[]>(() => TRIPS.map(() => null));
   const [photo, setPhoto] = useState<{ t: number; s: number; p: number } | null>(null);
   const reduced = useReducedMotion();
+  // The pages (maps, itineraries, photos: some 1,800 elements) are only built once the book
+  // has landed, and cleared again before it flies home. In flight only the cover shows, and
+  // building everything at the tap held up the flight's first frame and made it stutter on phones
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (phase === "open") setReady(true);
+  }, [phase]);
 
   const root = useRef<HTMLDivElement>(null);
   const leafEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -286,6 +293,9 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
   // ── The spring ──
   const run = useCallback(() => {
     cancelAnimationFrame(raf.current);
+    // While anything moves, the shading layers get their own GPU layers; at rest they don't
+    // hold ten page-sized layers for nothing
+    if (root.current) root.current.dataset.moving = "true";
     let last = performance.now();
     const step = (now: number) => {
       const dt = Math.min(0.032, (now - last) / 1000);
@@ -346,6 +356,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
       }
       if (moving) raf.current = requestAnimationFrame(step);
       else {
+        if (root.current) delete root.current.dataset.moving;
         setAtRest(true);
         closing.current = false;
         waiters.current.splice(0).forEach((f) => f());
@@ -397,8 +408,16 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
   // normal turn; resolves once every page is lying flat
   api.current = {
     closeUp: () =>
-      new Promise<void>((resolve) => {
+      new Promise<void>((settled) => {
         setPhoto(null);
+        // Once shut, only the cover flies home: clear the pages first
+        let done = false;
+        const resolve = () => {
+          if (done) return;
+          done = true;
+          setReady(false);
+          settled();
+        };
         if (turned === 0 && sim.current.a.every((a) => a === 0) && sim.current.p === 0) return resolve();
         closing.current = true;
         waiters.current.push(resolve);
@@ -565,6 +584,10 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
   const faces = useMemo(() => {
     const list: { front: ReactNode; back: ReactNode }[] = [];
     for (let i = 0; i < LEAVES; i++) {
+      if (!ready) {
+        list.push({ front: i === 0 ? <Cover /> : <Paper side="right" />, back: <Paper side="left" /> });
+        continue;
+      }
       const front = i === 0 ? <Cover /> : <Paper side="right"><TripMap trip={TRIPS[i - 1]} active={active[i - 1]} onPick={pickers[i - 1]} id={`${uid}-m${i}`} /></Paper>;
       const back =
         i < TRIPS.length ? (
@@ -577,7 +600,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
       list.push({ front, back });
     }
     return list;
-  }, [active, pickers, photoOpeners, uid]);
+  }, [active, pickers, photoOpeners, uid, ready]);
   const viewing = photo && turned === photo.t + 1 ? photo : null;
   // A photo opens over the right-hand page, or on a phone over the page in view
   const photoLeft = compact && side === "l" ? 0 : PW;
@@ -585,7 +608,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
   return (
     <div
       ref={root}
-      className="absolute top-0 select-none"
+      className="group/book absolute top-0 select-none"
       style={{ left: -PW, width: PW * 2, height: PH, perspective: 1700, touchAction: "pan-y" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -640,7 +663,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
               inert={isTurned ? true : undefined}
             >
               {f.front}
-              <div ref={(el) => { shadeEls.current[i * 2] = el; }} className={`pointer-events-none absolute inset-0 will-change-[opacity] ${i === 0 ? "rounded-[3px_10px_10px_3px]" : "rounded-r-[6px]"}`} style={{ opacity: 0, background: SHADE_FRONT }} />
+              <div ref={(el) => { shadeEls.current[i * 2] = el; }} className={`pointer-events-none absolute inset-0 group-data-[moving=true]/book:will-change-[opacity] ${i === 0 ? "rounded-[3px_10px_10px_3px]" : "rounded-r-[6px]"}`} style={{ opacity: 0, background: SHADE_FRONT }} />
             </div>
             <div
               ref={(el) => {
@@ -651,7 +674,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
               inert={!isTurned ? true : undefined}
             >
               {f.back}
-              <div ref={(el) => { shadeEls.current[i * 2 + 1] = el; }} className="pointer-events-none absolute inset-0 rounded-l-[6px] will-change-[opacity]" style={{ opacity: 0, background: SHADE_BACK }} />
+              <div ref={(el) => { shadeEls.current[i * 2 + 1] = el; }} className="pointer-events-none absolute inset-0 rounded-l-[6px] group-data-[moving=true]/book:will-change-[opacity]" style={{ opacity: 0, background: SHADE_BACK }} />
             </div>
           </div>
         );
@@ -659,11 +682,11 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
 
       {/* Shadows the turning page casts on the pages under it: above the resting pages (z 10–15)
           but below the lifted one (z 35 and up), so a page never shades itself as it lands */}
-      <div ref={castR} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-r-[6px] opacity-0 will-change-[opacity]" style={{ left: PW, width: PW, height: PH }} aria-hidden="true">
-        <div className="absolute inset-0 origin-left will-change-transform" style={{ background: "linear-gradient(to right, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
+      <div ref={castR} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-r-[6px] opacity-0 group-data-[moving=true]/book:will-change-[opacity]" style={{ left: PW, width: PW, height: PH }} aria-hidden="true">
+        <div className="absolute inset-0 origin-left group-data-[moving=true]/book:will-change-transform" style={{ background: "linear-gradient(to right, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
       </div>
-      <div ref={castL} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-l-[6px] opacity-0 will-change-[opacity]" style={{ left: 0, width: PW, height: PH }} aria-hidden="true">
-        <div className="absolute inset-0 origin-right will-change-transform" style={{ background: "linear-gradient(to left, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
+      <div ref={castL} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-l-[6px] opacity-0 group-data-[moving=true]/book:will-change-[opacity]" style={{ left: 0, width: PW, height: PH }} aria-hidden="true">
+        <div className="absolute inset-0 origin-right group-data-[moving=true]/book:will-change-transform" style={{ background: "linear-gradient(to left, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
       </div>
 
       {/* A photo, open over the right-hand page */}

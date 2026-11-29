@@ -222,6 +222,13 @@ const TURN_EASE_IN = "cubic-bezier(0.22, 1, 0.36, 1)"; // and settling, with a l
 export function FlipStage({ phase, front, back }: { phase: FocusPhase; front: ReactNode; back: ReactNode }) {
   const turned = phase === "open";
   const half = TURN_MS / 2;
+  // The back can't be seen until the turn is halfway, so it is only built once the object
+  // has landed (then kept until it closes). Building it at the tap delayed the flight's first
+  // frame, which a phone felt as a pause and a stutter
+  const [built, setBuilt] = useState(false);
+  useEffect(() => {
+    if (turned) setBuilt(true);
+  }, [turned]);
   return (
     <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: 1600 }}>
       <div
@@ -247,7 +254,7 @@ export function FlipStage({ phase, front, back }: { phase: FocusPhase; front: Re
             : `transform ${half}ms ${TURN_EASE_OUT}, opacity 1ms linear ${half}ms`,
         }}
       >
-        {back}
+        {built && back}
       </div>
     </div>
   );
