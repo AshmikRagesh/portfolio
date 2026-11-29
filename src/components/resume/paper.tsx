@@ -284,12 +284,12 @@ export function SheetNarrow() {
 export function Backdrop() {
   const vignette = (shape: string) => ({ maskImage: shape, WebkitMaskImage: shape });
   // Three stacked, masked blurs make the soft vignette on a computer. On a phone (or any
-  // touch screen) the GPU re-blurs the whole page for every layer on every frame of the
-  // fade, which made opening and closing stutter, so there it is one plain blur
+  // touch screen) a backdrop blur has to be recomputed over the whole screen on every frame
+  // of the fade, which made opening and closing stutter, so there it is a plain white wash
   const full = "max-md:hidden [@media(hover:none)]:hidden";
   return (
     <>
-      <div data-backdrop className="absolute inset-0 hidden backdrop-blur-[8px] max-md:block [@media(hover:none)]:block" style={{ background: "rgba(255,255,255,0.6)" }} />
+      <div data-backdrop className="absolute inset-0 hidden max-md:block [@media(hover:none)]:block" style={{ background: "rgba(253,252,250,0.88)" }} />
       <div data-backdrop className={`absolute inset-0 backdrop-blur-[2px] ${full}`} style={{ background: "rgba(255,255,255,0.25)" }} />
       <div data-backdrop className={`absolute inset-0 backdrop-blur-[7px] ${full}`} style={vignette("radial-gradient(ellipse 62% 72% at 50% 50%, transparent 28%, black 78%)")} />
       <div data-backdrop className={`absolute inset-0 backdrop-blur-[16px] ${full}`} style={vignette("radial-gradient(ellipse 70% 80% at 50% 50%, transparent 52%, black 100%)")} />
