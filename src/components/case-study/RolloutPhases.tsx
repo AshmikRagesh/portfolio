@@ -238,16 +238,17 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                   />
                 </span>
 
-                {/* The phase in two levels: its name (what happened) over its date (when) */}
-                <span className="flex flex-col gap-[2px]">
+                {/* The date first, so every date sits on one line under the bar whatever the
+                    titles wrap to; then the phase's name, set tight so a wrapped title reads as one */}
+                <span className="flex flex-col gap-[4px]">
+                  <span className="text-caption text-muted">{p.when}</span>
                   <span
-                    className={`text-balance text-caption font-medium transition-colors duration-300 md:text-body ${
+                    className={`text-balance text-caption font-medium transition-colors duration-300 md:text-caption-lg ${
                       reached ? "text-heading" : "text-muted group-hover:text-secondary"
                     }`}
                   >
                     {p.title}
                   </span>
-                  <span className="text-caption text-muted">{p.when}</span>
                 </span>
               </button>
             );
