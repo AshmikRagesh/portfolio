@@ -118,7 +118,7 @@ function Sticker({ flag, width, left, top, rotate, peel = false, lift = "right" 
           {f.art}
         </div>
         {/* Print grain over the whole sticker */}
-        <div className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-multiply" style={{ backgroundImage: GRAIN, backgroundSize: "32px 32px" }} />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.18]" style={{ backgroundImage: GRAIN, backgroundSize: "32px 32px" }} />
         {/* Gloss: a narrow specular streak and a broad soft sheen */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -175,7 +175,7 @@ function CoverInner() {
     <div className="absolute inset-0 overflow-hidden rounded-[3px_10px_10px_3px] bg-[#f8f6f1] text-left">
       {/* Cloth weave */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.5] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 opacity-[0.5]"
         style={{
           backgroundImage:
             "repeating-linear-gradient(0deg, rgba(30,5,37,0.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(30,5,37,0.03) 0 1px, transparent 1px 3px)",

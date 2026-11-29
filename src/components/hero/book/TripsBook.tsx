@@ -32,13 +32,16 @@ const MAX_TURN = TRIPS.length;
 const STIFF = 170;
 const DAMP = 23;
 const FLICK = 320; // degrees per second that count as a flick
+// A lifting page's shading at full lift; draw() fades it in with the lift
+const SHADE_FRONT = "linear-gradient(to left, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 22%, rgba(30,5,37,0) 55%, rgba(30,5,37,0.16) 100%)";
+const SHADE_BACK = "linear-gradient(to right, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 22%, rgba(30,5,37,0) 55%, rgba(30,5,37,0.16) 100%)";
 
 // ── Pages ─────────────────────────────────────────────────────────────────────
 function Paper({ children, side }: { children?: ReactNode; side: "left" | "right" }) {
   return (
     <div className={`absolute inset-0 overflow-hidden bg-[#fdfcfa] ${side === "left" ? "rounded-l-[6px]" : "rounded-r-[6px]"}`}>
       {/* Fine paper tooth */}
-      <div className="pointer-events-none absolute inset-0 opacity-60 mix-blend-multiply" style={{ backgroundImage: "repeating-linear-gradient(0deg, rgba(30,5,37,0.018) 0 1px, transparent 1px 2px)" }} />
+      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: "repeating-linear-gradient(0deg, rgba(30,5,37,0.018) 0 1px, transparent 1px 2px)" }} />
       {children}
       {/* The gutter: the page curving down into the spine */}
       <div
@@ -242,27 +245,27 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
       // two pages moving at once (closing) never pass through each other.
       const side = th > 90 ? 10 + i : 10 + LEAVES - i;
       el.style.zIndex = String(side + (d === i ? 40 : lift > 0.02 ? 25 : 0));
+      // Shading across the lifting page: darker towards the spine, a soft highlight along the
+      // curve. The gradient is fixed and only its opacity follows the lift: rewriting the
+      // gradient each frame repainted the whole page (cover art and all), which stuttered on phones
+      const o = lift.toFixed(3);
       const [front, back] = [shadeEls.current[i * 2], shadeEls.current[i * 2 + 1]];
-      // Shading across the lifting page: darker towards the spine, a soft highlight along the curve
-      const sh = (0.16 * lift).toFixed(3);
-      const hi = (0.14 * lift).toFixed(3);
-      if (front) front.style.background = `linear-gradient(to left, rgba(255,255,255,${hi}) 0%, rgba(255,255,255,0) 22%, rgba(30,5,37,0) 55%, rgba(30,5,37,${sh}) 100%)`;
-      if (back) back.style.background = `linear-gradient(to right, rgba(255,255,255,${hi}) 0%, rgba(255,255,255,0) 22%, rgba(30,5,37,0) 55%, rgba(30,5,37,${sh}) 100%)`;
+      if (front) front.style.opacity = o;
+      if (back) back.style.opacity = o;
     }
     // The lifted page's shadow on whichever page it's over
     const th = lead >= 0 ? a[lead] : 0;
     const proj = Math.cos((th * Math.PI) / 180); // where its edge is, -1 left … 1 right
-    const strength = (0.2 * leadLift).toFixed(3);
-    if (castR.current) {
-      const on = lead >= 0 && proj > 0;
-      castR.current.style.opacity = on ? "1" : "0";
-      if (on) castR.current.style.background = `linear-gradient(to right, rgba(30,5,37,${strength}) 0%, rgba(30,5,37,${(0.6 * Number(strength)).toFixed(3)}) ${(proj * 100).toFixed(1)}%, rgba(30,5,37,0) ${Math.min(100, proj * 100 + 12).toFixed(1)}%)`;
-    }
-    if (castL.current) {
-      const on = lead >= 0 && proj < 0;
-      castL.current.style.opacity = on ? "1" : "0";
-      if (on) castL.current.style.background = `linear-gradient(to left, rgba(30,5,37,${strength}) 0%, rgba(30,5,37,${(0.6 * Number(strength)).toFixed(3)}) ${(-proj * 100).toFixed(1)}%, rgba(30,5,37,0) ${Math.min(100, -proj * 100 + 12).toFixed(1)}%)`;
-    }
+    // A fixed gradient, stretched out to the page's edge and faded with the lift, so the
+    // GPU moves it without repainting anything
+    const cast = (el: HTMLDivElement | null, on: boolean, reach: number) => {
+      if (!el) return;
+      el.style.opacity = on ? leadLift.toFixed(3) : "0";
+      const inner = el.firstElementChild as HTMLElement | null;
+      if (on && inner) inner.style.transform = `scaleX(${Math.min(1, reach + 0.12).toFixed(4)})`;
+    };
+    cast(castR.current, lead >= 0 && proj > 0, proj);
+    cast(castL.current, lead >= 0 && proj < 0, -proj);
     // Closed, the cover sits in the middle; as it opens the whole book slides over so the spread is centred
     const open = (1 - Math.cos((a[0] * Math.PI) / 180)) / 2;
     const shift = compactRef.current ? sim.current.p : open * PW * 0.5;
@@ -637,7 +640,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
               inert={isTurned ? true : undefined}
             >
               {f.front}
-              <div ref={(el) => { shadeEls.current[i * 2] = el; }} className={`pointer-events-none absolute inset-0 ${i === 0 ? "rounded-[3px_10px_10px_3px]" : "rounded-r-[6px]"}`} />
+              <div ref={(el) => { shadeEls.current[i * 2] = el; }} className={`pointer-events-none absolute inset-0 will-change-[opacity] ${i === 0 ? "rounded-[3px_10px_10px_3px]" : "rounded-r-[6px]"}`} style={{ opacity: 0, background: SHADE_FRONT }} />
             </div>
             <div
               ref={(el) => {
@@ -648,7 +651,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
               inert={!isTurned ? true : undefined}
             >
               {f.back}
-              <div ref={(el) => { shadeEls.current[i * 2 + 1] = el; }} className="pointer-events-none absolute inset-0 rounded-l-[6px]" />
+              <div ref={(el) => { shadeEls.current[i * 2 + 1] = el; }} className="pointer-events-none absolute inset-0 rounded-l-[6px] will-change-[opacity]" style={{ opacity: 0, background: SHADE_BACK }} />
             </div>
           </div>
         );
@@ -656,8 +659,12 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
 
       {/* Shadows the turning page casts on the pages under it: above the resting pages (z 10–15)
           but below the lifted one (z 35 and up), so a page never shades itself as it lands */}
-      <div ref={castR} className="pointer-events-none absolute top-0 z-[30] rounded-r-[6px] opacity-0" style={{ left: PW, width: PW, height: PH }} aria-hidden="true" />
-      <div ref={castL} className="pointer-events-none absolute top-0 z-[30] rounded-l-[6px] opacity-0" style={{ left: 0, width: PW, height: PH }} aria-hidden="true" />
+      <div ref={castR} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-r-[6px] opacity-0 will-change-[opacity]" style={{ left: PW, width: PW, height: PH }} aria-hidden="true">
+        <div className="absolute inset-0 origin-left will-change-transform" style={{ background: "linear-gradient(to right, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
+      </div>
+      <div ref={castL} className="pointer-events-none absolute top-0 z-[30] overflow-hidden rounded-l-[6px] opacity-0 will-change-[opacity]" style={{ left: 0, width: PW, height: PH }} aria-hidden="true">
+        <div className="absolute inset-0 origin-right will-change-transform" style={{ background: "linear-gradient(to left, rgba(30,5,37,0.2) 0%, rgba(30,5,37,0.12) 89%, rgba(30,5,37,0) 100%)" }} />
+      </div>
 
       {/* A photo, open over the right-hand page */}
       {viewing && (

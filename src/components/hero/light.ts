@@ -28,13 +28,25 @@ export function useCursorLight(
     let leanNow = { x: 0, y: 0 };
     let raf = 0;
 
+    // Only touch the SVG when the light has actually moved: every change re-renders the
+    // lighting filters, so an idle pointer shouldn't cost a filter pass each frame
+    let drawn = "";
+    let leaned = "";
     const set = () => {
-      lights.forEach((l) => {
-        l.setAttribute("x", now.x.toFixed(1));
-        l.setAttribute("y", now.y.toFixed(1));
-      });
+      const xy = `${now.x.toFixed(1)} ${now.y.toFixed(1)}`;
+      if (xy !== drawn) {
+        drawn = xy;
+        lights.forEach((l) => {
+          l.setAttribute("x", now.x.toFixed(1));
+          l.setAttribute("y", now.y.toFixed(1));
+        });
+      }
       if (tilt?.current) {
-        tilt.current.style.transform = `perspective(600px) rotateX(${(-leanNow.y * tiltDeg).toFixed(2)}deg) rotateY(${(leanNow.x * tiltDeg).toFixed(2)}deg)`;
+        const t = `perspective(600px) rotateX(${(-leanNow.y * tiltDeg).toFixed(2)}deg) rotateY(${(leanNow.x * tiltDeg).toFixed(2)}deg)`;
+        if (t !== leaned) {
+          leaned = t;
+          tilt.current.style.transform = t;
+        }
       }
     };
     set();
