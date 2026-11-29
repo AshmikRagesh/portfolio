@@ -7,22 +7,20 @@ import { pitchFor } from "@/lib/sound/ui";
 /**
  * A rollout told in a few steps, all in Geist. One column per phase: a lane that holds the
  * new tickets from that phase, as small cards (white for Figma, grape for Helix), then a
- * segment of the progress bar, then the phase's date and name. A story for the current
- * phase sits underneath.
+ * segment of the progress bar, then the phase's date and name.
  * Lanes fill left to right as the rollout moves on, so the board is only full on the last
  * phase, and the grape rises column by column as Figma gives way to Helix.
  * When it scrolls into view it rises in and plays through every phase once on its own, the
  * current segment filling like a timer; clicking a column (or the arrow keys) takes over.
  * A phase's tickets drop into its lane from the bottom up, one after another, landing with
- * a small squash and settle; stepping back lifts them out again, and the story slides in
- * from the side it's heading to. The current lane lifts a touch; hovering a lane lifts its
+ * a small squash and settle; stepping back lifts them out again. The current lane lifts a touch; hovering a lane lifts its
  * tickets in a wave, or lights the slots of one not reached yet. On the last phase the top
  * ticket keeps writing itself, since the rollout is still going. With reduced motion it
  * opens on the last phase and simply switches.
  * The tickets are illustrative: `helix` is how many of a phase's `perPhase` tickets were
  * designed in Helix.
  */
-type Phase = { when: string; title: string; detail: string; helix: number };
+type Phase = { when: string; title: string; helix: number };
 
 const DWELL = 3000;
 const EASE = "ease-[cubic-bezier(0.2,0.7,0.2,1)]";
@@ -247,7 +245,7 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                     {p.when}
                   </span>
                   <span
-                    className={`hidden text-[14px] font-medium leading-[20px] transition-colors duration-300 md:block ${
+                    className={`text-balance text-[12px] font-medium leading-[16px] transition-colors duration-300 md:text-[14px] md:leading-[20px] ${
                       reached ? "text-heading" : "text-muted group-hover:text-secondary"
                     }`}
                   >
@@ -260,39 +258,8 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
         </div>
       </div>
 
-      {/* The story; every phase shares one cell, so the height never jumps */}
-      <div {...rise(260)}>
-        <div className="mt-[24px] grid overflow-hidden border-t border-line-soft pt-[24px]">
-          {phases.map((p, i) => {
-            const on = i === active;
-            const side = i < active ? "-translate-x-[24px]" : "translate-x-[24px]";
-            const part = (delay: string) =>
-              `transition-[opacity,transform] duration-[500ms] ${EASE} motion-reduce:transition-none ${
-                on ? `translate-x-0 opacity-100 ${delay}` : `opacity-0 ${side}`
-              }`;
-            return (
-              <div
-                key={p.title}
-                aria-hidden={!on}
-                className={`col-start-1 row-start-1 flex flex-col ${on ? "" : "pointer-events-none"}`}
-              >
-                <span className={`text-[12px] font-medium uppercase leading-[16px] tracking-[0.5px] text-grape ${part("delay-[100ms]")}`}>
-                  Step {i + 1} of {phases.length} · {p.when}
-                </span>
-                <span className={`mt-[8px] text-[18px] font-medium leading-[26px] text-heading ${part("delay-[150ms]")}`}>
-                  {p.title}
-                </span>
-                <span className={`mt-[4px] text-[14px] leading-[22px] text-secondary md:text-[16px] md:leading-[26px] ${part("delay-[220ms]")}`}>
-                  {p.detail}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
       <p aria-live="polite" className="sr-only">
-        {`${phases[active].when}: ${phases[active].title}. ${phases[active].detail}`}
+        {`${phases[active].when}: ${phases[active].title}`}
       </p>
     </div>
   );
