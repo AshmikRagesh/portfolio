@@ -13,8 +13,7 @@ import { useEffect, useRef, useState } from "react";
  * When it scrolls into view it plays once. Each comment's header first reads "is typing…",
  * then the message types out with a human rhythm (uneven gaps between characters, longer
  * pauses after punctuation) and a caret. Events fade in after the comment before them, and
- * the timeline line grows down to each item as it appears. Under the thread, the path a change
- * takes (a segmented bar, one solid segment per step) fills in step with it.
+ * the timeline line grows down to each item as it appears.
  * Best practice for typed text: every message keeps its full text in the layout (invisible)
  * with the typed part laid over it, so nothing shifts while it types; the animated text is
  * hidden from screen readers, which read the full message; and with reduced motion the
@@ -90,21 +89,16 @@ function Avatar({ who, size }: { who: Who; size: 32 }) {
   );
 }
 
-// The bar's segments, light grape to Blackcurrant (solid, no gradient)
-const STEP_TONE = ["bg-grape-light", "bg-grape/40", "bg-grape", "bg-primary"];
-
 export default function ReviewThread({
   title,
   number,
   branch,
   items,
-  steps,
 }: {
   title: string;
   number: number;
   branch: string;
   items: ThreadItem[];
-  steps: { title: string; text: string }[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1); // the item playing (-1: not started)
@@ -159,11 +153,6 @@ export default function ReviewThread({
   // The label flips to Merged once the merge event has shown
   const mergeAt = items.findIndex((it) => it.kind === "event" && it.icon === "merged");
   const merged = mergeAt >= 0 && active >= mergeAt;
-  // The bar fills as the thread plays: needed when it starts, built once the designer's
-  // comment is in, reviewed at the approval, merged at the merge
-  const approveAt = items.findIndex((it) => it.kind === "event" && it.icon === "approved");
-  const litAt = [0, 1, approveAt, mergeAt];
-  const lit = (step: number) => active >= (litAt[step] ?? items.length);
 
   return (
     <div ref={ref} className={`mt-[40px] font-geist ${GH.text}`}>
@@ -316,28 +305,6 @@ export default function ReviewThread({
         })}
       </ol>
 
-      {/* The path a change takes, filling in step with the thread */}
-      <ol className="m-0 mt-[64px] grid list-none grid-cols-1 gap-[16px] p-0 md:mt-[80px] md:grid-cols-4 md:gap-[8px]">
-        {steps.map((step, i) => (
-          <li key={step.title} className="flex gap-[16px] md:flex-col">
-            <span aria-hidden="true" className="relative w-[4px] shrink-0 overflow-hidden rounded-full bg-[#d0d7de]/50 md:h-[8px] md:w-full">
-              <span
-                className={`absolute inset-0 rounded-full transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
-                  STEP_TONE[i % STEP_TONE.length]
-                } origin-top md:origin-left ${lit(i) ? "scale-100" : "scale-y-0 md:scale-x-0 md:scale-y-100"}`}
-              />
-            </span>
-            <div className="flex flex-col gap-[4px]">
-              <span
-                className={`text-[16px] font-medium leading-[24px] transition-colors duration-[400ms] ${lit(i) ? GH.text : GH.muted}`}
-              >
-                {step.title}
-              </span>
-              <span className={`text-[14px] leading-[22px] ${GH.muted}`}>{step.text}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
