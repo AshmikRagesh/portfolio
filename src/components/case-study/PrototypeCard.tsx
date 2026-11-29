@@ -182,34 +182,70 @@ export default function PrototypeCard({
   const close = useCallback(() => setOpen(false), []);
   const show = () => setOpen(true);
 
-  // The spotlight: the label appears and the rest of the page blurs and dims the first time the
-  // card scrolls well into view (most of it on screen). After that first pass it comes on only
-  // while the card is hovered or keyboard-focused. At rest the card shows only the prototype.
+  // The spotlight: the label appears and the rest of the page dims the first time the reader
+  // stops on the card (most of it on screen for a moment). After that first time it comes on
+  // only while the card is hovered or keyboard-focused. At rest the card shows only the prototype.
+  // Scrolling past doesn't trigger it: it used to switch on at the threshold and off again a
+  // moment later, a dark flicker that also used up the one showing
   const ref = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
-  const firstDone = useRef(false);   // the scroll-in spotlight has played once
-  const seenNow = useRef(false);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const IN = 0.7; // on once this much is on screen…
+    const OUT = 0.4; // …and off only below this, so a small scroll back doesn't toggle it
+    const STILL = 250; // ms without scrolling: the reader has stopped on it
+    let ratio = 0;
+    let showing = false;
+    let done = false;
+    let wait = 0;
+    // Shown only once scrolling has come to rest with the card in view, so scrolling past at
+    // any speed never sets it off
+    const settle = () => {
+      window.clearTimeout(wait);
+      if (done || showing) return;
+      wait = window.setTimeout(() => {
+        if (done || showing || ratio < IN) return;
+        showing = true;
+        setSeen(true);
+      }, STILL);
+    };
     const io = new IntersectionObserver(
       ([e]) => {
-        const inView = e.intersectionRatio >= 0.7;
-        if (firstDone.current) return;
-        if (!inView && seenNow.current) firstDone.current = true;   // scrolled away after the first spotlight
-        seenNow.current = inView;
-        setSeen(inView && !firstDone.current);
+        ratio = e.intersectionRatio;
+        if (done) return;
+        if (!showing) settle();
+        else if (ratio < OUT) {
+          showing = false;
+          done = true;
+          setSeen(false);
+          window.removeEventListener("scroll", settle);
+          io.disconnect();
+        }
       },
-      { threshold: [0, 0.7, 1] },
+      { threshold: [0, OUT, IN, 1] },
     );
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", settle, { passive: true });
+    return () => {
+      window.clearTimeout(wait);
+      window.removeEventListener("scroll", settle);
+      io.disconnect();
+    };
   }, []);
 
   const on = (seen || hover || focus) && !open;
+  // The card stays lifted above the page until the dimmed layer has faded out, so nothing
+  // reorders under the fade
+  const [lifted, setLifted] = useState(false);
+  useEffect(() => {
+    if (on) return setLifted(true);
+    const t = window.setTimeout(() => setLifted(false), 500);
+    return () => window.clearTimeout(t);
+  }, [on]);
 
   // The site's floating chrome (navbar, section pill) fades out while the spotlight is on, so
   // nothing bright sits over the dimmed page. Animated directly, so their own transitions are
@@ -242,7 +278,7 @@ export default function PrototypeCard({
   );
 
   return (
-    <figure ref={ref} data-on={on} className="group/proto relative m-0 flex min-w-0 flex-col data-[on=true]:z-[60]">
+    <figure ref={ref} data-on={on} data-lifted={lifted} className="group/proto relative m-0 flex min-w-0 flex-col data-[lifted=true]:z-[60]">
       <span
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-[#12020f]/80 opacity-0 backdrop-blur-[6px] transition-opacity duration-500 ease-out motion-reduce:transition-none group-data-[on=true]/proto:opacity-100"
@@ -260,8 +296,11 @@ export default function PrototypeCard({
       </div>
 
       <div
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
+        // Hover counts only when the mouse itself moves over the card: when the page scrolls
+        // the card under a still pointer the browser reports an enter too, and the spotlight
+        // flashed on and off as the card scrolled by
+        onPointerMove={(e) => e.pointerType === "mouse" && (e.movementX || e.movementY) && setHover(true)}
+        onPointerLeave={() => setHover(false)}
         className="cs-pair-media relative z-[1] overflow-hidden rounded-lg border border-line-soft bg-white transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none group-data-[on=true]/proto:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.45)] hover:-translate-y-[4px]"
         style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
       >
