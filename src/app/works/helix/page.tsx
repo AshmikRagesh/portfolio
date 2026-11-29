@@ -334,12 +334,12 @@ const ROLLOUT = [
   },
 ];
 
-// The rollout in phases. `helix` is an illustrative count of each phase's 4 new tickets designed in Helix
+// The rollout in phases. Each title breaks at its "\n", so all four read as two lines. `helix` is an illustrative count of each phase's 4 new tickets designed in Helix
 const PHASES = [
-  { when: "Jun – Jul", title: "Foundations first", helix: 1 },
-  { when: "Jul – Aug", title: "Components move across", helix: 2 },
-  { when: "August", title: "Figma stops for new tickets", helix: 3 },
-  { when: "Now", title: "Every ticket in Helix", helix: 4 },
+  { when: "Jun – Jul", title: "Foundations\nfirst", helix: 1 },
+  { when: "Jul – Aug", title: "Components\nmove across", helix: 2 },
+  { when: "August", title: "Figma stops\nfor new tickets", helix: 3 },
+  { when: "Now", title: "Every ticket\nin Helix", helix: 4 },
 ];
 
 function Approach() {

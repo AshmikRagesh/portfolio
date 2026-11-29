@@ -243,7 +243,7 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                 <span className="flex flex-col gap-[4px]">
                   <span className="text-caption text-muted">{p.when}</span>
                   <span
-                    className={`text-balance text-caption font-medium transition-colors duration-300 md:text-caption-lg ${
+                    className={`whitespace-pre-line text-caption font-medium transition-colors duration-300 md:text-caption-lg ${
                       reached ? "text-heading" : "text-muted group-hover:text-secondary"
                     }`}
                   >
@@ -257,7 +257,7 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
       </div>
 
       <p aria-live="polite" className="sr-only">
-        {`${phases[active].when}: ${phases[active].title}`}
+        {`${phases[active].when}: ${phases[active].title.replace("\n", " ")}`}
       </p>
     </div>
   );
