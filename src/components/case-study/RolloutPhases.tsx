@@ -6,10 +6,10 @@ import { pitchFor } from "@/lib/sound/ui";
 
 /**
  * A rollout told in a few steps, all in Geist. One column per phase: a lane that holds the
- * new tickets from that phase, as small cards (white for Figma, grape for Helix), then a
+ * new tickets from that phase, as small cards (white for Figma, dusty plum for Helix), then a
  * segment of the progress bar, then the phase's date and name.
  * Lanes fill left to right as the rollout moves on, so the board is only full on the last
- * phase, and the grape rises column by column as Figma gives way to Helix.
+ * phase, and the plum rises column by column as Figma gives way to Helix.
  * When it scrolls into view it rises in and plays through every phase once on its own, the
  * current segment filling like a timer; clicking a column (or the arrow keys) takes over.
  * A phase's tickets drop into its lane from the bottom up, one after another, landing with
@@ -23,6 +23,8 @@ import { pitchFor } from "@/lib/sound/ui";
 type Phase = { when: string; title: string; helix: number };
 
 const DWELL = 3000;
+// Helix's colour here: Blackcurrant lightened and greyed, quieter than grape (Ashmik's pick)
+// Used as bg-[#8c6f94]; lanes sit on a matching pale plum, #f6f3f7
 const EASE = "ease-[cubic-bezier(0.2,0.7,0.2,1)]";
 
 // Line lengths, so no two tickets in a lane read the same
@@ -37,7 +39,7 @@ function Ticket({ helix, n, live, lift }: { helix: boolean; n: number; live: boo
     <span
       className={`absolute inset-0 flex items-center gap-[8px] rounded-md px-[8px] transition-transform duration-300 ease-out group-hover:-translate-y-[2px] motion-reduce:transition-none md:px-[12px] ${
         helix
-          ? "bg-grape shadow-[0_1px_2px_rgba(50,7,62,0.24)]"
+          ? "bg-[#8c6f94] shadow-[0_1px_2px_rgba(50,7,62,0.16)]"
           : "bg-white shadow-[0_1px_2px_rgba(50,7,62,0.06)] ring-1 ring-inset ring-primary/10"
       }`}
       style={{ transitionDelay: `${lift}ms` }}
@@ -136,16 +138,16 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
     <div ref={ref} className="font-geist text-heading">
       <div {...rise(0)}>
         <div className="flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[8px]">
-          <p className="m-0 text-[12px] font-medium uppercase leading-[16px] tracking-[0.5px] text-secondary">
+          <p className="m-0 text-body font-medium text-heading">
             Where new tickets were designed
           </p>
-          <span className="flex items-center gap-[16px] text-[12px] leading-[16px] text-secondary">
+          <span className="flex items-center gap-[16px] text-caption text-muted">
             <span className="flex items-center gap-[6px]">
               <span aria-hidden="true" className="h-[10px] w-[10px] rounded-xs bg-white ring-1 ring-inset ring-primary/20" />
               Figma
             </span>
             <span className="flex items-center gap-[6px]">
-              <span aria-hidden="true" className="h-[10px] w-[10px] rounded-xs bg-grape" />
+              <span aria-hidden="true" className="h-[10px] w-[10px] rounded-xs bg-[#8c6f94]" />
               Helix
             </span>
           </span>
@@ -185,10 +187,10 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                   aria-hidden="true"
                   className={`flex w-full flex-col-reverse gap-[6px] rounded-lg border p-[6px] transition-[background-color,border-color,transform] duration-500 ${EASE} motion-reduce:transition-none md:gap-[8px] md:p-[8px] ${
                     on
-                      ? "-translate-y-[4px] border-grape/20 bg-grape-light/60"
+                      ? "-translate-y-[4px] border-[#8c6f94]/30 bg-[#f6f3f7]"
                       : reached
-                        ? "border-transparent bg-grape-light/30 group-hover:bg-grape-light/50"
-                        : "border-dashed border-primary/15 bg-transparent group-hover:border-grape/40"
+                        ? "border-transparent bg-[#f6f3f7]/60 group-hover:bg-[#f6f3f7]"
+                        : "border-dashed border-primary/15 bg-transparent group-hover:border-[#8c6f94]/40"
                   }`}
                 >
                   {Array.from({ length: perPhase }, (_, k) => {
@@ -198,7 +200,7 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                       <span
                         key={k}
                         className={`relative block h-[36px] rounded-md transition-colors duration-300 md:h-[40px] ${
-                          reached ? "bg-primary/[0.04]" : "bg-primary/[0.04] group-hover:bg-grape/10"
+                          reached ? "bg-primary/[0.04]" : "bg-primary/[0.04] group-hover:bg-[#8c6f94]/10"
                         }`}
                         style={{ transitionDelay: reached ? "0ms" : `${(perPhase - 1 - k) * 40}ms` }}
                       >
@@ -226,7 +228,7 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                 {/* Its segment of the progress bar; the current one fills like a timer while it plays */}
                 <span aria-hidden="true" className="block h-[4px] w-full overflow-hidden rounded-full bg-primary/10">
                   <span
-                    className={`block h-full origin-left rounded-full bg-grape transition-transform duration-[500ms] ${EASE} motion-reduce:transition-none ${
+                    className={`block h-full origin-left rounded-full bg-[#8c6f94] transition-transform duration-[500ms] ${EASE} motion-reduce:transition-none ${
                       on && playing ? "animate-[rollout-fill_linear_both]" : ""
                     }`}
                     style={{
@@ -236,21 +238,16 @@ export default function RolloutPhases({ phases, perPhase = 4 }: { phases: Phase[
                   />
                 </span>
 
-                <span className="flex flex-col gap-[4px]">
+                {/* The phase in two levels: its name (what happened) over its date (when) */}
+                <span className="flex flex-col gap-[2px]">
                   <span
-                    className={`text-balance text-[12px] font-medium uppercase leading-[16px] tracking-[0.5px] transition-colors duration-300 ${
-                      on ? "text-grape" : reached ? "text-heading" : "text-muted group-hover:text-secondary"
-                    }`}
-                  >
-                    {p.when}
-                  </span>
-                  <span
-                    className={`text-balance text-[12px] font-medium leading-[16px] transition-colors duration-300 md:text-[14px] md:leading-[20px] ${
+                    className={`text-balance text-caption font-medium transition-colors duration-300 md:text-body ${
                       reached ? "text-heading" : "text-muted group-hover:text-secondary"
                     }`}
                   >
                     {p.title}
                   </span>
+                  <span className="text-caption text-muted">{p.when}</span>
                 </span>
               </button>
             );
