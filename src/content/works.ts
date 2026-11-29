@@ -93,6 +93,7 @@ export const featuredWorks: FeaturedWork[] = [
     poster: "/images/tcs-search/card-poster.webp",
     imageAlt: "TCS World Travel search results for Japan, with a result count and tabs for expeditions, destinations and guides",
     href: "/works/tcs-search", // password-locked (lib/caseLock)
+    nda: true, // under NDA: the stamp presses down on the greyed media on first hover
     layout: "standard",
   },
 ];

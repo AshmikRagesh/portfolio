@@ -40,7 +40,12 @@ function CardVideo({ src, className }: { src: string; className: string }) {
 // card image keeps one fixed aspect; the smaller pair always stack.
 // Hovering the card rolls pink pixel clouds (grey for NDA works) in round the image, and
 // turns the pill grape as it makes room for an arrow
-// circle (see .work-cta). NDA works show a stamp on a greyed image and a greyed-out pill.
+// circle (see .work-cta). NDA works grey their image and take a stamp while hovered.
+// NDA media keep their colour until the card is hovered or focused, then turn grey under the
+// stamp; on touch screens (no hover) they turn grey when the stamp lands on scroll-in
+const NDA_GREY =
+  "transition-[filter] duration-500 ease-out group-hover:grayscale group-focus-visible:grayscale group-data-[stamped=true]:grayscale";
+
 export function FeaturedCard({ work }: { work: FeaturedWork }) {
   // Password-protected works (lib/caseLock): until the password's been entered, the card
   // opens the password field instead of following its link. Locked until this browser is
@@ -74,7 +79,9 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
       <span className="sr-only">Locked: </span>
       Read case study
     </CtaPill>
-  ) : work.nda ? (
+  ) : work.nda && !lock ? (
+    // NDA work with no password page: the card emails to ask for it. NDA work behind a
+    // password reads as usual once unlocked (the stamp still marks it)
     <CtaPill muted icon={<Mail size={18} strokeWidth={2} />}>Request access</CtaPill>
   ) : isLink ? (
     <CtaPill>Read case study</CtaPill>
@@ -144,15 +151,15 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
               fill
               sizes={isFlagship ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
               style={{ objectPosition: work.imagePosition ?? "center" }}
-              className={`work-media__img object-cover ${work.nda ? "grayscale" : ""}`}
+              className={`work-media__img object-cover ${work.nda ? NDA_GREY : ""}`}
             />
-            {work.video && <CardVideo src={work.video} className={`work-media__img absolute inset-0 h-full w-full object-cover ${work.nda ? "grayscale" : ""}`} />}
+            {work.video && <CardVideo src={work.video} className={`work-media__img absolute inset-0 h-full w-full object-cover ${work.nda ? NDA_GREY : ""}`} />}
 
             {/* Pixel clouds roll in round the image's edges on hover: pink, or grey for NDA */}
             <PixelClouds seed={Number(roomFor(work))} palette={work.nda ? "grey" : "brand"} className="z-[1]" />
 
-            {/* NDA: the image stays greyed out; the stamp presses down in the centre the first
-                time the card is hovered or focused (on scroll-in for touch), then stays. */}
+            {/* NDA: while the card is hovered or focused the image greys and the stamp presses
+                down in the centre; it lifts off after (on touch: stamps on scroll-in, stays) */}
             {work.nda && (
               <div className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center">
                 <NdaStamp className="h-[112px] w-[112px] md:h-[168px] md:w-[168px]" />

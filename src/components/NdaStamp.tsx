@@ -11,9 +11,9 @@ import { useStampOnce } from "@/components/useStampOnce";
 //     cut away behind it, as on a real stamp
 //   • rough edges (turbulence displacement) + ink dropout (speckle mask)
 //   • ink is the `warning` red at full strength, so it reads bright on the greyed-out image
-// Presses down the first time its card is hovered or focused, then stays. Touch screens
-// can't hover, so there it stamps once the card scrolls into view. (See .nda-stamp in
-// globals.css — triggered by data-stamped on the card.)
+// Presses down each time its card is hovered or focused, and lifts off when the pointer
+// leaves. Touch screens can't hover, so there it stamps once the card scrolls into view and
+// stays. (See .nda-stamp in globals.css: :hover with a mouse, data-stamped on touch.)
 const INK = "#c5444a";
 
 export default function NdaStamp({ className = "" }: { className?: string }) {
@@ -21,7 +21,7 @@ export default function NdaStamp({ className = "" }: { className?: string }) {
   const u = (name: string) => `url(#${name}-${id})`;
   const ref = useRef<SVGSVGElement>(null);
 
-  useStampOnce(ref);
+  useStampOnce(ref, "touch");
 
   // Ribbon: body 24→96 × 49→71, notched tails out to x = 12 / 108
   const ribbon = "M24 49h72v22H24Z M24 52H12l5 8-5 8h12 M96 52h12l-5 8 5 8H96";
