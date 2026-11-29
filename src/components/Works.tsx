@@ -74,7 +74,9 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
       <span className="sr-only">Locked: </span>
       Read case study
     </CtaPill>
-  ) : work.nda ? (
+  ) : work.nda && !lock ? (
+    // NDA work with no password page: the card emails to ask for it. NDA work behind a
+    // password reads as usual once unlocked (the stamp still marks it)
     <CtaPill muted icon={<Mail size={18} strokeWidth={2} />}>Request access</CtaPill>
   ) : isLink ? (
     <CtaPill>Read case study</CtaPill>
