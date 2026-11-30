@@ -25,6 +25,7 @@ import HoverTip from "../HoverTip";
 import FocusOverlay, { RoundButton, useReducedMotion, type FocusPhase } from "../FocusOverlay";
 import { Cover, ClosedEdges, PH, PW } from "./Cover";
 import TripMap from "./TripMap";
+import ChevronIcon from "@/components/icons/ChevronIcon";
 import { TRIPS, type Trip } from "./trip";
 
 const LEAVES = TRIPS.length + 1; // the cover, then one leaf per trip
@@ -864,7 +865,7 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
         }`}
       >
         <RoundButton onClick={nav.prev} disabled={turned === 0} aria-label="Previous page" className="h-11 w-11 sm:h-9 sm:w-9">
-          <Chevron left />
+          <ChevronIcon dir="left" />
         </RoundButton>
         <div className="flex h-11 items-center gap-0.5 px-1 sm:h-9 sm:gap-1.5 sm:px-2">
           {TRIPS.map((t, i) => {
@@ -891,7 +892,7 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
           })}
         </div>
         <RoundButton onClick={nav.next} disabled={atEnd} aria-label={turned === 0 ? "Open the book" : "Next page"} className="h-11 w-11 sm:h-9 sm:w-9">
-          <Chevron />
+          <ChevronIcon dir="right" />
         </RoundButton>
       </nav>
       {/* How to turn, until it's been done; then, on a phone, which page is in view */}
@@ -902,13 +903,5 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
         {hint}
       </p>
     </>
-  );
-}
-
-function Chevron({ left = false }: { left?: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style={{ transform: left ? "scaleX(-1)" : undefined }}>
-      <path d="M5.25 3 9.25 7l-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
