@@ -593,8 +593,9 @@ function Outcome() {
         </Visual>
         <Copy>
           <p>
-            Either way, <Highlight>if Explore Destination draws clicks, the same
-            choice can be offered beyond the menu</Highlight>.
+            If many people pick Explore Destination, it shows they want to browse
+            by place. <Highlight>That choice could then appear outside the menu
+            too</Highlight>, on pages like the homepage.
           </p>
         </Copy>
       </div>
