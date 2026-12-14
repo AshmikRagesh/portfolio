@@ -2646,22 +2646,24 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .folders { --fw: 160px; --fh: 208px; --fr: 12px; --cw: 184px; --ch: 208px; }
 }
 
-/* Tones: the cover's tint (top to bottom, see-through), the back panel, the rim of light
-   along the cover's top, and the stamp on the front sheet */
+/* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
+   powder-coated. --face is the solid colour, --hi the light falling from the top left,
+   --shade the far side turning away, --edge the darker lower rim. Plus the back panel,
+   and the stamp on the front sheet. */
 .folder[data-tone="grape"] {
-  --top: rgba(176, 32, 122, 0.94); --bottom: rgba(146, 18, 98, 0.97);
-  --back-top: #800f58; --back-bottom: #5e0a40;
-  --rim: rgba(255, 214, 240, 0.26); --stitch: rgba(255, 228, 246, 0.42); --glyph: #9D136A;
+  --face: #9d136a; --back-face: #6e0c4a;
+  --hi: rgba(255, 236, 255, 0.13); --shade: rgba(18, 0, 24, 0.28); --edge: rgba(12, 0, 16, 0.22);
+  --glyph: #9D136A;
 }
 .folder[data-tone="blackcurrant"] {
-  --top: rgba(74, 20, 94, 0.95); --bottom: rgba(46, 7, 58, 0.97);
-  --back-top: #2c0636; --back-bottom: #1c0324;
-  --rim: rgba(232, 200, 255, 0.2); --stitch: rgba(236, 214, 255, 0.34); --glyph: #32073e;
+  --face: #4a145e; --back-face: #2a0634;
+  --hi: rgba(255, 236, 255, 0.13); --shade: rgba(18, 0, 24, 0.28); --edge: rgba(12, 0, 16, 0.22);
+  --glyph: #32073e;
 }
 .folder[data-tone="manila"] {
-  --top: rgba(244, 236, 214, 0.96); --bottom: rgba(234, 222, 192, 0.98);
-  --back-top: #e2d3ae; --back-bottom: #cdbb90;
-  --rim: rgba(255, 255, 255, 0.6); --stitch: rgba(120, 96, 50, 0.32); --glyph: #9D136A;
+  --face: #ece0c2; --back-face: #d6c49a;
+  --hi: rgba(255, 255, 255, 0.4); --shade: rgba(70, 50, 14, 0.16); --edge: rgba(70, 50, 14, 0.14);
+  --glyph: #9D136A;
 }
 
 .folders-shelf {
@@ -2711,8 +2713,14 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   position: absolute;
   inset: 0;
   border-radius: var(--fr);
-  background: linear-gradient(180deg, var(--back-top), var(--back-bottom));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 1px rgba(30, 5, 37, 0.2);
+  background:
+    radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
+    radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
+    var(--back-face);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 var(--edge),
+    0 1px 2px rgba(10, 0, 14, 0.3);
   transform-origin: left center;
   transition: transform 760ms var(--spring-soft);
 }
@@ -2724,8 +2732,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   width: 44%;
   height: 24px;
   border-radius: var(--fr) var(--fr) 0 0;
-  background: var(--back-top);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: var(--back-face);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
 }
 
@@ -2752,7 +2760,9 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 .folder-glyph { flex-shrink: 0; width: 20px; height: 20px; margin-bottom: 2px; color: var(--glyph); }
 @media (min-width: 1024px) { .folder-glyph { width: 24px; height: 24px; } }
 
-/* The cover: tinted, see-through acrylic, hinged on its left edge */
+/* The cover: the badges' soft-touch matte material, hinged on its left edge. A hairline
+   of light along the top rim, a darker lower rim, a tight contact shadow and a soft
+   ambient one. */
 .folder-cover {
   position: absolute;
   inset: 0;
@@ -2762,51 +2772,45 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   padding: 12px;
   overflow: hidden;
   border-radius: var(--fr);
-  background: linear-gradient(180deg, var(--top), var(--bottom));
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  backdrop-filter: blur(10px) saturate(1.4);
+  background:
+    radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
+    radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
+    var(--face);
   transform-origin: left center;
   backface-visibility: hidden;
   will-change: transform;
   box-shadow:
-    inset 0 1px 0 var(--rim),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    inset 0 -10px 20px -10px rgba(30, 5, 37, 0.24),
-    0 1px 1px rgba(30, 5, 37, 0.16),
-    0 14px 24px -14px rgba(30, 5, 37, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 2px 4px rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 var(--edge),
+    inset 0 -6px 10px -4px var(--edge),
+    0 1px 2px rgba(10, 0, 14, 0.3),
+    0 12px 22px -12px rgba(10, 0, 14, 0.5);
   transition: transform 780ms var(--spring-soft);
 }
-/* Fixed shine: a glare across the top left, a sheen down from the top, and a bright line
-   along the right edge where the plastic's thickness catches the light */
-.folder-gloss {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(124deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 20%, rgba(255, 255, 255, 0) 36%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 40%);
-}
-/* A stitched seam just inside the edge, and a faint grain, so the cover reads as a made,
-   matte object rather than shiny plastic */
+/* No shine: the material is matte */
+.folder-gloss { display: none; }
+/* As on the badges: a fine inner bevel a few pixels in, like the pressed edge of a coin,
+   and a fine grain so it reads as a matte material, not flat paint */
 .folder-cover::before {
   content: "";
   position: absolute;
-  inset: 6px;
-  border: 1px dashed var(--stitch);
+  inset: 4px;
   border-radius: calc(var(--fr) - 4px);
+  box-shadow: inset 0 1px 0 var(--edge), 0 1px 0 rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
 .folder-cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.08;
-  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-size: 80px 80px;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
   pointer-events: none;
 }
-.folder--mini .folder-cover::before { display: none; }
+.folder--mini .folder-cover::before { inset: 2px; border-radius: 6px; }
 
 /* The paper label stuck on the cover */
 .folder-label {

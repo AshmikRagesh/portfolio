@@ -1,7 +1,7 @@
 "use client";
 
 // ── Folder art ────────────────────────────────────────────────────────────────
-// One glossy plastic folder, drawn in layers so each can move on its own:
+// One folder in the footer badges' soft-touch matte material, drawn in layers so each can move on its own:
 //
 //   shadow  a soft pool on the table. It stays put when the folder lifts and grows
 //           fainter, so the folder reads as rising off the page.
@@ -9,8 +9,8 @@
 //     back    the back panel and its tab, in the folder's tone.
 //     sheets  two sheets of paper inside. The front one carries a stamp of what's in the
 //             folder (a die, a cube, an article), seen when the sheets slide out.
-//     cover   a tinted, matte cover with a stitched seam just inside its edge, a faint
-//             grain and the barest shine. A paper label is stuck on it.
+//     cover   the same material as the social badges: light from the top left, a fine
+//             grain, a lit top rim and a pressed bevel. A paper label is stuck on it.
 //
 // Portrait on tablets and up (the sheets slide out to the right); landscape on phones,
 // where the papers stick out of the top. Styles: `.folders` in globals.css.
