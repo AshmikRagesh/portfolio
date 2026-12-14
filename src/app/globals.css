@@ -2638,15 +2638,9 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --cw: 176px;  /* card in the strip */
   --ch: 188px;
   --gap: 12px;
-  --spring-soft: cubic-bezier(0.22, 1.12, 0.36, 1);
-  --spring-lively: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-lively: cubic-bezier(0.25, 1.04, 0.4, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-@supports (transition-timing-function: linear(0, 1)) {
-  .folders {
-    --spring-soft: linear(0, 0.022, 0.0781, 0.1557, 0.2451, 0.3391, 0.4324, 0.5213, 0.6035, 0.6775, 0.7427, 0.7991, 0.8469, 0.8868, 0.9194, 0.9455, 0.9661, 0.982, 0.9938, 1.0023, 1.0082, 1.012, 1.0141, 1.0151, 1.0151, 1.0145, 1.0134, 1.0121, 1.0107, 1.0093, 1.0079, 1.0066, 1.0054, 1.0044, 1.0035, 1.0027, 1);
-    --spring-lively: linear(0, 0.0333, 0.1181, 0.2341, 0.365, 0.4983, 0.625, 0.7388, 0.8364, 0.9162, 0.9784, 1.024, 1.055, 1.0736, 1.0822, 1.0831, 1.0786, 1.0703, 1.0601, 1.0489, 1.0379, 1.0277, 1.0187, 1.0111, 1.0049, 1.0003, 0.9969, 0.9947, 0.9935, 0.993, 0.9932, 0.9937, 0.9944, 0.9953, 0.9963, 0.9972, 1);
-  }
 }
 @media (min-width: 1024px) {
   .folders { --fw: 160px; --fh: 208px; --fr: 12px; --cw: 184px; --ch: 208px; }
@@ -2655,19 +2649,19 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 /* Tones: the cover's tint (top to bottom, see-through), the back panel, the rim of light
    along the cover's top, and the stamp on the front sheet */
 .folder[data-tone="grape"] {
-  --top: rgba(186, 38, 130, 0.74); --bottom: rgba(140, 16, 94, 0.86);
+  --top: rgba(176, 32, 122, 0.94); --bottom: rgba(146, 18, 98, 0.97);
   --back-top: #800f58; --back-bottom: #5e0a40;
-  --rim: rgba(255, 214, 240, 0.56); --glyph: #9D136A;
+  --rim: rgba(255, 214, 240, 0.26); --stitch: rgba(255, 228, 246, 0.42); --glyph: #9D136A;
 }
 .folder[data-tone="blackcurrant"] {
-  --top: rgba(92, 30, 114, 0.74); --bottom: rgba(46, 7, 58, 0.88);
+  --top: rgba(74, 20, 94, 0.95); --bottom: rgba(46, 7, 58, 0.97);
   --back-top: #2c0636; --back-bottom: #1c0324;
-  --rim: rgba(232, 200, 255, 0.44); --glyph: #32073e;
+  --rim: rgba(232, 200, 255, 0.2); --stitch: rgba(236, 214, 255, 0.34); --glyph: #32073e;
 }
 .folder[data-tone="manila"] {
-  --top: rgba(250, 244, 228, 0.76); --bottom: rgba(234, 222, 192, 0.9);
+  --top: rgba(244, 236, 214, 0.96); --bottom: rgba(234, 222, 192, 0.98);
   --back-top: #e2d3ae; --back-bottom: #cdbb90;
-  --rim: rgba(255, 255, 255, 0.9); --glyph: #9D136A;
+  --rim: rgba(255, 255, 255, 0.6); --stitch: rgba(120, 96, 50, 0.32); --glyph: #9D136A;
 }
 
 .folders-shelf {
@@ -2790,24 +2784,29 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   border-radius: inherit;
   pointer-events: none;
   background:
-    linear-gradient(124deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.14) 18%, rgba(255, 255, 255, 0) 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 44%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0) calc(100% - 4px), rgba(255, 255, 255, 0.3) calc(100% - 2px), rgba(255, 255, 255, 0) 100%);
+    linear-gradient(124deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 20%, rgba(255, 255, 255, 0) 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 40%);
 }
-/* A soft glint that follows the pointer (FolderArt's useGlint moves it) */
-.folder-glint {
+/* A stitched seam just inside the edge, and a faint grain, so the cover reads as a made,
+   matte object rather than shiny plastic */
+.folder-cover::before {
+  content: "";
   position: absolute;
-  left: -100px;
-  top: -100px;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
-  opacity: 0;
+  inset: 6px;
+  border: 1px dashed var(--stitch);
+  border-radius: calc(var(--fr) - 4px);
   pointer-events: none;
-  will-change: transform;
-  transition: opacity 320ms ease;
 }
+.folder-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.folder--mini .folder-cover::before { display: none; }
 
 /* The paper label stuck on the cover */
 .folder-label {
@@ -2860,22 +2859,25 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 
 /* Hover (mouse and trackpad): a peek. It lifts, the cover swings a little, the paper flicks out */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-  .folder:not([data-open]):hover .folder-body { transform: translateY(-6px); }
-  .folder:not([data-open]):hover .folder-shadow { transform: scale(0.88); opacity: 0.6; }
-  .folder:not([data-open]):hover .folder-cover { transform: rotateY(-24deg); }
-  .folder:not([data-open]):hover .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.26)) rotate(5deg); }
-  .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.13)) rotate(2deg); transition-delay: 30ms; }
-  .folder:hover .folder-glint { opacity: 1; }
+  .folder:not([data-open]):hover .folder-body { transform: translateY(-4px); }
+  .folder:not([data-open]):hover .folder-shadow { transform: scale(0.92); opacity: 0.7; }
+  .folder:not([data-open]):hover .folder-cover { transform: rotateY(-16deg); }
+  .folder:not([data-open]):hover .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.2)) rotate(3deg); }
+  .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.1)) rotate(1deg); transition-delay: 30ms; }
   .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
 }
-.folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-24deg); }
-.folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.26)) rotate(5deg); }
+.folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
+.folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.2)) rotate(3deg); }
 
 /* Open: the cover swings wide, the back folds in behind it, the paper goes (it's the cards now) */
 .folder[data-open] .folder-back { transform: scaleX(0.36); }
 .folder[data-open] .folder-shadow { transform: translateX(-36%) scaleX(0.4); }
 .folder[data-open] .folder-cover { transform: rotateY(-70deg); }
-.folder[data-open] .folder-sheet { opacity: 0; transform: translateX(calc(var(--fw) * 0.4)); transition-delay: 0ms; }
+/* Open, the folder's box still spans its full width over the first card: only the swung
+   cover takes clicks (to close it), so the card underneath can be clicked */
+.folder[data-open] { pointer-events: none; }
+.folder[data-open] .folder-cover { pointer-events: auto; }
+.folder[data-open] .folder-sheet { opacity: 0; pointer-events: none; transform: translateX(calc(var(--fw) * 0.4)); transition-delay: 0ms; }
 
 /* The strip of items beside an open folder. It tucks under the swung cover. */
 .folder-strip {
@@ -2898,7 +2900,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --from: calc((var(--i) * (var(--cw) + var(--gap)) + var(--fw) * 0.36) * -1);
   flex-shrink: 0;
   scroll-snap-align: start;
-  animation: folder-card-in 820ms var(--spring-lively) backwards;
+  animation: folder-card-in 620ms var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 55ms + 70ms);
 }
 .folder-strip[data-leaving] .folder-strip-item {
@@ -2906,12 +2908,12 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   animation-delay: calc((var(--n) - 1 - var(--i)) * 30ms);
 }
 @keyframes folder-card-in {
-  0% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.86) rotate(-3deg); }
-  20% { opacity: 1; }
+  0% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
+  24% { opacity: 1; }
 }
 @keyframes folder-card-out {
   70% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.86) rotate(-3deg); }
+  100% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
 }
 
 /* An item card */
@@ -2968,64 +2970,18 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 }
 .folder-card--wide { width: 100%; height: 100%; min-height: 176px; margin-top: 0; }
 
-/* "All": a round button and its count, after the cards */
-.folder-all {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  align-self: center;
-  padding: 4px;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 16px;
-  color: #6f6d6b;
-}
-.folder-all-dot {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff, #f8f7f5);
-  color: #32073e;
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #dcd8d1, 0 2px 4px rgba(30, 5, 37, 0.08);
-  transition: transform 420ms var(--spring-lively);
-}
-.folder-all:hover .folder-all-dot { transform: translateX(3px); }
-.folder-all:focus-visible { outline: 2px solid #9D136A; outline-offset: 2px; }
-
-/* A folder's own view (tablets and up) */
-.folders-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 32px;
-  padding: 0 12px 0 8px;
-  border-radius: 8px;
-  background: #f8f7f5;
-  font-size: 14px;
-  line-height: 20px;
-  color: #32073e;
-  transition: background-color 200ms ease;
-}
-.folders-back:hover { background: #eeece8; }
-.folders-back:focus-visible { outline: 2px solid #9D136A; outline-offset: 2px; }
-
-/* The small folder in headers: always peeking */
+/* The small folder in the sheet's header: always peeking */
 .folder--mini { --fw: 56px; --fh: 72px; --fr: 8px; margin-top: 10px; pointer-events: none; }
 .folder--mini .folder-back::before { top: -6px; height: 14px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%); }
 .folder--mini .folder-sheet { inset: 6px 6px 8px; gap: 4px; padding: 6px 4px 0 0; }
-.folder--mini .folder-sheet--1 { transform: translateX(14px) rotate(5deg); }
-.folder--mini .folder-sheet--2 { transform: translateX(7px) rotate(2deg); }
+.folder--mini .folder-sheet--1 { transform: translateX(12px) rotate(3deg); }
+.folder--mini .folder-sheet--2 { transform: translateX(6px) rotate(1deg); }
 .folder--mini .folder-glyph { width: 14px; height: 14px; }
-.folder--mini .folder-cover { padding: 0; transform: rotateY(-24deg); }
+.folder--mini .folder-cover { padding: 0; transform: rotateY(-16deg); }
 .folder--mini .folder-shadow { bottom: -8px; height: 16px; }
 
 .folders-rise { animation: folders-rise 640ms var(--spring-soft) backwards; animation-delay: calc(var(--i) * 50ms + 120ms); }
 @keyframes folders-rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
-.folders-view { animation: folders-fade 240ms ease-out; }
-@keyframes folders-fade { from { opacity: 0; } }
 
 /* ── Phones: big landscape folders, one under the other; a tap opens the bottom sheet ── */
 @media (max-width: 767px) {
@@ -3049,9 +3005,9 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   .folders-shelf .folder:active .folder-body,
   .folders-shelf .folder[data-lifted] .folder-body { transform: translateY(-4px) scale(0.99); }
   .folders-shelf .folder[data-lifted] .folder-shadow { transform: scale(0.92); opacity: 0.6; }
-  .folders-shelf .folder[data-lifted] .folder-cover { transform: rotateX(-14deg); }
-  .folders-shelf .folder[data-lifted] .folder-sheet--1 { transform: translateY(-24px) rotate(-1deg); }
-  .folders-shelf .folder[data-lifted] .folder-sheet--2 { transform: translateY(-32px) rotate(-3deg); transition-delay: 30ms; }
+  .folders-shelf .folder[data-lifted] .folder-cover { transform: rotateX(-8deg); }
+  .folders-shelf .folder[data-lifted] .folder-sheet--1 { transform: translateY(-16px) rotate(-0.6deg); }
+  .folders-shelf .folder[data-lifted] .folder-sheet--2 { transform: translateY(-22px) rotate(-1.6deg); transition-delay: 30ms; }
 }
 
 /* ── The bottom sheet (phones) ── */
