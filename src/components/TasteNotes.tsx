@@ -5,7 +5,7 @@
 // are still in components/Mailer.)
 // Uses the shared page container. All values are multiples of 2/4px.
 
-import Folders from "@/components/Folders";
+import Folders from "@/components/folders/Folders";
 
 export default function TasteNotes() {
   return (

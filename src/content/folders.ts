@@ -11,6 +11,8 @@
 import { notes } from "@/content/notes";
 
 export type FolderTone = "manila" | "grape" | "blackcurrant";
+/** The stamp on the front sheet, seen when the sheets slide out. */
+export type FolderGlyph = "dice" | "cube" | "article";
 
 export interface FolderItem {
   title: string;
@@ -31,6 +33,7 @@ export interface Folder {
   /** Word for its items: "games", "products", "articles". */
   noun: string;
   tone: FolderTone;
+  glyph: FolderGlyph;
   items: FolderItem[];
 }
 
@@ -48,6 +51,7 @@ export const folders: Folder[] = [
     name: "Board games",
     noun: "games",
     tone: "grape",
+    glyph: "dice",
     items: placeholders("Board game", 4),
   },
   {
@@ -55,6 +59,7 @@ export const folders: Folder[] = [
     name: "Products",
     noun: "products",
     tone: "blackcurrant",
+    glyph: "cube",
     items: placeholders("Product", 5),
   },
   {
@@ -62,6 +67,7 @@ export const folders: Folder[] = [
     name: "Articles",
     noun: "articles",
     tone: "manila",
+    glyph: "article",
     items: notes.map((n) => ({
       title: n.title,
       summary: n.summary,
