@@ -8,18 +8,18 @@
 //   body    everything that lifts:
 //     back    the back panel and its tab, in the folder's tone.
 //     sheets  two sheets of paper inside. The front one carries a stamp of what's in the
-//             folder (a die, a cube, an article), seen when the sheets slide out.
+//             folder (a game controller, an app window, an article), seen when the sheets slide out.
 //     cover   the same material as the social badges: light from the top left, a fine
 //             grain, a lit top rim and a pressed bevel. A die-cut vinyl sticker, its corner peeling, carries the name.
 //
 // Portrait on tablets and up (the sheets slide out to the right); landscape on phones,
 // where the papers stick out of the top. Styles: `.folders` in globals.css.
 
-import { Article, Cube, DiceFive } from "@phosphor-icons/react";
+import { AppWindow, Article, GameController } from "@phosphor-icons/react";
 import ChevronIcon from "@/components/icons/ChevronIcon";
 import type { Folder, FolderGlyph } from "@/content/folders";
 
-const GLYPHS: Record<FolderGlyph, typeof DiceFive> = { dice: DiceFive, cube: Cube, article: Article };
+const GLYPHS: Record<FolderGlyph, typeof Article> = { controller: GameController, app: AppWindow, article: Article };
 
 export const countLabel = (f: Folder) => `${f.items.length} ${f.items.length === 1 ? f.noun.replace(/s$/, "") : f.noun}`;
 

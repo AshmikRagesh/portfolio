@@ -11,7 +11,7 @@ import { notes } from "@/content/notes";
 
 export type FolderTone = "terracotta" | "cobalt" | "olive";
 /** The stamp on the front sheet, seen when the sheets slide out. */
-export type FolderGlyph = "dice" | "cube" | "article";
+export type FolderGlyph = "controller" | "app" | "article";
 
 export interface FolderItem {
   title: string;
@@ -50,7 +50,7 @@ export const folders: Folder[] = [
     name: "Games",
     noun: "games",
     tone: "terracotta",
-    glyph: "dice",
+    glyph: "controller",
     items: placeholders("Game", 2),
   },
   {
@@ -58,7 +58,7 @@ export const folders: Folder[] = [
     name: "Products",
     noun: "products",
     tone: "cobalt",
-    glyph: "cube",
+    glyph: "app",
     items: placeholders("Product", 2),
   },
   {
