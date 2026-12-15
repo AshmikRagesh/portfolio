@@ -2666,19 +2666,21 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --glyph: #5f6d33; --sticker: #fff3dc; --sticker-ink: #2a3014;
 }
 
-/* Paper, tinted to its folder: the sheets inside a folder and the cards that come out of
-   it. (Set on any [data-tone], so the folder, its strip and its bottom sheet all share it.) */
-[data-tone="terracotta"] {
-  --paper-top: #fff6ee; --paper-bottom: #fcede0; --paper-edge: #efdccb;
-  --paper2-top: #fbebdd; --paper2-bottom: #f6e1cf;
-}
-[data-tone="cobalt"] {
-  --paper-top: #f4f7fe; --paper-bottom: #eaf0fc; --paper-edge: #d8e2f5;
-  --paper2-top: #e9effb; --paper2-bottom: #e0e8f8;
-}
-[data-tone="olive"] {
-  --paper-top: #f8f9ee; --paper-bottom: #f0f2e0; --paper-edge: #e0e4ca;
-  --paper2-top: #eff1df; --paper2-bottom: #e7ead3;
+/* Paper: the same stock as the guestbook notes (.gb-paper): warm off-white with fine grain
+   and fibres, lit from the top left and falling off towards the bottom right. One paper for
+   every folder: the sheets inside and the cards that come out. */
+.folders, .folder-sheet-root {
+  --paper:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.09) 0%, rgba(90, 70, 40, 0) 45%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 70%, rgba(60, 40, 20, 0.04) 100%),
+    var(--gb-grain),
+    #f6f2e9;
+  --paper-under:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 38%),
+    var(--gb-grain),
+    #ede7da;
+  --paper-edge: rgba(120, 100, 70, 0.16);
 }
 
 /* One row, always: the folders never wrap. Closed folders keep their size; if an open
@@ -2765,8 +2767,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   align-items: flex-end;
   gap: 6px;
   padding: 12px 10px 0 0;
-  border-radius: 6px;
-  background: linear-gradient(180deg, var(--paper-top, #ffffff), var(--paper-bottom, #fbfaf8));
+  border-radius: 2px;
+  background: var(--paper);
   box-shadow: 0 0 0 1px rgba(82, 69, 85, 0.08), 0 1px 2px rgba(30, 5, 37, 0.14);
   transform: translateX(12px);
   will-change: transform;
@@ -2774,7 +2776,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 }
 /* At rest a strip of the front sheet shows past the folder's right edge */
 .folder-sheet--1 { transform: translateX(20px); }
-.folder-sheet--2 { background: linear-gradient(180deg, var(--paper2-top, #f8f6f2), var(--paper2-bottom, #f2efe9)); }
+.folder-sheet--2 { background: var(--paper-under); }
 .folder-sheet i { display: block; flex-shrink: 0; width: 28%; height: 2px; border-radius: 2px; background: rgba(82, 69, 85, 0.2); }
 .folder-sheet i:nth-of-type(2) { width: 20%; }
 .folder-glyph { flex-shrink: 0; width: 20px; height: 20px; margin-bottom: 2px; color: var(--glyph); }
@@ -2979,14 +2981,14 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   margin-top: 12px;
   padding: 14px 16px;
   overflow: hidden;
-  border-radius: 12px;
-  background: linear-gradient(180deg, var(--paper-top, #ffffff), var(--paper-bottom, #fdfcfa));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px var(--paper-edge, #eeece8), 0 1px 2px rgba(30, 5, 37, 0.05), 0 6px 14px -12px rgba(30, 5, 37, 0.18);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(120, 100, 70, 0.12), 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(10, 0, 14, 0.08), 0 6px 14px -12px rgba(10, 0, 14, 0.22);
   text-decoration: none;
   transition: box-shadow 240ms ease, transform 420ms var(--spring-soft);
 }
 a.folder-card--card:hover,
-a.folder-card--wide:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px var(--paper-edge, #dcd8d1), 0 1px 2px rgba(30, 5, 37, 0.05), 0 8px 16px -12px rgba(30, 5, 37, 0.2); }
+a.folder-card--wide:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(120, 100, 70, 0.12), 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(10, 0, 14, 0.08), 0 10px 18px -12px rgba(10, 0, 14, 0.26); }
 /* In the strip: 8px + the strip's 4px padding = the folder's 12px, so tops line up */
 .folder-card.folder-strip-item { margin-top: 8px; }
 a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
@@ -3006,7 +3008,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid var(--paper-edge, #eeece8);
+  border-top: 1px solid var(--paper-edge);
   font-size: 10px;
   line-height: 14px;
   letter-spacing: 0.6px;
