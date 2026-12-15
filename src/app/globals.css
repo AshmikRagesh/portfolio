@@ -2643,7 +2643,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 224px; --fh: 280px; --fr: 12px; --cw: 184px; }
+  .folders { --fw: 224px; --fh: 280px; --fr: 12px; --cw: 216px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
@@ -2666,21 +2666,33 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --glyph: #5f6d33; --sticker: #fff3dc; --sticker-ink: #2a3014;
 }
 
-/* Paper: the same stock as the guestbook notes (.gb-paper): warm off-white with fine grain
-   and fibres, lit from the top left and falling off towards the bottom right. One paper for
-   every folder: the sheets inside and the cards that come out. */
+/* Paper: the guestbook notes' stock (.gb-paper), kept light: near-white cream with fine grain
+   and fibres, lit from the top left and falling off a touch towards the bottom right. One
+   paper for every folder: the sheets inside and the cards. */
 .folders, .folder-sheet-root {
   --paper:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%),
-    radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.09) 0%, rgba(90, 70, 40, 0) 45%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 70%, rgba(60, 40, 20, 0.04) 100%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.05) 0%, rgba(90, 70, 40, 0) 45%),
     var(--gb-grain),
-    #f6f2e9;
+    #fdfcf8;
   --paper-under:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 38%),
     var(--gb-grain),
-    #ede7da;
-  --paper-edge: rgba(120, 100, 70, 0.16);
+    #f5f2eb;
+  --paper-edge: rgba(110, 90, 60, 0.14);
+  --paper-rule: rgba(110, 90, 60, 0.16);
+  --paper-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(110, 90, 60, 0.08),
+    0 0 0 1px var(--paper-edge),
+    0 1px 2px rgba(10, 0, 14, 0.06),
+    0 10px 20px -14px rgba(10, 0, 14, 0.2);
+  --paper-shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(110, 90, 60, 0.08),
+    0 0 0 1px var(--paper-edge),
+    0 1px 2px rgba(10, 0, 14, 0.06),
+    0 14px 24px -14px rgba(10, 0, 14, 0.24);
 }
 
 /* One row, always: the folders never wrap. Closed folders keep their size; if an open
@@ -2769,7 +2781,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   padding: 12px 10px 0 0;
   border-radius: 2px;
   background: var(--paper);
-  box-shadow: 0 0 0 1px rgba(82, 69, 85, 0.08), 0 1px 2px rgba(30, 5, 37, 0.14);
+  box-shadow: 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(30, 5, 37, 0.16);
   transform: translateX(12px);
   will-change: transform;
   transition: transform 780ms var(--spring-lively), opacity 220ms ease;
@@ -2971,44 +2983,99 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   100% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
 }
 
-/* An item card */
+/* An item card: a light sheet. The title, summary and details (under a rule) at the top; an
+   optional 16:9 photo or demo video at the bottom. */
 .folder-card {
+  --rule: 20px; /* text line height */
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   width: var(--cw);
   height: var(--ch);
   margin-top: 12px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   overflow: hidden;
   border-radius: 2px;
   background: var(--paper);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(120, 100, 70, 0.12), 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(10, 0, 14, 0.08), 0 6px 14px -12px rgba(10, 0, 14, 0.22);
+  box-shadow: var(--paper-shadow);
   text-decoration: none;
   transition: box-shadow 240ms ease, transform 420ms var(--spring-soft);
 }
-a.folder-card--card:hover,
-a.folder-card--wide:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(120, 100, 70, 0.12), 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(10, 0, 14, 0.08), 0 10px 18px -12px rgba(10, 0, 14, 0.26); }
+a.folder-card--card:hover { transform: translateY(-2px); box-shadow: var(--paper-shadow-lift); }
 /* In the strip: 8px + the strip's 4px padding = the folder's 12px, so tops line up */
 .folder-card.folder-strip-item { margin-top: 8px; }
 a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
-.folder-card-title { font-family: var(--font-serif), "GT Alpina Trial", serif; font-size: 16px; line-height: 20px; color: #32073e; }
+
+/* Photo or demo video: always 16:9, set into the page with a hairline */
+.folder-media {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  margin-top: auto; /* the picture sits at the bottom of the page */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(60, 40, 20, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.1);
+}
+.folder-media img,
+.folder-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.folder-media--empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  background: rgba(60, 40, 20, 0.025);
+  box-shadow: none;
+  outline: 1px dashed rgba(110, 90, 60, 0.3);
+  outline-offset: -1px;
+  font-family: var(--font-brand), "Geist", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6f6d6b;
+}
+
+/* Title and summary */
+.folder-card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 -14px;
+  padding: 0 14px;
+  overflow: hidden;
+}
+.folder-card-title {
+  position: relative;
+  font-family: var(--font-serif), "GT Alpina Trial", serif;
+  font-size: 16px;
+  line-height: var(--rule);
+  color: #32073e;
+}
 .folder-card-summary {
+  position: relative;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 12px;
-  line-height: 18px;
+  line-height: var(--rule);
   color: #565351;
 }
+/* With a picture there's room for a one-line title and a short summary */
+.folder-card--card[data-media] .folder-card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.folder-card--card[data-media] .folder-card-body { flex: 0 1 auto; }
+.folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
 .folder-card-foot {
   display: flex;
+  flex-shrink: 0;
   justify-content: space-between;
   gap: 8px;
-  margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid var(--paper-edge);
+  border-top: 1px solid var(--paper-rule);
   font-size: 10px;
   line-height: 14px;
   letter-spacing: 0.6px;
@@ -3016,16 +3083,22 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   color: #6f6d6b;
 }
 .folder-card-meta { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* Narrow cards show just the arrow; wider ones have room for "Medium" too */
+/* Cards show just the arrow; the sheet's rows have room for "Medium" too */
 .folder-card-source { display: none; }
-.folder-card--wide .folder-card-source,
 .folder-card--row .folder-card-source { display: inline; }
 .folder-card[data-placeholder] .folder-card-title { color: #6f6d6b; }
-@media (min-width: 1024px) {
-  .folder-card-title { font-size: 18px; line-height: 24px; }
-  .folder-card-summary { font-size: 14px; line-height: 20px; }
+/* Tablet cards are short: a card with a picture keeps just the title, details and picture */
+@media (max-width: 1023px) {
+  .folder-card--card[data-media] .folder-card-summary { display: none; }
+  .folder-card--card[data-media] .folder-card-title { -webkit-line-clamp: 1; }
 }
-.folder-card--wide { width: 100%; height: 100%; min-height: 176px; margin-top: 0; }
+@media (min-width: 1024px) {
+  .folder-card { --rule: 24px; padding: 14px 16px; }
+  .folder-card-body { margin: 0 -16px; padding: 0 16px; }
+  .folder-card-title { font-size: 18px; }
+  .folder-card-summary { font-size: 14px; -webkit-line-clamp: 5; }
+  .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
+}
 
 /* The small folder in the sheet's header: always peeking */
 .folder--mini { --fw: 56px; --fh: 72px; --fr: 8px; margin-top: 10px; pointer-events: none; }
@@ -3118,6 +3191,8 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 }
 .folder-sheet-list li + li { border-top: 1px solid #eeece8; }
 .folder-card--row {
+  display: grid;
+  grid-template-columns: 1fr;
   width: 100%;
   height: auto;
   margin: 0;
@@ -3127,6 +3202,9 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   background: none;
   box-shadow: none;
 }
+/* With a picture: the demo sits under the text, full width */
+.folder-card--row .folder-media { margin-top: 8px; }
+.folder-card--row .folder-card-body { margin: 0; padding: 0; gap: 4px; }
 .folder-card--row .folder-card-title { font-size: 18px; line-height: 24px; }
 .folder-card--row .folder-card-summary { -webkit-line-clamp: 2; font-size: 14px; line-height: 20px; }
 .folder-card--row .folder-card-foot { margin-top: 4px; padding-top: 0; border-top: 0; font-size: 12px; line-height: 16px; }

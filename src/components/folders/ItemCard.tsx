@@ -1,8 +1,10 @@
 // ── Item card ─────────────────────────────────────────────────────────────────
-// One item from a folder: a card in the strip and the folder's view, or a row in the
-// phone's bottom sheet. Outside links open in a new tab; placeholders aren't links.
+// One item from a folder, on a sheet of light paper: the title, summary and details at the
+// top, and an optional photo or demo video at the bottom. As a card in the strip, or as a
+// row in the phone's bottom sheet. Outside links open in a new tab; placeholders aren't links.
 
 import type { FolderItem } from "@/content/folders";
+import FolderMedia from "./FolderMedia";
 
 export default function ItemCard({
   item,
@@ -11,16 +13,19 @@ export default function ItemCard({
   className = "",
 }: {
   item: FolderItem;
-  variant?: "card" | "wide" | "row";
+  variant?: "card" | "row";
   style?: React.CSSProperties;
   className?: string;
 }) {
   const outside = item.href?.startsWith("http");
+  const hasMedia = Boolean(item.media || item.placeholder);
   const cls = `folder-card folder-card--${variant} ${className}`;
   const body = (
     <>
-      <span className="folder-card-title">{item.title}</span>
-      <span className="folder-card-summary">{item.summary}</span>
+      <span className="folder-card-body">
+        <span className="folder-card-title">{item.title}</span>
+        <span className="folder-card-summary">{item.summary}</span>
+      </span>
       <span className="folder-card-foot">
         <span className="folder-card-meta">{item.meta}</span>
         {item.source && (
@@ -29,11 +34,16 @@ export default function ItemCard({
           </span>
         )}
       </span>
+      <FolderMedia media={item.media} placeholder={item.placeholder} />
     </>
   );
+  const data = {
+    "data-placeholder": item.placeholder ? "" : undefined,
+    "data-media": hasMedia ? "" : undefined,
+  };
   if (!item.href || item.placeholder) {
     return (
-      <div className={cls} style={style} data-placeholder={item.placeholder ? "" : undefined}>
+      <div className={cls} style={style} {...data}>
         {body}
       </div>
     );
@@ -46,6 +56,7 @@ export default function ItemCard({
       aria-label={outside ? `${item.title}. Opens on ${item.source ?? "another site"} in a new tab.` : undefined}
       className={cls}
       style={style}
+      {...data}
     >
       {body}
     </a>
