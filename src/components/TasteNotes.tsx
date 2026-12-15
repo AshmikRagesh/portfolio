@@ -1,4 +1,4 @@
-// ── My Taste Notes ────────────────────────────────────────────────────────────
+// ── Off the clock ────────────────────────────────────────────────────────────
 // Three paper folders: games, products and articles (see Folders). Hovering one
 // peeks inside; clicking it opens it in place and its items slide out beside it.
 // The articles open on Medium in a new tab. (The two mailers this section used to hold
@@ -21,7 +21,7 @@ export default function TasteNotes() {
           id="notes-heading"
           className="m-0 text-balance font-heading text-[34px] font-normal leading-[36px] tracking-[-2px] text-heading md:text-[44px] md:leading-[44px]"
         >
-          My taste notes.
+          Off the clock.
         </h2>
       </header>
 
