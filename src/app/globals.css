@@ -2636,14 +2636,14 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --fh: 196px;
   --fr: 8px;
   --cw: 176px;  /* card in the strip */
-  --ch: 188px;
+  --ch: 168px;
   --gap: 12px;
   --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --spring-lively: cubic-bezier(0.25, 1.04, 0.4, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 224px; --fh: 312px; --fr: 12px; --cw: 184px; --ch: 288px; }
+  .folders { --fw: 224px; --fh: 312px; --fr: 12px; --cw: 184px; --ch: 256px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
@@ -2664,6 +2664,21 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --face: #6f7f3e; --back-face: #50602a;
   --hi: rgba(246, 250, 226, 0.16); --shade: rgba(20, 26, 4, 0.26); --edge: rgba(20, 26, 4, 0.22);
   --glyph: #5f6d33; --sticker: #fff3dc; --sticker-ink: #2a3014;
+}
+
+/* Paper, tinted to its folder: the sheets inside a folder and the cards that come out of
+   it. (Set on any [data-tone], so the folder, its strip and its bottom sheet all share it.) */
+[data-tone="terracotta"] {
+  --paper-top: #fff6ee; --paper-bottom: #fcede0; --paper-edge: #efdccb;
+  --paper2-top: #fbebdd; --paper2-bottom: #f6e1cf;
+}
+[data-tone="cobalt"] {
+  --paper-top: #f4f7fe; --paper-bottom: #eaf0fc; --paper-edge: #d8e2f5;
+  --paper2-top: #e9effb; --paper2-bottom: #e0e8f8;
+}
+[data-tone="olive"] {
+  --paper-top: #f8f9ee; --paper-bottom: #f0f2e0; --paper-edge: #e0e4ca;
+  --paper2-top: #eff1df; --paper2-bottom: #e7ead3;
 }
 
 /* One row, always: the folders never wrap. Closed folders keep their size; if an open
@@ -2751,7 +2766,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   gap: 6px;
   padding: 12px 10px 0 0;
   border-radius: 6px;
-  background: linear-gradient(180deg, #ffffff, #fbfaf8);
+  background: linear-gradient(180deg, var(--paper-top, #ffffff), var(--paper-bottom, #fbfaf8));
   box-shadow: 0 0 0 1px rgba(82, 69, 85, 0.08), 0 1px 2px rgba(30, 5, 37, 0.14);
   transform: translateX(12px);
   will-change: transform;
@@ -2759,7 +2774,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 }
 /* At rest a strip of the front sheet shows past the folder's right edge */
 .folder-sheet--1 { transform: translateX(20px); }
-.folder-sheet--2 { background: linear-gradient(180deg, #f8f6f2, #f2efe9); }
+.folder-sheet--2 { background: linear-gradient(180deg, var(--paper2-top, #f8f6f2), var(--paper2-bottom, #f2efe9)); }
 .folder-sheet i { display: block; flex-shrink: 0; width: 28%; height: 2px; border-radius: 2px; background: rgba(82, 69, 85, 0.2); }
 .folder-sheet i:nth-of-type(2) { width: 20%; }
 .folder-glyph { flex-shrink: 0; width: 20px; height: 20px; margin-bottom: 2px; color: var(--glyph); }
@@ -2922,10 +2937,13 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   align-items: flex-start;
   gap: var(--gap);
   min-width: 0;
-  margin: 0 0 -8px calc(var(--fw) * -0.6);
-  padding: 4px 4px 8px 0;
+  /* A few px of padding on every side: the strip scrolls, so it clips anything outside its
+     box, and without it the first card lost its left edge line */
+  margin: 0 0 -12px calc(var(--fw) * -0.6 - 4px);
+  padding: 4px 4px 12px 4px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px; /* snap to the padding, not the edge, so the gap stays */
   scrollbar-width: none;
 }
 .folder-strip::-webkit-scrollbar { display: none; }
@@ -2962,13 +2980,13 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   padding: 14px 16px;
   overflow: hidden;
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff, #fdfcfa);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #eeece8, 0 1px 2px rgba(30, 5, 37, 0.06), 0 10px 20px -14px rgba(30, 5, 37, 0.28);
+  background: linear-gradient(180deg, var(--paper-top, #ffffff), var(--paper-bottom, #fdfcfa));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px var(--paper-edge, #eeece8), 0 1px 2px rgba(30, 5, 37, 0.05), 0 6px 14px -12px rgba(30, 5, 37, 0.18);
   text-decoration: none;
   transition: box-shadow 240ms ease, transform 420ms var(--spring-soft);
 }
 a.folder-card--card:hover,
-a.folder-card--wide:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #dcd8d1, 0 2px 4px rgba(30, 5, 37, 0.08), 0 16px 24px -14px rgba(30, 5, 37, 0.32); }
+a.folder-card--wide:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px var(--paper-edge, #dcd8d1), 0 1px 2px rgba(30, 5, 37, 0.05), 0 8px 16px -12px rgba(30, 5, 37, 0.2); }
 a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 .folder-card-title { font-family: var(--font-serif), "GT Alpina Trial", serif; font-size: 16px; line-height: 20px; color: #32073e; }
 .folder-card-summary {
@@ -2986,7 +3004,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid #eeece8;
+  border-top: 1px solid var(--paper-edge, #eeece8);
   font-size: 10px;
   line-height: 14px;
   letter-spacing: 0.6px;

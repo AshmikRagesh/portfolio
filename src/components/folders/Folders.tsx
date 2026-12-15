@@ -128,6 +128,7 @@ export default function Folders() {
                 <div
                   id={`folder-${f.id}`}
                   className="folder-strip"
+                  data-tone={f.tone}
                   data-leaving={leaving === f.id ? "" : undefined}
                   style={{ "--n": n } as React.CSSProperties}
                 >
