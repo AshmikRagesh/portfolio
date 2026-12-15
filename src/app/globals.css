@@ -2632,8 +2632,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    Every value is a multiple of 2/4px. Only transform and opacity animate, on two springs
    sampled into linear() (see folders/motion.ts), each with a cubic-bezier fallback. */
 .folders {
-  --fw: 140px;  /* folder (tablet). Every size keeps the same 7:9 shape */
-  --fh: 180px;
+  --fw: 140px;  /* folder (tablet). Every size keeps the same shape (about 5:7) */
+  --fh: 196px;
   --fr: 8px;
   --cw: 176px;  /* card in the strip */
   --ch: 188px;
@@ -2643,7 +2643,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 224px; --fh: 288px; --fr: 12px; --cw: 184px; --ch: 264px; }
+  .folders { --fw: 224px; --fh: 312px; --fr: 12px; --cw: 184px; --ch: 288px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
@@ -2693,15 +2693,6 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   touch-action: manipulation;
 }
 .folder:focus-visible { outline: 2px solid #9D136A; outline-offset: 10px; }
-/* Each folder sits a little askew, like the envelopes this section used to hold; it
-   straightens when you hover it or open it */
-.folder { rotate: var(--tilt, 0deg); transition: rotate 600ms var(--ease-out); }
-.folder-slot:nth-child(1) .folder { --tilt: -2deg; }
-.folder-slot:nth-child(2) .folder { --tilt: 1.6deg; }
-.folder-slot:nth-child(3) .folder { --tilt: -1.2deg; }
-.folder[data-open], .folder:focus-visible { rotate: 0deg; }
-@media (hover: hover) and (pointer: fine) { .folder:hover { rotate: 0deg; } }
-.folder--mini { rotate: 0deg; }
 
 .folder-shadow {
   position: absolute;
@@ -3031,12 +3022,8 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 @media (max-width: 767px) {
   .folders-shelf { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 48px; }
   .folders-shelf .folder-slot { width: 100%; }
-  /* Full width, so half the tilt reads the same */
-  .folders-shelf .folder-slot:nth-child(1) .folder { --tilt: -1deg; }
-  .folders-shelf .folder-slot:nth-child(2) .folder { --tilt: 0.8deg; }
-  .folders-shelf .folder-slot:nth-child(3) .folder { --tilt: -0.6deg; }
   .folders-shelf .folder-strip { display: none; }
-  .folders-shelf .folder { width: 100%; max-width: 480px; height: 232px; margin-top: 24px; --fr: 16px; }
+  .folders-shelf .folder { width: 100%; max-width: 480px; height: 248px; margin-top: 24px; --fr: 16px; }
   .folders-shelf .folder-body { perspective: 900px; }
   .folders-shelf .folder-back::before { top: -12px; width: 36%; height: 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%); }
   /* The papers stand in the folder; only a sliver shows over the flap until a tap lifts them */
