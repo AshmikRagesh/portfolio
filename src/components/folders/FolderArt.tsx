@@ -10,7 +10,7 @@
 //     sheets  two sheets of paper inside. The front one carries a stamp of what's in the
 //             folder (a die, a cube, an article), seen when the sheets slide out.
 //     cover   the same material as the social badges: light from the top left, a fine
-//             grain, a lit top rim and a pressed bevel. A paper label is stuck on it.
+//             grain, a lit top rim and a pressed bevel. A die-cut vinyl sticker, its corner peeling, carries the name.
 //
 // Portrait on tablets and up (the sheets slide out to the right); landscape on phones,
 // where the papers stick out of the top. Styles: `.folders` in globals.css.
@@ -42,8 +42,12 @@ export default function FolderArt({ folder, label = true }: { folder: Folder; la
           {label && (
             <>
               <span className="folder-label">
-                <span className="folder-name">{folder.name}</span>
-                <span className="folder-count">{countLabel(folder)}</span>
+                <span className="folder-sticker">
+                  <span className="folder-print">
+                    <span className="folder-name">{folder.name}</span>
+                    <span className="folder-count">{countLabel(folder)}</span>
+                  </span>
+                </span>
               </span>
               <span className="folder-go" aria-hidden="true">
                 <ChevronIcon dir="up" size={16} />

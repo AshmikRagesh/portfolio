@@ -9,7 +9,7 @@
 
 import { notes } from "@/content/notes";
 
-export type FolderTone = "manila" | "grape" | "blackcurrant";
+export type FolderTone = "terracotta" | "cobalt" | "olive";
 /** The stamp on the front sheet, seen when the sheets slide out. */
 export type FolderGlyph = "dice" | "cube" | "article";
 
@@ -49,7 +49,7 @@ export const folders: Folder[] = [
     id: "board-games",
     name: "Board games",
     noun: "games",
-    tone: "grape",
+    tone: "terracotta",
     glyph: "dice",
     items: placeholders("Board game", 3),
   },
@@ -57,7 +57,7 @@ export const folders: Folder[] = [
     id: "products",
     name: "Products",
     noun: "products",
-    tone: "blackcurrant",
+    tone: "cobalt",
     glyph: "cube",
     items: placeholders("Product", 3),
   },
@@ -65,7 +65,7 @@ export const folders: Folder[] = [
     id: "articles",
     name: "Articles",
     noun: "articles",
-    tone: "manila",
+    tone: "olive",
     glyph: "article",
     items: notes.map((n) => ({
       title: n.title,
