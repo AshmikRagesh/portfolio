@@ -1,9 +1,9 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
-// The three folders in the home page's notes section (components/Folders): board games,
+// The three folders in the home page's notes section (components/Folders): games,
 // the products Ashmik has made, and his articles. Each folder holds two items for now (three at most);
 // they all come out of the folder when it opens.
 //
-// Board games and products are placeholders until the real items are added. For each one,
+// Games and products are placeholders until the real items are added. For each one,
 // set its real `title`, `summary`, `meta` and, if it lives somewhere, `href`. Items marked
 // `placeholder` render without a link.
 
@@ -46,12 +46,12 @@ const placeholders = (noun: string, count: number): FolderItem[] =>
 
 export const folders: Folder[] = [
   {
-    id: "board-games",
-    name: "Board games",
+    id: "games",
+    name: "Games",
     noun: "games",
     tone: "terracotta",
     glyph: "dice",
-    items: placeholders("Board game", 2),
+    items: placeholders("Game", 2),
   },
   {
     id: "products",

@@ -1,7 +1,7 @@
 "use client";
 
 // ── Folders ───────────────────────────────────────────────────────────────────
-// Three glossy plastic folders on the home page (board games, products, articles), after
+// Three matte folders on the home page (games, products, articles), after
 // the folder motion in Ari's new tab page (x.com/acanthari, Dec 2026), made our own.
 // Content: content/folders. Art: FolderArt. Motion helpers: motion.ts.
 //

@@ -1,5 +1,5 @@
 // ── My Taste Notes ────────────────────────────────────────────────────────────
-// Three paper folders: board games, products and articles (see Folders). Hovering one
+// Three paper folders: games, products and articles (see Folders). Hovering one
 // peeks inside; clicking it opens it in place and its items slide out beside it.
 // The articles open on Medium in a new tab. (The two mailers this section used to hold
 // are still in components/Mailer.)
