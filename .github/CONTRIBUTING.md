@@ -30,7 +30,11 @@ Name work branches after the area and the change, in lowercase with hyphens:
 3. **Keep it small and about one thing.** A reviewer should be able to read the whole diff
    in one sitting. Split unrelated fixes into their own PRs.
 4. **Review on the Vercel preview**, not just the diff. Every PR gets its own preview URL.
-5. **Fix review comments with new commits** (no force-pushing during review), then reply
+5. **Show it.** Any visible change gets before and after screenshots at the same viewport
+   (desktop 1440px and phone 375px at least), taken from `dev` and from the branch. Keep
+   them on the `pr-assets` branch under `pr-<number>/` and link them from the PR. That
+   branch is never merged and never deployed, so images stay out of the site's history.
+6. **Fix review comments with new commits** (no force-pushing during review), then reply
    to each comment with what changed.
 
 ## Merging
