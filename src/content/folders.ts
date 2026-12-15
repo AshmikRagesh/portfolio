@@ -20,9 +20,9 @@
 //     },
 //   },
 //
-// Put the files in public/folders/. Media is shown at 16:9, so export at 1280×720 (or any
-// 16:9 size); videos play muted on a loop, so keep them short (5–10 s) and small (under
-// ~2 MB, H.264 .mp4). Items marked `placeholder` render without a link, with an empty
+// Put the files in public/folders/. Media is cropped to fit the card (about 4:3), so export at
+// 1200×900 or similar and keep the important part in the middle; videos play muted on a loop,
+// so keep them short (5–10 s) and small (under ~2 MB, H.264 .mp4). Items marked `placeholder` render without a link, with an empty
 // "Demo coming soon" frame.
 
 import { notes } from "@/content/notes";

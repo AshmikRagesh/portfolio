@@ -3,8 +3,9 @@
 // ── Folder media ──────────────────────────────────────────────────────────────
 // The picture at the top of a folder's card: a photo, or a short demo video that plays
 // muted on a loop while the card is on screen (and only shows its poster when the visitor
-// prefers reduced motion). Always 16:9, so every card's media is the same size whatever the
-// file. Placeholders get an empty frame that says what's coming.
+// prefers reduced motion). On a card it fills the space between the text and the date, cropped
+// to fit (object-fit: cover), so every card's media is the same size whatever the file; in the
+// phone sheet it's 4:3. Placeholders get an empty frame that says what's coming.
 
 import { useEffect, useRef } from "react";
 import { FilmStrip } from "@phosphor-icons/react";

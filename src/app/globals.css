@@ -2983,8 +2983,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   100% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
 }
 
-/* An item card: a light sheet. The title, summary and details (under a rule) at the top; an
-   optional 16:9 photo or demo video at the bottom. */
+/* An item card: a light sheet. The title and summary at the top, an optional photo or demo
+   video filling the middle, and the date at the bottom. */
 .folder-card {
   --rule: 20px; /* text line height */
   display: flex;
@@ -3006,13 +3006,13 @@ a.folder-card--card:hover { transform: translateY(-2px); box-shadow: var(--paper
 .folder-card.folder-strip-item { margin-top: 8px; }
 a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 
-/* Photo or demo video: always 16:9, set into the page with a hairline */
+/* Photo or demo video: fills the space between the text and the date, set into the page with a
+   hairline */
 .folder-media {
   position: relative;
   display: block;
-  flex-shrink: 0;
-  margin-top: auto; /* the picture sits at the bottom of the page */
-  aspect-ratio: 16 / 9;
+  flex: 1 1 0;
+  min-height: 64px;
   overflow: hidden;
   border-radius: 2px;
   background: rgba(60, 40, 20, 0.05);
@@ -3067,7 +3067,8 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 }
 /* With a picture there's room for a one-line title and a short summary */
 .folder-card--card[data-media] .folder-card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.folder-card--card[data-media] .folder-card-body { flex: 0 1 auto; }
+.folder-card--card[data-media] .folder-card-body { flex: 0 0 auto; }
+.folder-card--card[data-media] .folder-card-foot { padding-top: 0; border-top: 0; }
 .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
 .folder-card-foot {
   display: flex;
@@ -3203,7 +3204,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   box-shadow: none;
 }
 /* With a picture: the demo sits under the text, full width */
-.folder-card--row .folder-media { margin-top: 8px; }
+.folder-card--row .folder-media { flex: none; aspect-ratio: 4 / 3; margin: 8px 0 4px; }
 .folder-card--row .folder-card-body { margin: 0; padding: 0; gap: 4px; }
 .folder-card--row .folder-card-title { font-size: 18px; line-height: 24px; }
 .folder-card--row .folder-card-summary { -webkit-line-clamp: 2; font-size: 14px; line-height: 20px; }
