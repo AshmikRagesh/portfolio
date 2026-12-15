@@ -1,6 +1,6 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
 // The three folders in the home page's notes section (components/Folders): board games,
-// the products Ashmik has made, and his articles. Each folder holds three items at most;
+// the products Ashmik has made, and his articles. Each folder holds two items for now (three at most);
 // they all come out of the folder when it opens.
 //
 // Board games and products are placeholders until the real items are added. For each one,
@@ -51,7 +51,7 @@ export const folders: Folder[] = [
     noun: "games",
     tone: "terracotta",
     glyph: "dice",
-    items: placeholders("Board game", 3),
+    items: placeholders("Board game", 2),
   },
   {
     id: "products",
@@ -59,7 +59,7 @@ export const folders: Folder[] = [
     noun: "products",
     tone: "cobalt",
     glyph: "cube",
-    items: placeholders("Product", 3),
+    items: placeholders("Product", 2),
   },
   {
     id: "articles",

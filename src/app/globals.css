@@ -2643,7 +2643,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 192px; --fh: 248px; --fr: 12px; --cw: 164px; --ch: 232px; }
+  .folders { --fw: 192px; --fh: 248px; --fr: 12px; --cw: 184px; --ch: 232px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
@@ -2666,13 +2666,17 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --glyph: #5f6d33; --sticker: #fff3dc; --sticker-ink: #2a3014;
 }
 
+/* One row, always: the folders never wrap. Closed folders keep their size; if an open
+   folder's cards don't fit, its strip gives way and scrolls sideways instead. */
 .folders-shelf {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
-  gap: 56px 64px;
+  gap: 32px;
 }
-.folder-slot { display: flex; align-items: flex-start; max-width: 100%; }
+@media (min-width: 1024px) { .folders-shelf { gap: 64px; } }
+.folder-slot { display: flex; align-items: flex-start; flex-shrink: 0; min-width: 0; max-width: 100%; }
+.folder-slot[data-open] { flex-shrink: 1; }
 
 /* The folder: a button. Its shadow stays on the table; its body lifts. */
 .folder {
@@ -2860,8 +2864,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   font-size: 14px;
   line-height: 18px;
   font-weight: 400;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 }
 .folder-count {
   font-family: var(--font-geist), sans-serif;
@@ -2926,7 +2929,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   scrollbar-width: none;
 }
 .folder-strip::-webkit-scrollbar { display: none; }
-@media (min-width: 1024px) { .folder-strip { overflow: visible; } }
+
 
 .folder-strip-item {
   --from: calc((var(--i) * (var(--cw) + var(--gap)) + var(--fw) * 0.36) * -1);
