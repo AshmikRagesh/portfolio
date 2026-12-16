@@ -64,7 +64,7 @@ export default function SignaturePad({ strokes, onChange }: { strokes: string[];
   );
 
   return (
-    <div className="relative">
+    <div className="gb-dots relative">
       <svg
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}
@@ -75,15 +75,18 @@ export default function SignaturePad({ strokes, onChange }: { strokes: string[];
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
-        className="block h-[96px] w-[224px] cursor-crosshair touch-none select-none rounded-[2px] bg-[rgba(92,132,182,0.06)] shadow-[inset_0_0_0_1px_rgba(92,132,182,0.28)]"
+        className="relative block h-[96px] w-[224px] cursor-crosshair touch-none select-none"
       >
-        {/* The line to sign on */}
-        <path d="M10 58H158" stroke="rgba(92,132,182,0.45)" strokeWidth={0.6} strokeDasharray="2 2" />
+        {/* The line to sign on, marked with an ×, as on the guestbook's blank page */}
+        <text x="6" y="57" fill="rgba(92,132,182,0.75)" style={{ font: "12px var(--font-handwriting), cursive" }}>
+          ×
+        </text>
+        <path d="M16 58H162" stroke="rgba(92,132,182,0.7)" strokeWidth={0.8} strokeDasharray="2.4 2.4" />
         {strokes.map(ink)}
         {live && ink(live, "live")}
       </svg>
       {!strokes.length && !live && (
-        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 font-handwriting text-[20px] leading-[24px] text-[rgba(92,132,182,0.8)]">
+        <span aria-hidden="true" className="pointer-events-none absolute left-6 top-6 font-handwriting text-[20px] leading-[24px] text-[rgba(92,132,182,0.8)]">
           Sign here
         </span>
       )}

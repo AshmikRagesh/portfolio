@@ -280,6 +280,15 @@ html[data-leaving] .page-enter {
     0 30px 48px -16px rgba(10, 0, 14, 0.6);
 }
 
+/* The sign sheet's pad. The top page is masked (torn edge), so it has no box-shadow of its
+   own: the wrapper's drop-shadows follow its outline — a crisp contact line, a short soft
+   one and a long ambient one. The pages under it sit close and cast only a little shadow. */
+.gb-pad-top, .gb-pad-top:hover { box-shadow: none; }
+.gb-pad-lift { filter: drop-shadow(0 1px 1px rgba(10, 0, 14, 0.2)) drop-shadow(0 8px 16px rgba(10, 0, 14, 0.22)) drop-shadow(0 32px 48px rgba(10, 0, 14, 0.3)); }
+.gb-pad-under, .gb-pad-under:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 1px rgba(10, 0, 14, 0.18), 0 6px 12px -6px rgba(10, 0, 14, 0.3); }
+/* The sheet comes up with a slight overshoot, and settles */
+.gb-sheet-in { transition: transform 520ms cubic-bezier(0.22, 1.2, 0.36, 1), opacity 240ms ease; }
+
 /* Guestbook slips — torn off the pad: a ragged top edge (a repeating jagged tile), the
    rest of the slip solid. The slip's own shadow is masked with it, so the li's contact
    shadow (.gb-sheet::after) carries the depth. */
@@ -287,6 +296,104 @@ html[data-leaving] .page-enter {
   --gb-tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M0 6V3l3-2 3 3 3-3.5L12 3l3-1.5L18 4l3-3 3 2v3z'/%3E%3C/svg%3E");
   -webkit-mask: var(--gb-tear) 0 0 / 24px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% calc(100% - 5px) no-repeat;
           mask: var(--gb-tear) 0 0 / 24px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% calc(100% - 5px) no-repeat;
+}
+
+/* The blank page's right edge, torn a little: a jagged tile repeating down the edge, the
+   rest of the page solid. The mask would cut off the page's own box-shadow and focus
+   ring, so the li carries a drop-shadow that follows the tear, and the focus ring. */
+.gb-torn-r {
+  /* An uneven tear about 10px deep, in a 40px tile so the pattern doesn't read as regular */
+  --gb-tear-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='40'%3E%3Cpath d='M0 0h6l4 3-5 4 6 4-3 3 5 4-6 3 3 4-4 3 5 5-3 3 2 4H0z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--gb-tear-r) 100% 0 / 12px 40px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 11px) 100% no-repeat;
+          mask: var(--gb-tear-r) 100% 0 / 12px 40px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 11px) 100% no-repeat;
+}
+.gb-torn-wrap { filter: drop-shadow(0 1px 1px rgba(10, 0, 14, 0.28)) drop-shadow(0 6px 8px rgba(10, 0, 14, 0.24)); }
+.gb-torn-wrap:has(.gb-blank:focus-visible) { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+
+/* Guestbook blank page — dot-grid paper (the printer's blue, 12px apart, fading at the
+   edges), and a pen that lifts and writes a short scribble on the line when the page is
+   picked up. Reduced motion: no scribble, the pen just lifts. */
+.gb-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(92, 132, 182, 0.42) 0.8px, transparent 1.2px) 6px 6px / 12px 12px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 80%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 16%, #000 80%, transparent);
+}
+/* At rest the blank page is greyed out and faded; hover or focus lights it up (still
+   grey); picked (clicked) brings the colour in */
+.gb-blank { filter: grayscale(1); opacity: 0.55; transition: filter 360ms, opacity 360ms, box-shadow 360ms; }
+.gb-blank:hover, .gb-blank:focus-visible { opacity: 1; }
+.gb-blank:active, .gb-blank[data-picked="true"] { opacity: 1; filter: grayscale(0); }
+.gb-scribble { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0ms; }
+.gb-pen-wrap { transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gb-pen-shadow { transition: opacity 420ms, transform 420ms; transform-box: fill-box; transform-origin: center; }
+.gb-blank:hover .gb-pen-wrap,
+.gb-blank:focus-visible .gb-pen-wrap { transform: translate(-48px, -6px) rotate(-30deg); }
+.gb-blank:hover .gb-pen-shadow,
+.gb-blank:focus-visible .gb-pen-shadow { opacity: 0.4; transform: translateY(6px) scaleX(0.9); }
+.gb-blank:hover .gb-scribble,
+.gb-blank:focus-visible .gb-scribble { stroke-dashoffset: 0; transition: stroke-dashoffset 900ms cubic-bezier(0.45, 0.05, 0.55, 0.95) 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-blank:hover .gb-pen-wrap, .gb-blank:focus-visible .gb-pen-wrap { transform: translateY(-4px) rotate(-24deg); transition: none; }
+  .gb-blank .gb-scribble { display: none; }
+}
+
+
+
+/* Real paper, for the big sheets (the sign sheet): letter stock on top of .gb-paper.
+   - tooth: a fine, slightly higher-contrast noise (its own SVG tile, multiplied)
+   - laid lines: the faint vertical chain lines and fine horizontal laid lines of writing paper
+   - fibres: the card's grain again at a large scale, so a few long soft fibres show
+   - a warm fall-off towards the edges where the stock is thicker, and light from the top left
+   Multiplied, so it only ever darkens the paper. */
+.gb-real { isolation: isolate; }
+.gb-real::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(130% 100% at 50% 35%, rgba(0, 0, 0, 0) 55%, rgba(110, 84, 50, 0.12) 100%),
+    repeating-linear-gradient(90deg, rgba(120, 96, 64, 0.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgba(120, 96, 64, 0.022) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)'/%3E%3C/svg%3E") 0 0 / 180px 180px,
+    var(--gb-grain) 0 0 / 560px 560px;
+  mix-blend-mode: multiply;
+}
+
+/* Guestbook letter — "How do you know Ashmik?": the navbar tabs' pen loop (.nav-tab-label),
+   in grape, drawn round the picked word; hover dims the others like the nav does. */
+.gb-choice-word { display: inline-block; transition: color 0.3s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gb-choice-word svg { position: absolute; left: -12px; top: -8px; width: calc(100% + 24px); height: calc(100% + 16px); overflow: visible; pointer-events: none; }
+.gb-choice-word path { fill: none; stroke: #9d136a; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.56s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0s 0.56s; }
+.gb-choices:has(.gb-choice:hover) .gb-choice:not(:hover) .gb-choice-word { opacity: 0.5; }
+.gb-choice .gb-choice-word { transition: color 0.3s ease, opacity 0.3s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gb-choice:hover .gb-choice-word, .gb-choice input:focus-visible ~ .gb-choice-word { color: #32073e; }
+.gb-choice:hover path, .gb-choice input:focus-visible ~ .gb-choice-word path { stroke-dashoffset: 0; opacity: 0.35; transition: stroke-dashoffset 0.56s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0s; }
+.gb-choice input:checked ~ .gb-choice-word { color: #32073e; }
+.gb-choice input:checked ~ .gb-choice-word path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.56s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0s; }
+.gb-choice:active .gb-choice-word { transform: scale(0.96); }
+
+/* The undo button beside "Warmly,": springs in once there's ink, a quarter-turn wobble on hover */
+.gb-undo { opacity: 0; transform: scale(0.4) rotate(40deg); pointer-events: none; transition: opacity 0.24s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease; }
+.gb-undo[data-shown="true"] { opacity: 1; transform: none; pointer-events: auto; }
+.gb-undo[data-shown="true"]:hover { background-color: rgba(157, 19, 106, 0.08); transform: rotate(-24deg); }
+.gb-undo[data-shown="true"]:active { transform: rotate(-24deg) scale(0.88); }
+
+/* The send button: a quiet grey pill on the paper until the note and name are in, then it
+   fills with blackcurrant (the pill's own 0.5s ease) */
+.gb-send .work-cta--off { color: rgba(50, 7, 62, 0.38); }
+.gb-send .work-cta.work-cta--off .work-cta__inner, .gb-send .group:focus-visible .work-cta--off .work-cta__inner { background-color: rgba(50, 7, 62, 0.07); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-choice-word, .gb-choice-word path, .gb-undo { transition: none !important; }
 }
 
 /* Ruled lines in the printer's pale blue, one under each 28px line of the quote, faintly
@@ -297,7 +404,8 @@ html[data-leaving] .page-enter {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(transparent 27px, rgba(92, 132, 182, 0.26) 27px) 0 0 / 100% 28px;
+  /* --gb-rule: the line height the rules follow (28px on the big cards, 26px on the compact ones) */
+  background: linear-gradient(transparent calc(var(--gb-rule, 28px) - 1px), rgba(92, 132, 182, 0.26) calc(var(--gb-rule, 28px) - 1px)) 0 0 / 100% var(--gb-rule, 28px);
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.5), #000 8%, #000 92%, rgba(0,0,0,0.5));
           mask-image: linear-gradient(90deg, rgba(0,0,0,0.5), #000 8%, #000 92%, rgba(0,0,0,0.5));
 }
