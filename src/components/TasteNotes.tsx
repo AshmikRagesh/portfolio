@@ -13,7 +13,7 @@ export default function TasteNotes() {
     <section
       id="notes"
       aria-labelledby="notes-heading"
-      className="page-container section-spacing scroll-mt-20 bg-background pb-[192px] md:pb-[320px] lg:pb-[360px]"
+      className="page-container section-spacing scroll-mt-20 bg-background pb-[160px] md:pb-[240px] lg:pb-[264px]"
     >
       {/* Header */}
       <header className="mb-10 md:mb-14">
@@ -23,6 +23,9 @@ export default function TasteNotes() {
         >
           Off the clock.
         </h2>
+        <p className="m-0 mt-3 max-w-[560px] text-pretty font-body text-lead text-secondary md:mt-4 md:text-lead-md">
+          Things I build and write when nobody&rsquo;s asking. Open a folder.
+        </p>
       </header>
 
       <Folders />

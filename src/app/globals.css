@@ -2632,8 +2632,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    Every value is a multiple of 2/4px. Only transform and opacity animate, on two springs
    sampled into linear() (see folders/motion.ts), each with a cubic-bezier fallback. */
 .folders {
-  --fw: 140px;  /* folder (tablet). Every size keeps the same shape */
-  --fh: 188px;
+  --fw: 140px;  /* folder (tablet) */
+  --fh: 204px;
   --fr: 8px;
   --cw: 176px;  /* card in the strip: always as tall as the folder */
   --ch: var(--fh);
@@ -2643,7 +2643,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 224px; --fh: 296px; --fr: 12px; --cw: 216px; }
+  .folders { --fw: 224px; --fh: 320px; --fr: 12px; --cw: 216px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
