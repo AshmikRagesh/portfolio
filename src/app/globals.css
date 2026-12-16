@@ -280,6 +280,15 @@ html[data-leaving] .page-enter {
     0 30px 48px -16px rgba(10, 0, 14, 0.6);
 }
 
+/* Guestbook slips — torn off the pad: a ragged top edge (a repeating jagged tile), the
+   rest of the slip solid. The slip's own shadow is masked with it, so the li's contact
+   shadow (.gb-sheet::after) carries the depth. */
+.gb-slip {
+  --gb-tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M0 6V3l3-2 3 3 3-3.5L12 3l3-1.5L18 4l3-3 3 2v3z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--gb-tear) 0 0 / 24px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% calc(100% - 5px) no-repeat;
+          mask: var(--gb-tear) 0 0 / 24px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% calc(100% - 5px) no-repeat;
+}
+
 /* Ruled lines in the printer's pale blue, one under each 28px line of the quote, faintly
    uneven like printed rules, and fading at the page edges */
 .gb-ruled { position: relative; }
