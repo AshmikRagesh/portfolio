@@ -2998,7 +2998,6 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 /* An item card: a light sheet. The title and summary at the top, an optional photo or demo
    video filling the middle, and the date at the bottom. */
 .folder-card {
-  --rule: 20px; /* text line height */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -3087,13 +3086,17 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   padding: 0 14px;
   overflow: hidden;
 }
+.folder-card-body { gap: 4px; }
 .folder-card-title {
   position: relative;
   font-family: var(--font-serif), "GT Alpina Trial", serif;
   font-size: 16px;
-  line-height: var(--rule);
+  line-height: 20px;
+  letter-spacing: -0.2px;
   color: #32073e;
+  text-wrap: balance;
 }
+/* DS caption sizes: 12/16 on tablet, 14/20 (caption-lg) on desktop */
 .folder-card-summary {
   position: relative;
   display: -webkit-box;
@@ -3101,10 +3104,10 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 12px;
-  line-height: var(--rule);
+  line-height: 16px;
   color: #565351;
+  text-wrap: pretty;
 }
-/* With a picture there's room for a one-line title and a short summary */
 .folder-card--card[data-media] .folder-card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .folder-card--card[data-media] .folder-card-body { flex: 0 0 auto; }
 .folder-card--card[data-media] .folder-card-foot { padding-top: 0; border-top: 0; }
@@ -3132,10 +3135,10 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
   .folder-card--card[data-media] .folder-card-summary { display: none; }
 }
 @media (min-width: 1024px) {
-  .folder-card { --rule: 24px; padding: 14px 16px; }
+  .folder-card { padding: 16px; }
   .folder-card-body { margin: 0 -16px; padding: 0 16px; }
-  .folder-card-title { font-size: 18px; }
-  .folder-card-summary { font-size: 14px; -webkit-line-clamp: 5; }
+  .folder-card-title { font-size: 18px; line-height: 24px; }
+  .folder-card-summary { font-size: 14px; line-height: 20px; -webkit-line-clamp: 6; }
   .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
 }
 

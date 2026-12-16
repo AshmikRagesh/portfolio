@@ -1,6 +1,6 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
 // The two folders in the home page's "Off the clock." section (components/Folders): the
-// products Ashmik has made (Snakes and Ladders, Utter, and one coming soon) and his articles.
+// products Ashmik has made (Utter, Snakes and Ladders, and XOX, coming soon) and his articles.
 // A folder holds three items at most; they all come out of the folder when it opens.
 //
 // The products are placeholders until their details arrive. To fill one in, replace it with
@@ -78,17 +78,6 @@ export const folders: Folder[] = [
     // Summaries are placeholders from the demos until the full details arrive
     items: [
       {
-        title: "Snakes and Ladders",
-        summary: "The classic board game, on a 3D board.",
-        meta: "2026 · Game",
-        media: {
-          kind: "video",
-          src: "/folders/snakes-and-ladders.mp4",
-          poster: "/folders/snakes-and-ladders.jpg",
-          alt: "A game of Snakes and Ladders on a 3D board, from the first roll to the win",
-        },
-      },
-      {
         title: "Utter",
         summary: "Free voice typing that lives in your Mac's notch.",
         meta: "2026 · Mac",
@@ -101,7 +90,20 @@ export const folders: Folder[] = [
           alt: "Utter turning speech into text in Slack, WhatsApp and Claude from the Mac's notch",
         },
       },
-      { title: "Product 03", summary: "Something new is on the bench.", meta: "In the works", placeholder: true, comingSoon: true },
+      {
+        title: "Snakes and Ladders",
+        summary: "The classic board game, on a 3D board.",
+        meta: "2026 · Game",
+        href: "https://snakes-and-ladders-2.vercel.app/",
+        source: "Vercel",
+        media: {
+          kind: "video",
+          src: "/folders/snakes-and-ladders.mp4",
+          poster: "/folders/snakes-and-ladders.jpg",
+          alt: "A game of Snakes and Ladders on a 3D board, from the first roll to the win",
+        },
+      },
+      { title: "XOX", summary: "Tic-tac-toe with no draws. Someone always wins.", meta: "In the works · Game", placeholder: true, comingSoon: true },
     ],
   },
   {
