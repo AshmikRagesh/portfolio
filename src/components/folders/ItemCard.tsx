@@ -26,7 +26,13 @@ export default function ItemCard({
         <span className="folder-card-title">{item.title}</span>
         <span className="folder-card-summary">{item.summary}</span>
       </span>
-      <FolderMedia media={item.media} placeholder={item.placeholder} />
+      {item.comingSoon ? (
+        <span className="folder-media folder-media--stamp" aria-hidden="true">
+          <span className="folder-stamp">Coming soon</span>
+        </span>
+      ) : (
+        <FolderMedia media={item.media} placeholder={item.placeholder} />
+      )}
       <span className="folder-card-foot">
         <span className="folder-card-meta">{item.meta}</span>
         {item.source && (

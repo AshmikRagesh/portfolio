@@ -1,10 +1,10 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
-// The three folders in the home page's notes section (components/Folders): games,
-// the products Ashmik has made, and his articles. Each folder holds two items for now (three at most);
-// they all come out of the folder when it opens.
+// The two folders in the home page's "Off the clock." section (components/Folders): the
+// products Ashmik has made (Snakes and Ladders, Utter, and one coming soon) and his articles.
+// A folder holds three items at most; they all come out of the folder when it opens.
 //
-// Games and products are placeholders until the real items are added. To add one, replace
-// a placeholder with an item like this:
+// The products are placeholders until their details arrive. To fill one in, replace it with
+// an item like this:
 //
 //   {
 //     title: "Pocket Planner",
@@ -51,9 +51,11 @@ export interface FolderItem {
   href?: string;
   /** Where it opens, shown on the card's foot ("Medium"). */
   source?: string;
-  /** A photo or short demo video at the top of the card. */
+  /** A photo or short demo video in the middle of the card. */
   media?: FolderMedia;
   placeholder?: boolean;
+  /** Not started yet: the card shows a "Coming soon" rubber stamp instead of a demo. */
+  comingSoon?: boolean;
 }
 
 export interface Folder {
@@ -66,30 +68,41 @@ export interface Folder {
   items: FolderItem[];
 }
 
-const placeholders = (noun: string, count: number): FolderItem[] =>
-  Array.from({ length: count }, (_, i) => ({
-    title: `${noun} ${String(i + 1).padStart(2, "0")}`,
-    summary: "Details coming soon.",
-    meta: "2026",
-    placeholder: true,
-  }));
-
 export const folders: Folder[] = [
-  {
-    id: "games",
-    name: "Games",
-    noun: "games",
-    tone: "terracotta",
-    glyph: "controller",
-    items: placeholders("Game", 2),
-  },
   {
     id: "products",
     name: "Products",
     noun: "products",
     tone: "cobalt",
     glyph: "app",
-    items: placeholders("Product", 2),
+    // Summaries are placeholders from the demos until the full details arrive
+    items: [
+      {
+        title: "Snakes and Ladders",
+        summary: "The classic board game, on a 3D board.",
+        meta: "2026 · Game",
+        media: {
+          kind: "video",
+          src: "/folders/snakes-and-ladders.mp4",
+          poster: "/folders/snakes-and-ladders.jpg",
+          alt: "A game of Snakes and Ladders on a 3D board, from the first roll to the win",
+        },
+      },
+      {
+        title: "Utter",
+        summary: "Free voice typing that lives in your Mac's notch.",
+        meta: "2026 · Mac",
+        href: "https://github.com/AshmikRagesh/Utter",
+        source: "GitHub",
+        media: {
+          kind: "video",
+          src: "/folders/utter.mp4",
+          poster: "/folders/utter.jpg",
+          alt: "Utter turning speech into text in Slack, WhatsApp and Claude from the Mac's notch",
+        },
+      },
+      { title: "Product 03", summary: "Something new is on the bench.", meta: "In the works", placeholder: true, comingSoon: true },
+    ],
   },
   {
     id: "articles",
