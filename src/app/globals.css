@@ -298,16 +298,29 @@ html[data-leaving] .page-enter {
           mask: var(--gb-tear) 0 0 / 24px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% calc(100% - 5px) no-repeat;
 }
 
-/* The blank page's right edge, torn a little: a jagged tile repeating down the edge, the
-   rest of the page solid. The mask would cut off the page's own box-shadow and focus
-   ring, so the li carries a drop-shadow that follows the tear, and the focus ring. */
+/* The blank page's right edge, torn off a pad. Three layers, all following one tear:
+   1. The cut (the mask): an uneven line a few pixels deep, in a tall 240px tile so it
+      never reads as a pattern, with a few loose fibres sticking out past it.
+   2. The split (::before): paper tears in layers, so a pale, fibrous strip of the
+      paper's inside shows along the edge, with a soft ridge where the top layer lifts
+      and a thin catch of light just past it.
+   3. The shadow: the mask would cut off the page's own box-shadow and focus ring, so
+      the li (.gb-torn-wrap) carries drop-shadows that follow the tear, fibres and all. */
 .gb-torn-r {
-  /* An uneven tear about 10px deep, in a 40px tile so the pattern doesn't read as regular */
-  --gb-tear-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='40'%3E%3Cpath d='M0 0h6l4 3-5 4 6 4-3 3 5 4-6 3 3 4-4 3 5 5-3 3 2 4H0z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--gb-tear-r) 100% 0 / 12px 40px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 11px) 100% no-repeat;
-          mask: var(--gb-tear-r) 100% 0 / 12px 40px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 11px) 100% no-repeat;
+  --gb-tear-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='240'%3E%3Cpath d='M0 0L15.2 0 15.6 2.2 16.2 3.9 16.1 6.1 16.5 8.3 16.3 10.6 17.5 12.4 17 14.5 18.2 16.7 19.2 19.2 18.7 20.6 18.8 23.1 18.1 25.2 17.9 27.6 16.4 29.4 15.9 31.7 15.7 33.1 15.7 34.9 16.2 37.5 16.9 39.7 16 41 16.4 42.9 15.8 44.7 15.3 47.2 15.6 48.9 16.3 51 15.1 53 15.3 54.7 15.7 56.4 16.2 58.1 16 60.2 16.5 62.6 16.6 65 16 67.1 15.6 69 14.2 71.6 13.1 73.7 12.8 75.8 12.5 77.4 13.1 79.7 13 81.1 12.4 82.4 11.8 83.8 12 86.4 11.7 88.5 12.3 90.3 12.7 91.7 12.5 94.2 12.7 96.6 12.2 98.9 12.5 100.1 12.6 101.4 13.8 103.5 15 105.7 15.1 107.9 15.4 110.3 16.4 112 15.7 113.4 16.2 114.6 16 116.7 15.9 117.9 15.9 119.4 15.5 121.4 15 122.9 15.7 124.4 16.2 125.7 16.3 127.9 15.3 129.8 16.7 131.1 16.2 132.5 14.9 135 16 137.4 16.2 140 15.7 142.3 16.6 143.8 16.9 146.3 17.5 147.8 18.4 150.2 18.8 151.9 18.4 154.1 18.4 156.4 18 157.8 18.6 160.4 18.1 162.5 16.7 165 16.5 167.1 17.1 169 17.4 171.3 15.9 173.1 15.3 175 15.1 177.1 14.3 179.1 13.3 181.3 12.3 183.6 12.9 185.2 13.2 186.7 12.6 188.3 13.2 190.4 14 191.7 14.7 194.1 14.5 196.6 13.4 199.1 14.1 201.4 14.4 203.6 13.1 204.8 13 206.1 12.9 207.5 14.5 209.5 13.4 211 14.4 212.5 14.2 214 14.1 216.6 14.4 218.7 13.4 220.5 12.8 221.8 13.5 224.1 13.1 225.5 11.7 227.4 12.5 228.9 11.8 230.4 13 232 13.4 233.9 13.6 236.5 14.5 238.3 15.2 240L0 240z'/%3E%3Cpath d='M14.7 194.1q0.9 0.0 1.8 1.3M15.5 121.4q1.8 -0.7 3.6 -0.2M14.5 209.5q1.7 -0.3 3.5 0.7M14.4 218.7q1.8 -1.1 3.6 -0.9M15.3 175q0.9 -1.2 1.9 -1.1M11.7 227.4q1.9 -1.3 3.9 -1.3M18.7 20.6q1.1 0.1 1.1 1.3M14.5 209.5q1.9 -0.9 3.9 -0.7M16.3 51q0.8 -0.6 1.6 -0.1' fill='none' stroke='%23000' stroke-width='0.5' stroke-opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --gb-tear-split: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.22 0'/%3E%3C/filter%3E%3CclipPath id='c'%3E%3Cpath d='M20 0L10.3 0 10.5 5.8 10.8 11.1 12.8 16.6 13.4 22 12.7 26.7 12.4 31 13 35.5 14.3 40.6 14.9 45.5 14.7 51.2 14.6 57.1 15.2 61.6 13 67.5 11.3 70.8 8.7 76.4 7.7 81.6 6.4 87 6.4 90.7 6.2 94 7.1 99.4 9.6 104.5 11.7 108.9 12.5 113.6 12.7 117.4 13.1 121.7 14.2 125.2 15 128.9 14.4 134.4 14.2 139.4 13.9 142.8 14.6 148.6 15.1 152 14.8 155 12.5 160.7 12.1 164.3 10.7 169.4 10.5 172.8 9.9 175.8 8.4 180.6 7.7 184 9.2 189.2 10.6 193.8 11.9 199.1 12.1 204.3 11.9 207.6 12.7 212.5 12.6 217.2 11.9 220.9 10.3 225.8 9.7 229.5 9.6 232.6 10.3 240L20 240z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='20' height='240' fill='%23fcfaf5'/%3E%3Crect width='20' height='240' filter='url(%23f)'/%3E%3C/g%3E%3Cpath d='M10.3 0 10.5 5.8 10.8 11.1 12.8 16.6 13.4 22 12.7 26.7 12.4 31 13 35.5 14.3 40.6 14.9 45.5 14.7 51.2 14.6 57.1 15.2 61.6 13 67.5 11.3 70.8 8.7 76.4 7.7 81.6 6.4 87 6.4 90.7 6.2 94 7.1 99.4 9.6 104.5 11.7 108.9 12.5 113.6 12.7 117.4 13.1 121.7 14.2 125.2 15 128.9 14.4 134.4 14.2 139.4 13.9 142.8 14.6 148.6 15.1 152 14.8 155 12.5 160.7 12.1 164.3 10.7 169.4 10.5 172.8 9.9 175.8 8.4 180.6 7.7 184 9.2 189.2 10.6 193.8 11.9 199.1 12.1 204.3 11.9 207.6 12.7 212.5 12.6 217.2 11.9 220.9 10.3 225.8 9.7 229.5 9.6 232.6 10.3 240' fill='none' stroke='%23786446' stroke-opacity='0.16' stroke-width='1.4' transform='translate(-0.6 0)'/%3E%3Cpath d='M10.3 0 10.5 5.8 10.8 11.1 12.8 16.6 13.4 22 12.7 26.7 12.4 31 13 35.5 14.3 40.6 14.9 45.5 14.7 51.2 14.6 57.1 15.2 61.6 13 67.5 11.3 70.8 8.7 76.4 7.7 81.6 6.4 87 6.4 90.7 6.2 94 7.1 99.4 9.6 104.5 11.7 108.9 12.5 113.6 12.7 117.4 13.1 121.7 14.2 125.2 15 128.9 14.4 134.4 14.2 139.4 13.9 142.8 14.6 148.6 15.1 152 14.8 155 12.5 160.7 12.1 164.3 10.7 169.4 10.5 172.8 9.9 175.8 8.4 180.6 7.7 184 9.2 189.2 10.6 193.8 11.9 199.1 12.1 204.3 11.9 207.6 12.7 212.5 12.6 217.2 11.9 220.9 10.3 225.8 9.7 229.5 9.6 232.6 10.3 240' fill='none' stroke='%23fff' stroke-opacity='0.9' stroke-width='0.6' transform='translate(0.5 0)'/%3E%3C/svg%3E");
+  -webkit-mask: var(--gb-tear-r) 100% 0 / 20px 240px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 19px) 100% no-repeat;
+          mask: var(--gb-tear-r) 100% 0 / 20px 240px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 19px) 100% no-repeat;
 }
-.gb-torn-wrap { filter: drop-shadow(0 1px 1px rgba(10, 0, 14, 0.28)) drop-shadow(0 6px 8px rgba(10, 0, 14, 0.24)); }
+.gb-torn-r::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 20px;
+  pointer-events: none;
+  background: var(--gb-tear-split) 0 0 / 20px 240px repeat-y;
+}
+.gb-torn-wrap { filter: drop-shadow(0.5px 0.5px 0 rgba(10, 0, 14, 0.22)) drop-shadow(0 1px 1px rgba(10, 0, 14, 0.28)) drop-shadow(0 6px 8px rgba(10, 0, 14, 0.24)); }
 .gb-torn-wrap:has(.gb-blank:focus-visible) { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
 
 /* Guestbook blank page — dot-grid paper (the printer's blue, 12px apart, fading at the
