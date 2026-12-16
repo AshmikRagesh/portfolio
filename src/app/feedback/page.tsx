@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Cta from "@/components/Cta";
 import { listAll } from "@/lib/feedback/store";
+import { listNotes } from "@/lib/guestbook/store";
 import { isOwner } from "@/lib/owner";
 import { hasAccess, lock, unlock } from "./actions";
 import Board, { type BoardCard } from "./Board";
@@ -78,5 +79,6 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
     createdAt: i.createdAt,
   }));
 
-  return <Board cards={cards} lockAction={owner ? null : lock} />;
+  const guestbookPending = (await listNotes().catch(() => [])).filter((n) => n.status === "pending").length;
+  return <Board cards={cards} lockAction={owner ? null : lock} guestbookPending={guestbookPending} />;
 }

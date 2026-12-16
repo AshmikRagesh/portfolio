@@ -288,7 +288,16 @@ const CATEGORY_OPTIONS: Option<FeedbackCategory | "">[] = [
 
 /* ── Board ────────────────────────────────────────────────────────────────── */
 
-export default function Board({ cards: initial, lockAction }: { cards: BoardCard[]; lockAction: (() => Promise<void>) | null }) {
+export default function Board({
+  cards: initial,
+  lockAction,
+  guestbookPending = 0,
+}: {
+  cards: BoardCard[];
+  lockAction: (() => Promise<void>) | null;
+  /** Guestbook notes waiting for review, shown on the link to /feedback/guestbook */
+  guestbookPending?: number;
+}) {
   const [cards, setCards] = useState(initial);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<FeedbackStatus | null>(null);
@@ -387,8 +396,19 @@ export default function Board({ cards: initial, lockAction }: { cards: BoardCard
         <span className="hidden text-[14px] leading-[20px] text-muted sm:block">
           <span className="text-heading">{unfinished}</span> open · {pool.length} total
         </span>
+        <a
+          href="/feedback/guestbook"
+          className="ml-auto flex h-[32px] items-center gap-2 rounded-md px-3 text-[14px] leading-[20px] text-muted hover:bg-[#f4f1f6] hover:text-heading"
+        >
+          Guestbook
+          {guestbookPending > 0 && (
+            <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-grape px-[6px] text-[12px] font-medium leading-[16px] text-white">
+              {guestbookPending}
+            </span>
+          )}
+        </a>
         {lockAction && (
-          <form action={lockAction} className="ml-auto">
+          <form action={lockAction}>
             <button type="submit" className="flex h-[32px] items-center gap-2 rounded-md px-3 text-[14px] text-muted hover:bg-[#f4f1f6] hover:text-heading">
               <Lock size={14} aria-hidden="true" />
               Lock
