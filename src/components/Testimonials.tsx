@@ -18,7 +18,7 @@ interface Testimonial {
 }
 
 // Amlan's quote is the recommendation as written, with the pronouns corrected to he/him.
-// TODO: Junaid's and Anish's were shortened on 17 Nov 2026; confirm both with them before publishing. The signature strokes are drawn to read as each name,
+// TODO: Muzammil's (rewritten 16 Dec 2026) and Anish's (shortened 17 Nov 2026) are drafts; confirm both with them before publishing. The signature strokes are drawn to read as each name,
 // scribbles, not their real signatures.
 const testimonials: Testimonial[] = [
   {
@@ -34,13 +34,14 @@ const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Ashmik designs with our real components and writes the code himself, so what he hands over is what we ship.",
-    name: "Junaid",
-    role: "Senior Software Developer, Travelopia",
+      "Ashmik designs with the components we already have and builds the flow himself, so his handoff is close to finished code. We spend our time shipping it, not decoding it.",
+    name: "Muzammil Osman",
+    role: "Software Engineer, Travelopia",
     signature: [
-      "M22 14C30 12 40 12 46 13M36 13C36 28 36 44 32 54C28 62 16 62 14 54",
-      "M44 40C45 46 46 52 50 53C54 54 56 46 57 40C57 46 58 52 62 53C64 48 66 42 70 41C74 40 74 48 75 53C78 46 84 42 88 44C84 40 78 46 80 52C82 55 88 52 89 46C89 50 90 53 93 53C95 50 96 45 97 41C97 47 98 52 102 53C106 50 110 44 114 43C108 42 104 50 106 53C108 55 114 50 116 44C118 32 119 22 120 14C120 28 119 42 121 53C130 52 145 46 158 38",
-      "M98 32C98.5 31.5 99 31.5 99 32",
+      "M10 54C12 40 14 26 16 14C20 26 23 36 26 44C30 34 34 22 38 14C38 28 38 42 40 54C42 48 44 44 46 44C46 48 46 52 49 54C52 52 54 48 55 44C55 48 56 52 59 54C62 50 64 46 68 44C66 44 64 44 62 45C66 47 69 50 66 54C64 56 62 55 63 53C66 52 68 50 72 46C70 44 67 49 69 53C71 55 75 50 76 45C76 49 77 52 80 54C81 50 83 46 85 44C87 46 86 50 87 54C88 49 90 45 92 44C94 46 93 50 94 54C95 49 97 45 99 44C101 46 100 50 102 54C103 49 105 45 107 44C109 46 108 50 109 54C110 49 112 45 114 44C116 46 115 50 117 54C119 50 120 47 121 44C121 48 121 52 124 54C126 50 128 47 129 44C129 48 129 52 132 54C136 46 139 32 141 20C142 14 138 14 137 22C136 32 137 46 140 54C146 52 152 48 158 44",
+      "M120.5 37l1.2 0.6",
+      "M128.5 37l1.2 0.6",
+      "M12 64C50 60 100 60 158 50",
     ],
   },
   {
