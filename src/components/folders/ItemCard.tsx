@@ -1,6 +1,6 @@
 // ── Item card ─────────────────────────────────────────────────────────────────
 // One item from a folder, on a sheet of light paper: the title and summary at the top, an
-// optional photo or demo video filling the middle, and the date at the bottom. As a card in the strip, or as a
+// optional photo or demo video filling the rest, and (articles only) the date at the bottom. As a card in the strip, or as a
 // row in the phone's bottom sheet. Outside links open in a new tab; placeholders aren't links.
 
 import type { FolderItem } from "@/content/folders";
@@ -33,14 +33,16 @@ export default function ItemCard({
       ) : (
         <FolderMedia media={item.media} placeholder={item.placeholder} />
       )}
-      <span className="folder-card-foot">
-        <span className="folder-card-meta">{item.meta}</span>
-        {item.source && (
-          <span className="shrink-0" title={`Opens on ${item.source}`}>
-            <span className="folder-card-source">{item.source} </span>↗
-          </span>
-        )}
-      </span>
+      {item.meta && (
+        <span className="folder-card-foot">
+          <span className="folder-card-meta">{item.meta}</span>
+          {item.source && (
+            <span className="shrink-0" title={`Opens on ${item.source}`}>
+              <span className="folder-card-source">{item.source} </span>↗
+            </span>
+          )}
+        </span>
+      )}
     </>
   );
   const data = {

@@ -9,7 +9,7 @@
 //   {
 //     title: "Pocket Planner",
 //     summary: "A one-screen trip planner I built over a weekend.",
-//     meta: "2026 · iOS",
+//     meta: "2026 · iOS",          // optional: the footer line; products leave it out
 //     href: "https://…",          // optional: where the card goes (opens in a new tab)
 //     source: "App Store",        // optional: shown on the card's foot
 //     media: {                    // optional: a photo or a short demo video
@@ -45,8 +45,9 @@ export interface FolderItem {
   title: string;
   /** One or two lines on the card. */
   summary: string;
-  /** Small line at the card's foot, e.g. "Sep 2022 · 3 min read". */
-  meta: string;
+  /** Small line at the card's foot, e.g. "Sep 2022 · 3 min read". Leave it out (as products
+   *  do) and the card has no footer, so its photo or demo gets the room. */
+  meta?: string;
   /** Where the card goes. Outside links open in a new tab. */
   href?: string;
   /** Where it opens, shown on the card's foot ("Medium"). */
@@ -80,7 +81,6 @@ export const folders: Folder[] = [
       {
         title: "Utter",
         summary: "Free voice typing that lives in your Mac's notch.",
-        meta: "2026 · Mac",
         href: "https://github.com/AshmikRagesh/Utter",
         source: "GitHub",
         media: {
@@ -93,7 +93,6 @@ export const folders: Folder[] = [
       {
         title: "Snakes and Ladders",
         summary: "The classic board game, on a 3D board.",
-        meta: "2026 · Game",
         href: "https://snakes-and-ladders-2.vercel.app/",
         source: "Vercel",
         media: {
@@ -103,7 +102,7 @@ export const folders: Folder[] = [
           alt: "A game of Snakes and Ladders on a 3D board, from the first roll to the win",
         },
       },
-      { title: "XOX", summary: "Tic-tac-toe with no draws. Someone always wins.", meta: "In the works · Game", placeholder: true, comingSoon: true },
+      { title: "XOX", summary: "Tic-tac-toe with no draws. Someone always wins.", placeholder: true, comingSoon: true },
     ],
   },
   {
