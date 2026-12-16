@@ -3,8 +3,8 @@
 // peeks inside; clicking it opens it in place and its items slide out beside it.
 // The articles open on Medium in a new tab. (The two mailers this section used to hold
 // are still in components/Mailer.)
-// Uses the shared page container. All values are multiples of 2/4px. The extra space at
-// the bottom keeps Bella (who peeks over the footer) out of view while the folders are.
+// Uses the shared page container. All values are multiples of 2/4px. The bottom padding is
+// kept short so the footer follows the folders closely.
 
 import Folders from "@/components/folders/Folders";
 
@@ -13,7 +13,7 @@ export default function TasteNotes() {
     <section
       id="notes"
       aria-labelledby="notes-heading"
-      className="page-container section-spacing scroll-mt-20 bg-background pb-[160px] md:pb-[240px] lg:pb-[264px]"
+      className="page-container section-spacing scroll-mt-20 bg-background pb-[80px] md:pb-[96px] lg:pb-[120px]"
     >
       {/* Header */}
       <header className="mb-10 md:mb-14">
