@@ -190,8 +190,10 @@ export default function FocusOverlay({ source, open, onClosed, label, width, hei
 // ── Shared controls ───────────────────────────────────────────────────────────
 // A quiet glass pill for anything that pages (the book). Close lives in the corner.
 
+// Hover only where there is a mouse (on a touch screen a tapped button kept its hover grey),
+// and the site's grape focus ring instead of the browser's own
 const round =
-  "flex h-9 w-9 items-center justify-center rounded-full text-secondary transition-[background-color,color,transform] duration-200 hover:bg-card hover:text-heading active:scale-95 disabled:pointer-events-none disabled:opacity-25";
+  "flex h-9 w-9 items-center justify-center rounded-full text-secondary outline-none transition-[background-color,color,transform] duration-200 [@media(hover:hover)]:hover:bg-card [@media(hover:hover)]:hover:text-heading focus-visible:ring-2 focus-visible:ring-grape active:scale-95 disabled:pointer-events-none disabled:opacity-25";
 
 export function NavPill({ children, visible = true }: { children: ReactNode; visible?: boolean }) {
   return (

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Expanded } from "./Media";
 import ImagePlaceholder from "./ImagePlaceholder";
+import ChevronIcon from "@/components/icons/ChevronIcon";
 
 /**
  * A sliding rail of smaller clips or pictures, for supporting details that don't each need a
@@ -177,10 +178,10 @@ export default function MediaRail({ items, label }: { items: Item[]; label: stri
         </p>
         <div className="flex shrink-0 gap-[8px]">
           <button type="button" onClick={() => go(-1)} disabled={first === 0} aria-label="Previous" className={ARROW}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            <ChevronIcon dir="left" />
           </button>
           <button type="button" onClick={() => go(1)} disabled={last >= items.length} aria-label="Next" className={ARROW}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            <ChevronIcon dir="right" />
           </button>
         </div>
       </div>

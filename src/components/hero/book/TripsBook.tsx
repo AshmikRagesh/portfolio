@@ -25,6 +25,7 @@ import HoverTip from "../HoverTip";
 import FocusOverlay, { RoundButton, useReducedMotion, type FocusPhase } from "../FocusOverlay";
 import { Cover, ClosedEdges, PH, PW } from "./Cover";
 import TripMap from "./TripMap";
+import ChevronIcon from "@/components/icons/ChevronIcon";
 import { TRIPS, type Trip } from "./trip";
 
 const LEAVES = TRIPS.length + 1; // the cover, then one leaf per trip
@@ -61,7 +62,7 @@ function Thumbs({ stop, onOpen }: { stop: Trip["stops"][number]; onOpen: (p: num
           type="button"
           onClick={() => onOpen(i)}
           aria-label={`${stop.name}: open photo ${i + 1} of ${stop.photos.length}, ${ph.caption}`}
-          className="relative -ml-2 h-11 w-11 overflow-hidden rounded-full bg-card ring-2 ring-[#fdfcfa] shadow-[0_1px_3px_rgba(30,5,37,0.25)] transition-transform duration-300 ease-out first:ml-0 hover:z-10 hover:-translate-y-1 hover:scale-110"
+          className="relative -ml-2 h-11 w-11 overflow-hidden rounded-full bg-card ring-2 ring-[#fdfcfa] shadow-[0_1px_3px_rgba(30,5,37,0.25)] transition-transform duration-300 ease-out first:ml-0 [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:scale-110"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={ph.src} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" />
@@ -89,7 +90,7 @@ const Itinerary = memo(function Itinerary({ trip, index, active, setActive, open
           return (
             <div key={s.name} className="relative border-t border-line-soft first:border-t-0">
               <button type="button" aria-expanded={on} onClick={() => setActive(on ? null : i)} className="group flex w-full items-start gap-3 py-3 text-left">
-                <span className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-geist text-[10px] font-semibold leading-none transition-colors duration-300 ${on ? "bg-primary text-background" : "bg-grape-light text-grape group-hover:bg-pink"}`}>{i + 1}</span>
+                <span className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-geist text-[10px] font-semibold leading-none transition-colors duration-300 ${on ? "bg-primary text-background" : "bg-grape-light text-grape [@media(hover:hover)]:group-hover:bg-pink"}`}>{i + 1}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="truncate font-geist text-caption text-muted">
                     {s.days}
@@ -472,6 +473,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
         if (turnLeaf ? (forward ? turned >= MAX_TURN : turned <= 0) : turned === 0) return;
         g.started = true;
         capture(e);
+        root.current!.dataset.dragging = "true";
         setPhoto(null);
         if (turnLeaf) {
           const leaf = forward ? turned : turned - 1;
@@ -520,6 +522,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
       if (forward ? turned >= MAX_TURN : turned <= 0) return;
       g.started = true;
       capture(e);
+      root.current!.dataset.dragging = "true";
       setPhoto(null);
       const leaf = forward ? turned : turned - 1;
       // Where along the page it was grabbed (never right at the spine, or it would spin)
@@ -545,6 +548,7 @@ function Book({ phase, turned, side, compact, nav, uid, api }: { phase: FocusPha
     // Only the finger holding the page lets it go
     if (g && g.id !== e.pointerId) return;
     gesture.current = null;
+    if (root.current) delete root.current.dataset.dragging;
     const dr = dragging.current;
     const pn = panning.current;
     if (!dr && !pn) return;
@@ -864,7 +868,7 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
         }`}
       >
         <RoundButton onClick={nav.prev} disabled={turned === 0} aria-label="Previous page" className="h-11 w-11 sm:h-9 sm:w-9">
-          <Chevron left />
+          <ChevronIcon dir="left" />
         </RoundButton>
         <div className="flex h-11 items-center gap-0.5 px-1 sm:h-9 sm:gap-1.5 sm:px-2">
           {TRIPS.map((t, i) => {
@@ -876,14 +880,14 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
                 onClick={() => nav.goTo(i + 1, "l")}
                 aria-label={`${t.title}, trip ${i + 1} of ${TRIPS.length}`}
                 aria-current={on ? "page" : undefined}
-                className="group/dot relative flex h-11 items-center justify-center px-1.5 sm:h-6 sm:px-0.5"
+                className="group/dot relative flex h-11 items-center justify-center rounded-full px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-grape sm:h-6 sm:px-0.5"
               >
                 <span
                   className={`block h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    on ? "w-5 bg-grape" : "w-1.5 bg-line group-hover/dot:bg-muted"
+                    on ? "w-5 bg-grape" : "w-1.5 bg-line [@media(hover:hover)]:group-hover/dot:bg-muted"
                   }`}
                 />
-                <span className="pointer-events-none absolute bottom-full mb-2 whitespace-nowrap rounded-md bg-midnight px-2 py-1 font-geist text-caption text-background opacity-0 shadow-[0_4px_12px_rgba(30,5,37,0.2)] transition-[opacity,transform] duration-200 group-hover/dot:-translate-y-0.5 group-hover/dot:opacity-100">
+                <span className="pointer-events-none absolute bottom-full mb-2 whitespace-nowrap rounded-md bg-midnight px-2 py-1 font-geist text-caption text-background opacity-0 shadow-[0_4px_12px_rgba(30,5,37,0.2)] transition-[opacity,transform] duration-200 [@media(hover:hover)]:group-hover/dot:-translate-y-0.5 [@media(hover:hover)]:group-hover/dot:opacity-100">
                   {t.title}
                 </span>
               </button>
@@ -891,7 +895,7 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
           })}
         </div>
         <RoundButton onClick={nav.next} disabled={atEnd} aria-label={turned === 0 ? "Open the book" : "Next page"} className="h-11 w-11 sm:h-9 sm:w-9">
-          <Chevron />
+          <ChevronIcon dir="right" />
         </RoundButton>
       </nav>
       {/* How to turn, until it's been done; then, on a phone, which page is in view */}
@@ -902,13 +906,5 @@ function BookStage({ phase, turned, side, compact, nav, atEnd, moves, uid, api }
         {hint}
       </p>
     </>
-  );
-}
-
-function Chevron({ left = false }: { left?: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style={{ transform: left ? "scaleX(-1)" : undefined }}>
-      <path d="M5.25 3 9.25 7l-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }

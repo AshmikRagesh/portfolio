@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useReportOnScreen, useReportWatching } from "@/lib/curiosity/watching";
+import ChevronIcon from "@/components/icons/ChevronIcon";
 
 /**
  * A case study screenshot or clip that opens larger when clicked — an expanded view over a
@@ -534,10 +535,10 @@ export function Expanded({
       {nav && (
         <>
           <button type="button" onClick={nav.onPrev} aria-label="Previous" className={`absolute left-[8px] top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white/90 ring-1 ring-white/15 backdrop-blur-md transition-colors duration-150 hover:bg-white/20 hover:text-white md:left-[24px] ${FOCUS}`}>
-            <Svg size={20}><path d="M15 6l-6 6 6 6" /></Svg>
+            <ChevronIcon dir="left" size={20} />
           </button>
           <button type="button" onClick={nav.onNext} aria-label="Next" className={`absolute right-[8px] top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white/90 ring-1 ring-white/15 backdrop-blur-md transition-colors duration-150 hover:bg-white/20 hover:text-white md:right-[24px] ${FOCUS}`}>
-            <Svg size={20}><path d="M9 6l6 6-6 6" /></Svg>
+            <ChevronIcon dir="right" size={20} />
           </button>
         </>
       )}

@@ -12,7 +12,9 @@
 //   a new page                          → "page"
 //
 // One sound per element entered, not per pixel moved; while something is being dragged
-// (an ancestor has data-dragging) hovering stays quiet. On phones, sliding a finger
+// (an ancestor has data-dragging) hovering stays quiet. Only the mouse moving onto something
+// counts: when things move or appear under a still pointer (an object flying in, a book's
+// pages turning, the page scrolling) the browser reports an enter too, and those used to tick. On phones, sliding a finger
 // sideways across a chart plays each bar it crosses.
 
 import { useEffect, useRef } from "react";
@@ -44,6 +46,7 @@ export default function SoundLayer() {
     let current: Element | null = null;
     let last = 0;
     let touch = false;
+    let moved = 0; // when the mouse itself last moved
     let sweep: { x: number; y: number; dir: "x" | "y" | null; el: Element | null } | null = null;
 
     const play = (s: ReturnType<typeof soundFor>) => {
@@ -65,12 +68,17 @@ export default function SoundLayer() {
     };
     const onKey = () => unlockSounds();
 
+    const onMove = (e: MouseEvent) => {
+      if (e.movementX || e.movementY) moved = performance.now();
+    };
     const onOver = (e: MouseEvent) => {
       if (touch || !(e.target instanceof Element)) return;
       const s = soundFor(e.target);
       if (!s || s.el === current) return;
       current = s.el;
       if (s.el.closest("[data-dragging]")) return;
+      // Something slid under a still pointer: no sound
+      if (performance.now() - moved > 120) return;
       play(s);
     };
     const onOut = (e: MouseEvent) => {
@@ -108,6 +116,7 @@ export default function SoundLayer() {
     const opts = { capture: true, passive: true } as const;
     document.addEventListener("pointerdown", onDown, opts);
     document.addEventListener("keydown", onKey, opts);
+    document.addEventListener("mousemove", onMove, opts);
     document.addEventListener("mouseover", onOver, opts);
     document.addEventListener("mouseout", onOut, opts);
     document.addEventListener("click", onClick, opts);
@@ -118,6 +127,7 @@ export default function SoundLayer() {
     return () => {
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("mousemove", onMove, true);
       document.removeEventListener("mouseover", onOver, true);
       document.removeEventListener("mouseout", onOut, true);
       document.removeEventListener("click", onClick, true);
