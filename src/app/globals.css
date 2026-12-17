@@ -3090,8 +3090,8 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 .folder-card-title {
   position: relative;
   font-family: var(--font-serif), "GT Alpina Trial", serif;
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 24px;
   letter-spacing: -0.2px;
   color: #32073e;
   text-wrap: balance;
@@ -3137,7 +3137,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 @media (min-width: 1024px) {
   .folder-card { padding: 16px; }
   .folder-card-body { margin: 0 -16px; padding: 0 16px; }
-  .folder-card-title { font-size: 18px; line-height: 24px; }
+  .folder-card-title { font-size: 22px; line-height: 28px; letter-spacing: -0.4px; }
   .folder-card-summary { font-size: 14px; line-height: 20px; -webkit-line-clamp: 6; }
   .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
 }
@@ -3247,7 +3247,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 /* With a picture: the demo sits under the text, full width */
 .folder-card--row .folder-media { flex: none; aspect-ratio: 4 / 3; margin: 8px 0 4px; }
 .folder-card--row .folder-card-body { margin: 0; padding: 0; gap: 4px; }
-.folder-card--row .folder-card-title { font-size: 18px; line-height: 24px; }
+.folder-card--row .folder-card-title { font-size: 20px; line-height: 28px; }
 .folder-card--row .folder-card-summary { -webkit-line-clamp: 2; font-size: 14px; line-height: 20px; }
 .folder-card--row .folder-card-foot { margin-top: 4px; padding-top: 0; border-top: 0; font-size: 12px; line-height: 16px; }
 a.folder-card--row:active { background: #f8f7f5; }
