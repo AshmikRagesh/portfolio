@@ -3256,19 +3256,23 @@ a.folder-card--row:active { background: #f8f7f5; }
   .folders *, .folders { transition: none !important; animation: none !important; }
 }
 
-/* Card titles: products on one line, articles on two at most, set tight */
+/* Card titles: same size for products and articles. Products stay on one line, articles
+   take two at most, set tight. 16 tablet, 20 desktop and phone sheet. */
+.folder-card .folder-card-title { font-size: 16px; }
 .folder-card[data-title="one"] .folder-card-title {
   display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-wrap: nowrap;
-  font-size: 16px; line-height: 24px;
+  line-height: 24px;
 }
 .folder-card[data-title="two"] .folder-card-title {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  line-height: 22px;
+  line-height: 20px;
   padding-bottom: 4px; margin-bottom: -4px; /* room for descenders under the clamp */
 }
 @media (min-width: 1024px) {
-  .folder-card[data-title="one"] .folder-card-title { font-size: 20px; line-height: 28px; }
+  .folder-card .folder-card-title { font-size: 20px; letter-spacing: -0.2px; }
+  .folder-card[data-title="one"] .folder-card-title { line-height: 28px; }
   .folder-card[data-title="two"] .folder-card-title { line-height: 24px; }
 }
-.folder-card--row[data-title="one"] .folder-card-title { font-size: 20px; line-height: 28px; }
+.folder-card--row .folder-card-title { font-size: 20px; }
+.folder-card--row[data-title="one"] .folder-card-title { line-height: 28px; }
 .folder-card--row[data-title="two"] .folder-card-title { line-height: 24px; }
