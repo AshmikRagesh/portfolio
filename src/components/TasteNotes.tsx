@@ -13,7 +13,7 @@ export default function TasteNotes() {
     <section
       id="notes"
       aria-labelledby="notes-heading"
-      className="page-container section-spacing scroll-mt-20 bg-background pb-[80px] md:pb-[96px] lg:pb-[120px]"
+      className="page-container section-spacing scroll-mt-20 bg-background pt-[128px] pb-[128px] md:pt-[128px] md:pb-[96px] lg:pt-[160px] lg:pb-[120px]"
     >
       {/* Header */}
       <header className="mb-10 md:mb-14">
