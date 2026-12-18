@@ -10,18 +10,17 @@
 //            and the sheets slide out to the right.
 //   Open     a click swings the cover wide, its items (three at most) slide out from under
 //            it one after another, and the folders after it glide over to make room (FLIP).
-//            Each item links straight to it.
+//            Each item links straight to it; clicking the folder again tucks them back in.
 // Phones (stacked, landscape):
 //   Tap      the papers lift out of the top and a bottom sheet slides up with everything
 //            in the folder (FolderSheet). When it goes, the papers settle back.
 //
-// One folder is always open on tablets and up: Products is already open when the page loads
-// (no motion on the way in), and clicking Articles tucks Products away and opens Articles.
-// Clicking the folder that's already open leaves it open. Phones start with both closed, since
-// opening means a bottom sheet over the page.
+// Tablets and up start with Products already open when the page loads (no motion on the way
+// in). Clicking Articles tucks Products away and opens Articles; clicking the open folder
+// closes it. Phones start with both closed, since opening means a bottom sheet over the page.
 //
 // Everything that moves is transform or opacity, on one calm ease-out, and every
-// transition can be interrupted midway. Reduced motion: everything switches instantly.
+// transition can be interrupted midway. Escape closes. Reduced motion: everything switches instantly.
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { folders } from "@/content/folders";
@@ -77,9 +76,7 @@ export default function Folders() {
     (id: string) => {
       window.clearTimeout(timer.current);
       if (!open) return openFolder(id);
-      // One folder always stays open: clicking the open one leaves it as it is
-      if (open === id) return;
-      const next = id;
+      const next = open === id ? null : id;
       if (reducedMotion()) return openFolder(next);
       setLeaving(open);
       timer.current = window.setTimeout(() => {
@@ -107,6 +104,16 @@ export default function Folders() {
     setLifted(null);
     if (id) shelfRef.current?.querySelector<HTMLElement>(`[data-folder="${id}"]`)?.focus({ preventScroll: true });
   }, [sheet]);
+
+  // Escape closes the open folder (the sheet has its own)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || sheet) return;
+      if (open && !leaving) toggle(open);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, leaving, sheet, toggle]);
 
   const sheetFolder = folders.find((f) => f.id === sheet);
 

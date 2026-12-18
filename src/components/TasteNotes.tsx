@@ -24,7 +24,10 @@ export default function TasteNotes() {
           Off the clock.
         </h2>
         <p className="m-0 mt-3 max-w-[560px] text-pretty font-body text-lead text-secondary md:mt-4 md:text-lead-md">
-          Things I build and write when nobody&rsquo;s asking. Open a folder.
+          Things I build and write when nobody&rsquo;s asking.{" "}
+          {/* Tablets and up open on Products; phones start closed and tap into a sheet */}
+          <span className="hidden md:inline">Click a folder to open or close it.</span>
+          <span className="md:hidden">Tap a folder to look inside.</span>
         </p>
       </header>
 
