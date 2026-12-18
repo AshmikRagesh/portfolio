@@ -2808,3 +2808,633 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .gb-ty-chip, .gb-ty-fill, .gb-ty-label { opacity: 1; transform: none; }
   .gb-ty-rise { opacity: 1; transform: none; }
 }
+
+/* ── Folders (components/folders) ──────────────────────────────────────────────
+   Board games, products and articles as glossy plastic folders. Portrait and side by side
+   from 768px (open in place); landscape and stacked on phones (tap opens a bottom sheet).
+   Every value is a multiple of 2/4px. Only transform and opacity animate, on two springs
+   sampled into linear() (see folders/motion.ts), each with a cubic-bezier fallback. */
+.folders {
+  --fw: 140px;  /* folder (tablet). Every size keeps the same shape */
+  --fh: 188px;
+  --fr: 8px;
+  --cw: 176px;  /* card in the strip: always as tall as the folder */
+  --ch: var(--fh);
+  --gap: 12px;
+  --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-lively: cubic-bezier(0.25, 1.04, 0.4, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1024px) {
+  .folders { --fw: 224px; --fh: 296px; --fr: 12px; --cw: 216px; }
+}
+
+/* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
+   powder-coated. --face is the solid colour, --hi the light falling from the top left,
+   --shade the far side turning away, --edge the darker lower rim. Plus the back panel,
+   and the stamp on the front sheet. */
+.folder[data-tone="terracotta"] {
+  --face: #c65a3c; --back-face: #9a3f27;
+  --hi: rgba(255, 236, 224, 0.16); --shade: rgba(40, 10, 0, 0.26); --edge: rgba(40, 10, 0, 0.22);
+  --glyph: #b44d30; --sticker: #ffd873; --sticker-ink: #3b1a0c;
+}
+.folder[data-tone="cobalt"] {
+  --face: #2f52a8; --back-face: #203a7a;
+  --hi: rgba(230, 238, 255, 0.16); --shade: rgba(4, 10, 40, 0.28); --edge: rgba(4, 10, 40, 0.24);
+  --glyph: #2f52a8; --sticker: #c9ecd6; --sticker-ink: #0f2444;
+}
+.folder[data-tone="olive"] {
+  --face: #6f7f3e; --back-face: #50602a;
+  --hi: rgba(246, 250, 226, 0.16); --shade: rgba(20, 26, 4, 0.26); --edge: rgba(20, 26, 4, 0.22);
+  --glyph: #5f6d33; --sticker: #fff3dc; --sticker-ink: #2a3014;
+}
+
+/* Paper: the guestbook notes' stock (.gb-paper), kept light: near-white cream with fine grain
+   and fibres, lit from the top left and falling off a touch towards the bottom right. One
+   paper for every folder: the sheets inside and the cards. */
+.folders, .folder-sheet-root {
+  --paper:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.05) 0%, rgba(90, 70, 40, 0) 45%),
+    var(--gb-grain),
+    #fdfcf8;
+  --paper-under:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 38%),
+    var(--gb-grain),
+    #f5f2eb;
+  --paper-edge: rgba(110, 90, 60, 0.14);
+  --paper-rule: rgba(110, 90, 60, 0.16);
+  --paper-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(110, 90, 60, 0.08),
+    0 0 0 1px var(--paper-edge),
+    0 1px 2px rgba(10, 0, 14, 0.06),
+    0 10px 20px -14px rgba(10, 0, 14, 0.2);
+  --paper-shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(110, 90, 60, 0.08),
+    0 0 0 1px var(--paper-edge),
+    0 1px 2px rgba(10, 0, 14, 0.06),
+    0 14px 24px -14px rgba(10, 0, 14, 0.24);
+}
+
+/* Card-stock texture for the folder's cover, back and tab: fine fibres, a few soft dents and
+   a little tooth, lit from the top left (as the article mailers' crumple was), centred on
+   mid-grey and overlaid on the colour so it only adds relief. */
+.folders, .folder--mini {
+  --folder-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='t' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.011' numOctaves='2' seed='4' stitchTiles='stitch' result='dents'/><feTurbulence type='fractalNoise' baseFrequency='0.08 0.3' numOctaves='2' seed='9' stitchTiles='stitch' result='fibres'/><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='2' stitchTiles='stitch' result='tooth'/><feComposite in='dents' in2='fibres' operator='arithmetic' k2='0.9' k3='0.1' result='a'/><feComposite in='a' in2='tooth' operator='arithmetic' k2='1' k3='0.1' result='height'/><feDiffuseLighting in='height' surfaceScale='1.2' diffuseConstant='1' lighting-color='white'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='2' intercept='-1.2'/><feFuncG type='linear' slope='2' intercept='-1.2'/><feFuncB type='linear' slope='2' intercept='-1.2'/></feComponentTransfer><feColorMatrix values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 0.5'/></filter><rect width='600' height='600' filter='url(%23t)'/></svg>");
+}
+
+/* One row, always: the folders never wrap. Closed folders keep their size; if an open
+   folder's cards don't fit, its strip gives way and scrolls sideways instead. */
+.folders-shelf {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+@media (min-width: 1024px) { .folders-shelf { gap: 64px; } }
+.folder-slot { display: flex; align-items: flex-start; flex-shrink: 0; min-width: 0; max-width: 100%; }
+.folder-slot[data-open] { flex-shrink: 1; }
+
+/* The folder: a button. Its shadow stays on the table; its body lifts. */
+.folder {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  z-index: 2;
+  width: var(--fw);
+  height: var(--fh);
+  margin-top: 12px; /* room for the tab */
+  border-radius: var(--fr);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.folder:focus-visible { outline: 2px solid #9D136A; outline-offset: 10px; }
+
+.folder-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -14px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 5, 37, 0.32), rgba(30, 5, 37, 0));
+  transition: transform 720ms var(--spring-soft), opacity 360ms ease;
+}
+.folder-body {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  will-change: transform;
+  transition: transform 720ms var(--spring-soft);
+}
+
+/* Back panel and its tab (slanted on the right, like a cut tab) */
+.folder-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--fr);
+  background:
+    var(--folder-tex) 0 0 / 600px 600px,
+    radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
+    radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
+    var(--back-face);
+  background-blend-mode: overlay, normal, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 var(--edge),
+    0 1px 2px rgba(10, 0, 14, 0.3);
+  transform-origin: left center;
+  transition: transform 760ms var(--spring-soft);
+}
+.folder-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 44%;
+  height: 24px;
+  border-radius: var(--fr) var(--fr) 0 0;
+  background: var(--folder-tex) 0 10px / 600px 600px, var(--back-face);
+  background-blend-mode: overlay, normal;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+
+/* Paper inside. The first shows a 2px sliver past the cover's edge at rest. */
+.folder-sheet {
+  position: absolute;
+  inset: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 12px 10px 0 0;
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--paper-edge), 0 1px 2px rgba(30, 5, 37, 0.16);
+  transform: translateX(12px);
+  will-change: transform;
+  transition: transform 780ms var(--spring-lively), opacity 220ms ease;
+}
+/* At rest a strip of the front sheet shows past the folder's right edge */
+.folder-sheet--1 { transform: translateX(20px); }
+.folder-sheet--2 { background: var(--paper-under); }
+.folder-sheet i { display: block; flex-shrink: 0; width: 28%; height: 2px; border-radius: 2px; background: rgba(82, 69, 85, 0.2); }
+.folder-sheet i:nth-of-type(2) { width: 20%; }
+.folder-glyph { flex-shrink: 0; width: 20px; height: 20px; margin-bottom: 2px; color: var(--glyph); }
+@media (min-width: 1024px) { .folder-glyph { width: 24px; height: 24px; } }
+
+/* The cover: the badges' soft-touch matte material, hinged on its left edge. A hairline
+   of light along the top rim, a darker lower rim, a tight contact shadow and a soft
+   ambient one. */
+.folder-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: var(--fr);
+  background:
+    var(--folder-tex) 0 0 / 600px 600px,
+    radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
+    radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
+    var(--face);
+  background-blend-mode: overlay, normal, normal, normal;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 2px 4px rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 var(--edge),
+    inset 0 -6px 10px -4px var(--edge),
+    0 1px 2px rgba(10, 0, 14, 0.3),
+    0 12px 22px -12px rgba(10, 0, 14, 0.5);
+  transition: transform 780ms var(--spring-soft);
+}
+/* No shine: the material is matte */
+.folder-gloss { display: none; }
+/* As on the badges: a fine inner bevel a few pixels in, like the pressed edge of a coin,
+   and a fine grain so it reads as a matte material, not flat paint */
+.folder-cover::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--fr) - 4px);
+  box-shadow: inset 0 1px 0 var(--edge), 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.folder-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-size: 80px 80px;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.folder--mini .folder-cover::before { inset: 2px; border-radius: 6px; }
+
+/* The label: a die-cut vinyl sticker. A white cut border round a printed panel in the
+   folder's sticker colour, the name in the serif, the count in caps. Its top right corner
+   has started to peel: cut away, with the white back folded over. It sits flat on the
+   cover, so only a thin shadow. */
+.folder-label {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: calc(100% - 8px);
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 1px 1px rgba(20, 4, 8, 0.28)) drop-shadow(0 4px 6px rgba(20, 4, 8, 0.16));
+}
+.folder-sticker {
+  display: block;
+  padding: 3px;
+  border-radius: 10px;
+  background: #fff;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.folder-print {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 12px 6px 10px;
+  border-radius: 7px;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+}
+/* The peeled corner: the sticker's white back, folded down over the cut */
+.folder-label::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 0 0 4px;
+  background: linear-gradient(to top right, #d9d3c8 0%, #f6f3ee 46%, #fff 50%, transparent 50%);
+  pointer-events: none;
+}
+.folder-name {
+  overflow: hidden;
+  font-family: var(--font-serif), "GT Alpina Trial", serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+.folder-count {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+@media (min-width: 1024px) {
+  .folder-cover { padding: 16px; }
+  .folder-name { font-size: 18px; line-height: 22px; }
+  .folder-count { font-size: 11px; line-height: 14px; }
+}
+/* The "open" button on a phone's cover (hidden from tablets up) */
+.folder-go {
+  display: none;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #32073e;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(30, 5, 37, 0.2), 0 6px 12px -6px rgba(30, 5, 37, 0.3);
+}
+
+/* Hover (mouse and trackpad): a peek. It lifts, the cover swings a little, the paper flicks out */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .folder:not([data-open]):hover .folder-body { transform: translateY(-4px); }
+  .folder:not([data-open]):hover .folder-shadow { transform: scale(0.92); opacity: 0.7; }
+  .folder:not([data-open]):hover .folder-cover { transform: rotateY(-16deg); }
+  .folder:not([data-open]):hover .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
+  .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
+  .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
+}
+.folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
+.folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
+
+/* Open: the cover swings wide, the back folds in behind it, the paper goes (it's the cards now) */
+.folder[data-open] .folder-back { transform: scaleX(0.36); }
+.folder[data-open] .folder-shadow { transform: translateX(-36%) scaleX(0.4); }
+.folder[data-open] .folder-cover { transform: rotateY(-70deg); }
+/* Open, the folder's box still spans its full width over the first card: only the swung
+   cover takes clicks (to close it), so the card underneath can be clicked */
+.folder[data-open] { pointer-events: none; }
+.folder[data-open] .folder-cover { pointer-events: auto; }
+.folder[data-open] .folder-sheet { opacity: 0; pointer-events: none; transform: translateX(calc(var(--fw) * 0.4)); transition-delay: 0ms; }
+
+/* The strip of items beside an open folder. It tucks under the swung cover. */
+.folder-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  min-width: 0;
+  /* A few px of padding on every side: the strip scrolls, so it clips anything outside its
+     box, and without it the first card lost its left edge line */
+  margin: 0 0 -12px calc(var(--fw) * -0.6 - 4px);
+  padding: 4px 4px 12px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px; /* snap to the padding, not the edge, so the gap stays */
+  scrollbar-width: none;
+}
+.folder-strip::-webkit-scrollbar { display: none; }
+
+
+.folder-strip-item {
+  --from: calc((var(--i) * (var(--cw) + var(--gap)) + var(--fw) * 0.36) * -1);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  animation: folder-card-in 620ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 55ms + 70ms);
+}
+.folder-strip[data-leaving] .folder-strip-item {
+  animation: folder-card-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation-delay: calc((var(--n) - 1 - var(--i)) * 30ms);
+}
+@keyframes folder-card-in {
+  0% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
+  24% { opacity: 1; }
+}
+@keyframes folder-card-out {
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.92); }
+}
+
+/* An item card: a light sheet. The title and summary at the top, an optional photo or demo
+   video filling the middle, and the date at the bottom. */
+.folder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: var(--cw);
+  height: var(--ch);
+  margin-top: 12px;
+  padding: 12px 14px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+  text-decoration: none;
+  transition: box-shadow 240ms ease, transform 420ms var(--spring-soft);
+}
+a.folder-card--card:hover { transform: translateY(-2px); box-shadow: var(--paper-shadow-lift); }
+/* In the strip: 8px + the strip's 4px padding = the folder's 12px, so tops line up */
+.folder-card.folder-strip-item { margin-top: 8px; }
+a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
+
+/* Photo or demo video: fills the space between the text and the date, set into the page with a
+   hairline */
+.folder-media {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-height: 64px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(60, 40, 20, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.1);
+}
+.folder-media--stamp {
+  display: grid;
+  place-items: center;
+  background: none;
+  box-shadow: none;
+}
+/* A rubber stamp: ink pressed unevenly into the paper (a noise mask knocks out specks),
+   slightly turned, in the site's grape */
+.folder-stamp {
+  padding: 6px 12px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--paper-bg, #fdfcf8), inset 0 0 0 3px currentColor;
+  font-family: var(--font-brand), "Geist", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(157, 19, 106, 0.78);
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.9'/></filter><rect width='160' height='160' filter='url(%23m)'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.9'/></filter><rect width='160' height='160' filter='url(%23m)'/></svg>");
+}
+@media (max-width: 1023px) { .folder-stamp { padding: 4px 8px; font-size: 12px; line-height: 16px; letter-spacing: 1.6px; } }
+.folder-card--row .folder-media--stamp { aspect-ratio: auto; padding: 16px 0; }
+.folder-media img,
+.folder-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.folder-media--empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  background: rgba(60, 40, 20, 0.025);
+  box-shadow: none;
+  outline: 1px dashed rgba(110, 90, 60, 0.3);
+  outline-offset: -1px;
+  font-family: var(--font-brand), "Geist", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6f6d6b;
+}
+
+/* Title and summary */
+.folder-card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 -14px;
+  padding: 0 14px;
+  overflow: hidden;
+}
+.folder-card-body { gap: 4px; }
+.folder-card-title {
+  position: relative;
+  font-family: var(--font-serif), "GT Alpina Trial", serif;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+  color: #32073e;
+  text-wrap: balance;
+}
+/* DS caption sizes: 12/16 on tablet, 14/20 (caption-lg) on desktop */
+.folder-card-summary {
+  position: relative;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: #565351;
+  text-wrap: pretty;
+}
+.folder-card--card[data-media] .folder-card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.folder-card--card[data-media] .folder-card-body { flex: 0 0 auto; }
+.folder-card--card[data-media] .folder-card-foot { padding-top: 0; border-top: 0; }
+.folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
+.folder-card-foot {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #6f6d6b;
+}
+.folder-card-meta { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Cards show just the arrow; the sheet's rows have room for "Medium" too */
+.folder-card-source { display: none; }
+.folder-card--row .folder-card-source { display: inline; }
+.folder-card[data-placeholder] .folder-card-title { color: #6f6d6b; }
+/* Tablet cards are short: a card with a picture keeps just the title, details and picture */
+@media (max-width: 1023px) {
+  .folder-card--card[data-media] .folder-card-summary { display: none; }
+}
+@media (min-width: 1024px) {
+  .folder-card { padding: 16px; }
+  .folder-card-body { margin: 0 -16px; padding: 0 16px; }
+  .folder-card-title { font-size: 18px; line-height: 24px; }
+  .folder-card-summary { font-size: 14px; line-height: 20px; -webkit-line-clamp: 6; }
+  .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
+}
+
+/* The small folder in the sheet's header: always peeking */
+.folder--mini { --fw: 56px; --fh: 72px; --fr: 8px; margin-top: 10px; pointer-events: none; }
+.folder--mini .folder-back::before { top: -6px; height: 14px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%); }
+.folder--mini .folder-sheet { inset: 6px 6px 8px; gap: 4px; padding: 6px 4px 0 0; }
+.folder--mini .folder-sheet--1 { transform: translateX(12px) rotate(3deg); }
+.folder--mini .folder-sheet--2 { transform: translateX(6px) rotate(1deg); }
+.folder--mini .folder-glyph { width: 14px; height: 14px; }
+.folder--mini .folder-cover { padding: 0; transform: rotateY(-16deg); }
+.folder--mini .folder-shadow { bottom: -8px; height: 16px; }
+
+.folders-rise { animation: folders-rise 640ms var(--spring-soft) backwards; animation-delay: calc(var(--i) * 50ms + 120ms); }
+@keyframes folders-rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+
+/* ── Phones: big landscape folders, one under the other; a tap opens the bottom sheet ── */
+@media (max-width: 767px) {
+  .folders-shelf { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 48px; }
+  .folders-shelf .folder-slot { width: 100%; }
+  .folders-shelf .folder-strip { display: none; }
+  .folders-shelf .folder { width: 100%; max-width: 480px; height: 256px; margin-top: 24px; --fr: 16px; }
+  .folders-shelf .folder-body { perspective: 900px; }
+  .folders-shelf .folder-back::before { top: -12px; width: 36%; height: 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%); }
+  /* The papers stand in the folder; only a sliver shows over the flap until a tap lifts them */
+  .folders-shelf .folder-sheet { inset: auto 16px auto 16px; top: 14px; height: 72%; padding: 10px 14px 0 0; transform: rotate(0.6deg); transition-duration: 820ms; }
+  .folders-shelf .folder-sheet--2 { top: 6px; left: 28px; right: 24px; transform: rotate(-1.4deg); }
+  .folders-shelf .folder-glyph { width: 20px; height: 20px; }
+  /* The cover is the front flap: a little lower than the back, hinged at the bottom */
+  .folders-shelf .folder-cover { inset: 28px 0 0; padding: 16px; transform-origin: center bottom; }
+  .folders-shelf .folder-print { padding: 8px 14px 8px 12px; }
+  .folders-shelf .folder-name { font-size: 20px; line-height: 24px; }
+  .folders-shelf .folder-count { font-size: 12px; line-height: 16px; }
+  .folders-shelf .folder-go { display: grid; }
+  /* Tap: the flap tips forward, the papers lift out, the folder rises off its shadow */
+  .folders-shelf .folder:active .folder-body,
+  .folders-shelf .folder[data-lifted] .folder-body { transform: translateY(-4px) scale(0.99); }
+  .folders-shelf .folder[data-lifted] .folder-shadow { transform: scale(0.92); opacity: 0.6; }
+  .folders-shelf .folder[data-lifted] .folder-cover { transform: rotateX(-8deg); }
+  .folders-shelf .folder[data-lifted] .folder-sheet--1 { transform: translateY(-28px) rotate(-0.6deg); }
+  .folders-shelf .folder[data-lifted] .folder-sheet--2 { transform: translateY(-34px) rotate(-1.6deg); transition-delay: 30ms; }
+}
+
+/* ── The bottom sheet (phones) ── */
+.folder-sheet-root { position: fixed; inset: 0; z-index: 80; }
+.folder-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 5, 37, 0.34);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.folder-sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 24px 24px 0 0;
+  background: #fff;
+  box-shadow: inset 0 1px 0 #fff, 0 -16px 40px -12px rgba(30, 5, 37, 0.32);
+  will-change: transform;
+}
+.folder-sheet-head {
+  flex-shrink: 0;
+  padding: 8px 20px 16px;
+  border-bottom: 1px solid #eeece8;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.folder-sheet-handle { display: block; width: 40px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: #dcd8d1; }
+.folder-sheet-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #f8f7f5;
+  color: #32073e;
+}
+.folder-sheet-close:focus-visible { outline: 2px solid #9D136A; outline-offset: 2px; }
+.folder-sheet-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 24px;
+}
+.folder-sheet-list li + li { border-top: 1px solid #eeece8; }
+.folder-card--row {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 16px 0;
+  gap: 4px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* With a picture: the demo sits under the text, full width */
+.folder-card--row .folder-media { flex: none; aspect-ratio: 4 / 3; margin: 8px 0 4px; }
+.folder-card--row .folder-card-body { margin: 0; padding: 0; gap: 4px; }
+.folder-card--row .folder-card-title { font-size: 18px; line-height: 24px; }
+.folder-card--row .folder-card-summary { -webkit-line-clamp: 2; font-size: 14px; line-height: 20px; }
+.folder-card--row .folder-card-foot { margin-top: 4px; padding-top: 0; border-top: 0; font-size: 12px; line-height: 16px; }
+a.folder-card--row:active { background: #f8f7f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .folders *, .folders { transition: none !important; animation: none !important; }
+}
