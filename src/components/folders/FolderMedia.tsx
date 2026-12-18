@@ -12,8 +12,8 @@ import { FilmStrip } from "@phosphor-icons/react";
 import type { FolderMedia as Media } from "@/content/folders";
 import { reducedMotion } from "./motion";
 
-// Long enough for a card to finish sliding in (the slow auto-open included)
-const SETTLE_MS = 1300;
+// Long enough for a card to finish sliding in
+const SETTLE_MS = 800;
 
 export default function FolderMedia({ media, placeholder }: { media?: Media; placeholder?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
