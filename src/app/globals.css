@@ -3108,18 +3108,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
   .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
 }
-/* The auto-open: the same open, slower and eased in at both ends, so it starts without a
-   jolt and settles without a snap. The cards follow a beat later, further apart. */
-.folders[data-auto] .folder-body,
-.folders[data-auto] .folder-cover,
-.folders[data-auto] .folder-back,
-.folders[data-auto] .folder-shadow { transition-duration: 1200ms; transition-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1); }
-.folders[data-auto] .folder-sheet { transition-duration: 600ms; }
-.folders[data-auto] .folder-strip-item {
-  animation-duration: 1000ms;
-  animation-timing-function: cubic-bezier(0.3, 0.1, 0.1, 1);
-  animation-delay: calc(var(--i) * 110ms + 260ms);
-}
+/* Products is put open at load with no motion: everything jumps straight to its open state */
+.folders[data-instant], .folders[data-instant] * { transition: none !important; animation: none !important; }
 .folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
 .folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
 
