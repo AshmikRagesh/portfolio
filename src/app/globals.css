@@ -3108,12 +3108,18 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
   .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
 }
-/* The auto-open's peek: the hover peek, played once on its own just before it swings open */
-.folder[data-peek]:not([data-open]) .folder-body { transform: translateY(-4px); }
-.folder[data-peek]:not([data-open]) .folder-shadow { transform: scale(0.92); opacity: 0.7; }
-.folder[data-peek]:not([data-open]) .folder-cover { transform: rotateY(-16deg); }
-.folder[data-peek]:not([data-open]) .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
-.folder[data-peek]:not([data-open]) .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
+/* The auto-open: the same open, slower and eased in at both ends, so it starts without a
+   jolt and settles without a snap. The cards follow a beat later, further apart. */
+.folders[data-auto] .folder-body,
+.folders[data-auto] .folder-cover,
+.folders[data-auto] .folder-back,
+.folders[data-auto] .folder-shadow { transition-duration: 1200ms; transition-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1); }
+.folders[data-auto] .folder-sheet { transition-duration: 600ms; }
+.folders[data-auto] .folder-strip-item {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.1, 1);
+  animation-delay: calc(var(--i) * 110ms + 260ms);
+}
 .folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
 .folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
 

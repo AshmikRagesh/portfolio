@@ -12,22 +12,36 @@ import { FilmStrip } from "@phosphor-icons/react";
 import type { FolderMedia as Media } from "@/content/folders";
 import { reducedMotion } from "./motion";
 
+// Long enough for a card to finish sliding in (the slow auto-open included)
+const SETTLE_MS = 1300;
+
 export default function FolderMedia({ media, placeholder }: { media?: Media; placeholder?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
 
-  // Play only while at least half the card is on screen
+  // Play only while at least half the card is on screen, and not before the card has slid
+  // into place (starting a video mid-motion costs frames)
   useEffect(() => {
     const v = video.current;
     if (!v || reducedMotion()) return;
+    let seen = false;
+    let ready = false;
+    const t = window.setTimeout(() => {
+      ready = true;
+      if (seen) v.play().catch(() => {});
+    }, SETTLE_MS);
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
+        seen = e.isIntersecting;
+        if (seen && ready) v.play().catch(() => {});
+        else if (!seen) v.pause();
       },
       { threshold: 0.5 },
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      window.clearTimeout(t);
+      io.disconnect();
+    };
   }, []);
 
   if (!media) {
