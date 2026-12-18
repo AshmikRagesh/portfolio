@@ -15,8 +15,9 @@
 //   Tap      the papers lift out of the top and a bottom sheet slides up with everything
 //            in the folder (FolderSheet). When it goes, the papers settle back.
 //
-// First visit: once most of the shelf has been in view for AUTO_OPEN_MS, the first folder
-// (Products) opens by itself and stays open until the visitor closes it. Not on phones,
+// First visit: as soon as the whole first folder (Products) is on screen and the page has
+// settled for a beat (SETTLE_MS, so a fast scroll past doesn't fire it), it peeks the way it
+// does on hover, then swings open (PEEK_MS later) and stays open until the visitor closes it. Not on phones,
 // where opening means a bottom sheet over the page, and never once they've clicked a folder.
 //
 // Everything that moves is transform or opacity, on one calm ease-out, and every
@@ -33,14 +34,19 @@ import { glide, isPhone, measure, reducedMotion, type Rects } from "./motion";
 const TUCK_MS = 260;
 // On phones: how long the papers lift before the sheet comes up
 const LIFT_MS = 140;
-// How long the shelf has to stay in view before the first folder opens by itself
-const AUTO_OPEN_MS = 1500;
+// Auto-open: how long the whole first folder must stay on screen (a scroll that's still
+// moving keeps resetting it), then how long it peeks before it swings open
+const SETTLE_MS = 300;
+const PEEK_MS = 380;
+// "Whole folder in view": a hair under 1, since sub-pixel edges never quite reach 1
+const IN_VIEW = 0.98;
 
 export default function Folders() {
   const [open, setOpen] = useState<string | null>(null);
   const [leaving, setLeaving] = useState<string | null>(null);
   const [lifted, setLifted] = useState<string | null>(null);
   const [sheet, setSheet] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(null);
 
   const shelfRef = useRef<HTMLUListElement>(null);
   const firstRects = useRef<Rects | null>(null);
@@ -58,27 +64,33 @@ export default function Folders() {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  // Open the first folder by itself once the shelf has been in view for a moment
+  // Open the first folder by itself once all of it is on screen: settle, peek, open
   useEffect(() => {
-    const shelf = shelfRef.current;
-    if (!shelf || isPhone() || !("IntersectionObserver" in window)) return;
+    const first = shelfRef.current?.querySelector<HTMLElement>(`[data-folder="${folders[0].id}"]`);
+    if (!first || isPhone() || !("IntersectionObserver" in window)) return;
     let wait: number | undefined;
     const io = new IntersectionObserver(
       ([entry]) => {
         window.clearTimeout(wait);
         if (autoDone.current) return io.disconnect();
-        if (!entry.isIntersecting) return;
+        if (entry.intersectionRatio < IN_VIEW) return;
         wait = window.setTimeout(() => {
           if (autoDone.current || isPhone()) return;
           autoDone.current = true;
           io.disconnect();
-          firstRects.current = measure(shelfRef.current);
-          setOpen((cur) => cur ?? folders[0].id);
-        }, AUTO_OPEN_MS);
+          const go = () => {
+            setPeek(null);
+            firstRects.current = measure(shelfRef.current);
+            setOpen((cur) => cur ?? folders[0].id);
+          };
+          if (reducedMotion()) return go();
+          setPeek(folders[0].id);
+          wait = window.setTimeout(go, PEEK_MS);
+        }, SETTLE_MS);
       },
-      { threshold: 0.6 },
+      { threshold: [0, 0.5, IN_VIEW, 1] },
     );
-    io.observe(shelf);
+    io.observe(first);
     return () => {
       window.clearTimeout(wait);
       io.disconnect();
@@ -151,6 +163,7 @@ export default function Folders() {
                 data-tone={f.tone}
                 data-open={isOpen && leaving !== f.id ? "" : undefined}
                 data-lifted={lifted === f.id ? "" : undefined}
+                data-peek={peek === f.id ? "" : undefined}
                 aria-expanded={isOpen || sheet === f.id}
                 aria-controls={`folder-${f.id}`}
                 aria-label={`${f.name}, ${countLabel(f)}`}

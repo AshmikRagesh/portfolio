@@ -3125,6 +3125,12 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
   .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
 }
+/* The auto-open's peek: the hover peek, played once on its own just before it swings open */
+.folder[data-peek]:not([data-open]) .folder-body { transform: translateY(-4px); }
+.folder[data-peek]:not([data-open]) .folder-shadow { transform: scale(0.92); opacity: 0.7; }
+.folder[data-peek]:not([data-open]) .folder-cover { transform: rotateY(-16deg); }
+.folder[data-peek]:not([data-open]) .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
+.folder[data-peek]:not([data-open]) .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
 .folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
 .folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
 
