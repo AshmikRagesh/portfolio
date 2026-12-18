@@ -48,6 +48,8 @@ export default function ItemCard({
   const data = {
     "data-placeholder": item.placeholder ? "" : undefined,
     "data-media": hasMedia ? "" : undefined,
+    // Products leave the date out: their title stays on one line. Articles get two lines.
+    "data-title": item.meta ? "two" : "one",
   };
   if (!item.href || item.placeholder) {
     return (

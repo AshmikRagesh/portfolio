@@ -2762,8 +2762,8 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    Every value is a multiple of 2/4px. Only transform and opacity animate, on two springs
    sampled into linear() (see folders/motion.ts), each with a cubic-bezier fallback. */
 .folders {
-  --fw: 140px;  /* folder (tablet). Every size keeps the same shape */
-  --fh: 188px;
+  --fw: 140px;  /* folder (tablet) */
+  --fh: 204px;
   --fr: 8px;
   --cw: 176px;  /* card in the strip: always as tall as the folder */
   --ch: var(--fh);
@@ -2773,7 +2773,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1024px) {
-  .folders { --fw: 224px; --fh: 296px; --fr: 12px; --cw: 216px; }
+  .folders { --fw: 224px; --fh: 320px; --fr: 12px; --cw: 216px; }
 }
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
@@ -3220,8 +3220,8 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 .folder-card-title {
   position: relative;
   font-family: var(--font-serif), "GT Alpina Trial", serif;
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 24px;
   letter-spacing: -0.2px;
   color: #32073e;
   text-wrap: balance;
@@ -3267,7 +3267,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 @media (min-width: 1024px) {
   .folder-card { padding: 16px; }
   .folder-card-body { margin: 0 -16px; padding: 0 16px; }
-  .folder-card-title { font-size: 18px; line-height: 24px; }
+  .folder-card-title { font-size: 22px; line-height: 28px; letter-spacing: -0.4px; }
   .folder-card-summary { font-size: 14px; line-height: 20px; -webkit-line-clamp: 6; }
   .folder-card--card[data-media] .folder-card-summary { -webkit-line-clamp: 2; }
 }
@@ -3377,7 +3377,7 @@ a.folder-card:focus-visible { outline: 2px solid #9D136A; outline-offset: 4px; }
 /* With a picture: the demo sits under the text, full width */
 .folder-card--row .folder-media { flex: none; aspect-ratio: 4 / 3; margin: 8px 0 4px; }
 .folder-card--row .folder-card-body { margin: 0; padding: 0; gap: 4px; }
-.folder-card--row .folder-card-title { font-size: 18px; line-height: 24px; }
+.folder-card--row .folder-card-title { font-size: 20px; line-height: 28px; }
 .folder-card--row .folder-card-summary { -webkit-line-clamp: 2; font-size: 14px; line-height: 20px; }
 .folder-card--row .folder-card-foot { margin-top: 4px; padding-top: 0; border-top: 0; font-size: 12px; line-height: 16px; }
 a.folder-card--row:active { background: #f8f7f5; }
@@ -3385,3 +3385,24 @@ a.folder-card--row:active { background: #f8f7f5; }
 @media (prefers-reduced-motion: reduce) {
   .folders *, .folders { transition: none !important; animation: none !important; }
 }
+
+/* Card titles: same size for products and articles. Products stay on one line, articles
+   take two at most, set tight. 16 tablet, 20 desktop and phone sheet. */
+.folder-card .folder-card-title { font-size: 16px; letter-spacing: -0.4px; }
+.folder-card[data-title="one"] .folder-card-title {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-wrap: nowrap;
+  line-height: 24px;
+}
+.folder-card[data-title="two"] .folder-card-title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  line-height: 20px;
+  padding-bottom: 4px; margin-bottom: -4px; /* room for descenders under the clamp */
+}
+@media (min-width: 1024px) {
+  .folder-card .folder-card-title { font-size: 20px; }
+  .folder-card[data-title="one"] .folder-card-title { line-height: 28px; }
+  .folder-card[data-title="two"] .folder-card-title { line-height: 24px; }
+}
+.folder-card--row .folder-card-title { font-size: 20px; }
+.folder-card--row[data-title="one"] .folder-card-title { line-height: 28px; }
+.folder-card--row[data-title="two"] .folder-card-title { line-height: 24px; }
