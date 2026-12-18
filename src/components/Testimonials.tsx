@@ -28,7 +28,7 @@ export default async function Testimonials() {
       <div className="relative w-full bg-primary py-10 text-white md:py-14 lg:py-20">
         <PaperTooth />
         <div className="page-container relative">
-          <div className="px-6 md:px-8 lg:px-12">
+          <div>
             {/* Header */}
             <div className="mb-8 pb-5 shadow-[inset_0_-1px_0_rgba(255,255,255,0.22)] md:mb-10">
               <h2
