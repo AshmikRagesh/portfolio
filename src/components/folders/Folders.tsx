@@ -15,6 +15,10 @@
 //   Tap      the papers lift out of the top and a bottom sheet slides up with everything
 //            in the folder (FolderSheet). When it goes, the papers settle back.
 //
+// First visit: once most of the shelf has been in view for AUTO_OPEN_MS, the first folder
+// (Products) opens by itself and stays open until the visitor closes it. Not on phones,
+// where opening means a bottom sheet over the page, and never once they've clicked a folder.
+//
 // Everything that moves is transform or opacity, on one calm ease-out, and every
 // transition can be interrupted midway. Escape closes. Reduced motion: everything switches instantly.
 
@@ -29,6 +33,8 @@ import { glide, isPhone, measure, reducedMotion, type Rects } from "./motion";
 const TUCK_MS = 260;
 // On phones: how long the papers lift before the sheet comes up
 const LIFT_MS = 140;
+// How long the shelf has to stay in view before the first folder opens by itself
+const AUTO_OPEN_MS = 1500;
 
 export default function Folders() {
   const [open, setOpen] = useState<string | null>(null);
@@ -39,6 +45,8 @@ export default function Folders() {
   const shelfRef = useRef<HTMLUListElement>(null);
   const firstRects = useRef<Rects | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  // Set once the first folder has opened by itself, or the visitor has clicked a folder
+  const autoDone = useRef(false);
 
   // After a layout change, glide the folders from where they were
   useLayoutEffect(() => {
@@ -49,6 +57,33 @@ export default function Folders() {
   }, [open]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // Open the first folder by itself once the shelf has been in view for a moment
+  useEffect(() => {
+    const shelf = shelfRef.current;
+    if (!shelf || isPhone() || !("IntersectionObserver" in window)) return;
+    let wait: number | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(wait);
+        if (autoDone.current) return io.disconnect();
+        if (!entry.isIntersecting) return;
+        wait = window.setTimeout(() => {
+          if (autoDone.current || isPhone()) return;
+          autoDone.current = true;
+          io.disconnect();
+          firstRects.current = measure(shelfRef.current);
+          setOpen((cur) => cur ?? folders[0].id);
+        }, AUTO_OPEN_MS);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(shelf);
+    return () => {
+      window.clearTimeout(wait);
+      io.disconnect();
+    };
+  }, []);
 
   const openFolder = useCallback((id: string | null) => {
     firstRects.current = measure(shelfRef.current);
@@ -73,6 +108,7 @@ export default function Folders() {
 
   const onFolder = useCallback(
     (id: string) => {
+      autoDone.current = true;
       if (!isPhone()) return toggle(id);
       // Phones: lift the papers, then bring the sheet up
       window.clearTimeout(timer.current);
