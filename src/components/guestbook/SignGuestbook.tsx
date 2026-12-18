@@ -16,6 +16,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { Undo2 } from "lucide-react";
 import Cta from "@/components/Cta";
 import GuestSheet from "./GuestSheet";
+import ThankYou from "./ThankYou";
 import SignaturePad from "./SignaturePad";
 import { GB_LIMITS, GUESTBOOK_PATH, RELATIONS, normaliseLinkedIn, type GuestRelation } from "@/lib/guestbook/shared";
 
@@ -25,6 +26,14 @@ export const CLOSED_EVENT = "guestbook:closed";
 export const openSignSheet = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
 type Phase = "writing" | "sending" | "sent";
+
+/** The pad under the letter, bottom page first: how far each sticks out below (b), how far
+ *  in from each side (l, r: a little uneven, as real pages never line up), and its tone */
+const PAD_PAGES = [
+  { b: 10, l: 4, r: 3, tone: 0.9 },
+  { b: 7, l: 2.5, r: 2, tone: 0.93 },
+  { b: 4, l: 1, r: 1.5, tone: 0.965 },
+];
 
 const EMPTY = { text: "", name: "", role: "", link: "", relation: "colleague" as GuestRelation | "", website: "" };
 
@@ -132,27 +141,35 @@ export default function SignGuestbook() {
     }
   }
 
-  const first = form.name.trim().split(" ")[0];
 
   return (
-    <GuestSheet open={open} onClose={close} label="Sign the guestbook" width="md:max-w-[640px]" panelClassName="gb-pad-lift">
+    <GuestSheet open={open} onClose={close} label="Sign the guestbook" width="md:max-w-[640px]" panelClassName={phase === "sent" ? "gb-pad-lift" : "gb-pad-lift gb-pad-lift--on-pad"}
+      behind={
+        // The letter is the top page of a pad: under it, the pad's next pages show only as
+        // thin edges along the bottom, each a shade deeper and a touch narrower, the way a
+        // notepad's block of pages reads from just above. Their tops stay under the letter's
+        // torn edge. The thank-you is torn off on its own, so it has no pad.
+        phase === "sent" ? null : (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+            {PAD_PAGES.map((pg, i) => (
+              <div
+                key={i}
+                className={`gb-paper gb-pad-page absolute rounded-[2px] ${i === 0 ? "gb-pad-page--base" : ""}`}
+                style={{ left: pg.l, right: pg.r, top: 10, bottom: -pg.b, filter: `brightness(${pg.tone})` }}
+              />
+            ))}
+          </div>
+        )
+      }>
       {/* A pad, not a single sheet: two pages peek out under the one being written on, and
           the top page has the torn edge, tooth, laid lines and fibres of real paper (.gb-real) */}
-      <div className="relative md:px-3 md:pb-5 md:pt-2">
-        <div aria-hidden="true" className="gb-paper gb-pad-under absolute inset-x-[18px] bottom-[8px] top-5 hidden rotate-[0.7deg] rounded-[2px] md:block" />
-        <div aria-hidden="true" className="gb-paper gb-pad-under absolute inset-x-[14px] bottom-[14px] top-4 hidden -rotate-[0.4deg] rounded-[2px] md:block" />
+      <div className="relative">
         {/* The top page's torn edge is a mask, which would cut off its own box-shadow, so the
             shadow is a drop-shadow on the sheet's panel (.gb-pad-lift) and follows the tear */}
         <div className="relative">
-        <div className="gb-paper gb-pad-top gb-real gb-slip relative rounded-[2px] px-5 pb-6 pt-8 text-heading max-md:rounded-b-none md:px-10 md:pb-7 md:pt-9">
+        <div className={`gb-paper gb-pad-top gb-real relative rounded-[2px] px-5 pb-6 pt-8 ${phase === "sent" ? "" : "gb-slip"} text-heading max-md:rounded-b-none md:px-10 md:pb-7 md:pt-9`}>
           {phase === "sent" ? (
-            <div className="flex flex-col items-start gap-4 py-4" aria-live="polite">
-              <h2 className="m-0 font-heading text-[28px] font-normal leading-[32px] tracking-[-1px] text-heading">Thank you, {first}.</h2>
-              <p className="m-0 max-w-[440px] font-body text-[14px] leading-[22px] text-secondary">Your note is on its way to Ashmik. It&apos;ll show up in the guestbook soon.</p>
-              <Cta size="sm" onClick={close}>
-                Back to the guestbook
-              </Cta>
-            </div>
+            <ThankYou note={{ id: "preview", name: form.name.trim(), role: form.role.trim(), text: form.text.trim(), link: "", signature: strokes }} />
           ) : (
             <form onSubmit={submit} noValidate className="flex flex-col">
               {/* Salutation — also the note's label */}

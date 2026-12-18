@@ -70,8 +70,8 @@ export default function BlankPage({ index }: { index: number }) {
 
       {/* Dot-grid paper where the note would be written */}
       <span className="gb-dots relative -mx-4 flex flex-1 flex-col gap-2 px-4 pb-6 pt-1 md:-mx-5 md:px-5">
-        <span className="relative font-heading text-[18px] leading-[26px] text-heading">Worked together?</span>
-        <span className="relative font-body text-[12px] leading-[16px] text-secondary">Leave a line or two. The pen&apos;s already out.</span>
+        <span className="relative font-heading text-[18px] leading-[26px] text-heading lg:text-[20px] lg:leading-[28px]">Worked together?</span>
+        <span className="relative font-body text-[14px] leading-[20px] text-secondary">Leave a line or two. The pen&apos;s already out.</span>
       </span>
 
       {/* The line to sign on, with the pen resting across it */}

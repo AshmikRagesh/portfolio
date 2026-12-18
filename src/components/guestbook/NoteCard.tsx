@@ -16,16 +16,16 @@ const FULL = {
   page: "p-5 md:p-6",
   top: "mb-5",
   note: "-mx-5 px-5 pb-[28px] text-[20px] leading-[28px] md:-mx-6 md:px-6 lg:text-[22px]",
-  sign: "-mb-11 -mt-[20px] h-[68px] w-[160px] lg:-mb-12 lg:-mr-1 lg:h-[72px] lg:w-[168px]",
-  hand: "-mb-8 -mt-[12px] text-[32px] leading-[40px]",
+  sign: "-mb-12 -mt-[22px] h-[76px] w-[180px] lg:-mb-14 lg:-mr-1 lg:h-[84px] lg:w-[196px]",
+  hand: "-mb-8 -mt-[12px] text-[36px] leading-[44px]",
   cite: "mt-6 pt-[14px]",
 };
 const COMPACT = {
   page: "p-4 md:p-5",
   top: "mb-4",
-  note: "-mx-4 px-4 pb-[26px] text-[18px] leading-[26px] md:-mx-5 md:px-5",
-  sign: "-mb-8 -mt-[16px] -mr-1 h-[52px] w-[120px]",
-  hand: "-mb-6 -mt-[8px] text-[26px] leading-[32px]",
+  note: "-mx-4 px-4 pb-[26px] text-[18px] leading-[26px] [--gb-rule:26px] md:-mx-5 md:px-5 lg:pb-[28px] lg:text-[20px] lg:leading-[28px] lg:[--gb-rule:28px]",
+  sign: "-mb-9 -mt-[18px] -mr-1 h-[60px] w-[140px] lg:-mb-10 lg:h-[68px] lg:w-[160px]",
+  hand: "-mb-6 -mt-[8px] text-[30px] leading-[36px] lg:text-[34px] lg:leading-[40px]",
   cite: "mt-5 pt-3",
 };
 
@@ -75,7 +75,7 @@ export default function NoteCard({
           (negative margin out to the paper's edge), one rule per line */}
       <blockquote
         className={`gb-ruled relative m-0 flex-1 font-heading font-normal not-italic tracking-[0px] text-heading ${S.note}`}
-        style={{ "--gb-rule": compact ? "26px" : "28px" } as React.CSSProperties}
+        style={compact ? undefined : ({ "--gb-rule": "28px" } as React.CSSProperties)}
       >
         <p className="relative m-0">{note.text}</p>
       </blockquote>

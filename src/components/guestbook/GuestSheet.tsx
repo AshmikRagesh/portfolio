@@ -17,6 +17,7 @@ export default function GuestSheet({
   children,
   width = "md:max-w-[560px]",
   panelClassName = "",
+  behind,
 }: {
   open: boolean;
   onClose: () => void;
@@ -26,6 +27,8 @@ export default function GuestSheet({
   width?: string;
   /** Extra classes on the scrolling panel (a drop-shadow here isn't clipped by the scroll) */
   panelClassName?: string;
+  /** Drawn behind the panel, outside the scroll, so nothing in it gets clipped (pages of a pad) */
+  behind?: ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -96,11 +99,12 @@ export default function GuestSheet({
           shown ? "translate-y-0 scale-100 opacity-100" : "max-md:translate-y-full md:translate-y-6 md:scale-[0.94] md:opacity-0"
         }`}
       >
+        {behind}
         <div
           ref={panel}
           tabIndex={-1}
           data-lenis-prevent
-          className={`max-h-[92dvh] w-full overflow-y-auto overscroll-contain outline-none max-md:rounded-t-[16px] ${panelClassName}`}
+          className={`relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain outline-none max-md:rounded-t-[16px] ${panelClassName}`}
         >
           {children}
         </div>
