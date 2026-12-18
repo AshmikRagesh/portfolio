@@ -20,7 +20,7 @@ export function measure(root: HTMLElement | null): Rects {
 }
 
 /** Plays each [data-flip] element from where it was (first) to where it is now. */
-export function glide(root: HTMLElement | null, first: Rects) {
+export function glide(root: HTMLElement | null, first: Rects, duration = 640) {
   if (!root || reducedMotion()) return;
   const easing = springSoft();
   root.querySelectorAll<HTMLElement>("[data-flip]").forEach((el) => {
@@ -30,7 +30,7 @@ export function glide(root: HTMLElement | null, first: Rects) {
     const dx = a.left - b.left;
     const dy = a.top - b.top;
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 640, easing });
+    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration, easing });
   });
 }
 

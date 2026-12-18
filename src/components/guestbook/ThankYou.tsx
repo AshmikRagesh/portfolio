@@ -1,9 +1,8 @@
 "use client";
 
 // ── Guestbook: the page after signing ────────────────────────────────────────
-// One plain sheet. On the left, a sent moment plays first: a grape circle draws round,
-// fills, a white tick is drawn inside and "Signed and sent" slides in beside it, then the
-// thank-you and the line under it rise in.
+// One plain sheet. On the left, the thank-you and the line under it rise in, with a small
+// success sound.
 // On the right, the guest's own note sits as it will in the guestbook (same notepad card,
 // their words, their signature writing itself out), and once the ink is down a round rubber
 // stamp lands on its corner with the date. No button: the × and the scrim take them back.
@@ -86,8 +85,8 @@ export default function ThankYou({ note }: { note: PublicNote }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = window.setTimeout(() => setPress(1), reduce ? 0 : STAMP_AFTER);
-    // A small success sound as the tick is drawn
-    const done = window.setTimeout(() => playSound("done"), reduce ? 0 : 480);
+    // A small success sound as the thank-you rises in
+    const done = window.setTimeout(() => playSound("done"), reduce ? 0 : 100);
     return () => {
       window.clearTimeout(t);
       window.clearTimeout(done);
@@ -109,25 +108,11 @@ export default function ThankYou({ note }: { note: PublicNote }) {
   return (
     <div className="flex flex-col gap-10 py-4 md:flex-row md:items-center md:gap-12 md:py-8" aria-live="polite">
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Sent: a grape circle draws round, fills, and a white tick is drawn inside it (with
-            one soft ripple out), then a bold "Signed and sent" slides in beside it */}
-        <p className="gb-ty-chip m-0 inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(50,7,62,0.12)] bg-white/70 py-1 pl-1 pr-3 shadow-[0_1px_2px_rgba(50,7,62,0.06)]">
-          <span className="gb-ty-badge relative flex h-[22px] w-[22px] shrink-0 items-center justify-center" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="22" height="22" className="relative block overflow-visible">
-              <circle className="gb-ty-fill" cx="14" cy="14" r="14" fill="#9D136A" />
-              <path className="gb-ty-check" d="M8.4 14.6l3.7 3.6 7.6-8" pathLength={1} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-          <span className="gb-ty-label font-body text-[14px] font-medium leading-[20px] text-heading">
-            Signed and sent
-          </span>
-        </p>
-
-        <h2 className="gb-ty-rise m-0 mt-5 font-heading text-[36px] font-normal leading-[40px] tracking-[-1.5px] text-heading [--d:900ms] md:text-[44px] md:leading-[48px]">
+        <h2 className="gb-ty-rise m-0 font-heading text-[36px] font-normal leading-[40px] tracking-[-1.5px] text-heading [--d:100ms] md:text-[44px] md:leading-[48px]">
           Thank you, <span className="text-grape">{first}</span>.
         </h2>
 
-        <p className="gb-ty-rise m-0 mt-4 max-w-[320px] font-body text-[16px] leading-[24px] text-secondary [--d:1100ms]">
+        <p className="gb-ty-rise m-0 mt-4 max-w-[320px] font-body text-[16px] leading-[24px] text-secondary [--d:300ms]">
           Your note goes to Ashmik first, and nothing is public yet. Once he approves it, it goes up in the guestbook as this card, with your name, role and signature.
         </p>
       </div>

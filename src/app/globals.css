@@ -2775,22 +2775,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 /* Guestbook thank-you: the guest's note shown at a size that fits the sheet */
 .gb-preview .gb-ruled { font-size: 16px; line-height: 24px; --gb-rule: 24px; padding-bottom: 24px; }
 
-/* Thank-you, played like a pen at work: the tick is drawn, "Signed and sent" is written in
-   beside it, then the thank-you and its line rise in */
-/* The sent badge: the ring draws round (380ms), the disc fills with a small pop, the tick is
-   drawn inside, one soft ripple goes out, and the label slides in */
-.gb-ty-chip { opacity: 0; transform: translateY(4px) scale(0.96); transform-origin: left center; animation: gb-ty-label 380ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms forwards; }
-.gb-ty-fill { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.6); animation: gb-ty-fill 320ms cubic-bezier(0.3, 1.5, 0.5, 1) 300ms forwards; }
-.gb-ty-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gb-ty-draw 300ms cubic-bezier(0.6, 0, 0.3, 1) 460ms forwards; }
-.gb-ty-badge::after {
-  content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 1.5px solid #9D136A;
-  opacity: 0; pointer-events: none; animation: gb-ty-ripple 700ms cubic-bezier(0.2, 0.6, 0.3, 1) 480ms forwards;
-}
-.gb-ty-label { opacity: 0; transform: translateX(-4px); animation: gb-ty-label 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms forwards; }
-@keyframes gb-ty-draw { to { stroke-dashoffset: 0; } }
-@keyframes gb-ty-fill { to { opacity: 1; transform: scale(1); } }
-@keyframes gb-ty-ripple { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
-@keyframes gb-ty-label { to { opacity: 1; transform: none; } }
+/* Thank-you: the heading and its line rise in */
 .gb-ty-rise { opacity: 0; transform: translateY(8px); animation: gb-ty-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards; }
 @keyframes gb-ty-rise { to { opacity: 1; transform: none; } }
 /* The round stamp: lands in a blink (ink doesn't drift in), at its own angle, multiplied
@@ -2803,9 +2788,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   100% { opacity: 1; transform: rotate(var(--r, -10deg)) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gb-ty-chip, .gb-ty-fill, .gb-ty-check, .gb-ty-badge::after, .gb-ty-label, .gb-ty-rise, .gb-stamp { animation: none; }
-  .gb-ty-check { stroke-dashoffset: 0; }
-  .gb-ty-chip, .gb-ty-fill, .gb-ty-label { opacity: 1; transform: none; }
+  .gb-ty-rise, .gb-stamp { animation: none; }
   .gb-ty-rise { opacity: 1; transform: none; }
 }
 
@@ -3124,6 +3107,18 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   .folder:not([data-open]):hover .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
   .folder:not([data-open]):hover .folder-sheet--2 { transform: translateX(calc(var(--fw) * 0.16)) rotate(1deg); transition-delay: 30ms; }
   .folder:not([data-open]):active .folder-body { transform: translateY(-3px) scale(0.98); transition-duration: 180ms; }
+}
+/* The auto-open: the same open, slower and eased in at both ends, so it starts without a
+   jolt and settles without a snap. The cards follow a beat later, further apart. */
+.folders[data-auto] .folder-body,
+.folders[data-auto] .folder-cover,
+.folders[data-auto] .folder-back,
+.folders[data-auto] .folder-shadow { transition-duration: 1200ms; transition-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1); }
+.folders[data-auto] .folder-sheet { transition-duration: 600ms; }
+.folders[data-auto] .folder-strip-item {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.1, 1);
+  animation-delay: calc(var(--i) * 110ms + 260ms);
 }
 .folder:not([data-open]):focus-visible .folder-cover { transform: rotateY(-16deg); }
 .folder:not([data-open]):focus-visible .folder-sheet--1 { transform: translateX(calc(var(--fw) * 0.3)) rotate(3deg); }
