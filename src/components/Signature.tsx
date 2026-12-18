@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { smoothPath } from "@/lib/guestbook/smooth";
 
 // Hand-drawn signature in blue pen ink. The first time it scrolls into view it's written
 // out like a real signature: strokes go in order, left to right, at one steady pen speed
@@ -64,7 +65,7 @@ export default function Signature({ strokes, label, className = "" }: { strokes:
     strokes.map((d, i) => (
       <path
         key={i}
-        d={d}
+        d={smoothPath(d)}
         pathLength={1}
         style={timing[i] && { transitionDuration: `${timing[i].duration}s`, transitionDelay: `${timing[i].delay}s` }}
         fill="none"
