@@ -15,7 +15,7 @@ import Image from "next/image";
 import PaperTooth from "@/components/PaperTooth";
 
 // The social buttons: four overlapping matte buttons in their own colours (LinkedIn blue,
-// X black, mail red, GitHub graphite; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
+// X black, GitHub green, mail red last; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
 // a button rises above the others, grows and tips a little, with a springy overshoot (kept
 // on purpose: it's the footer's one playful moment).
 const SOCIAL =
@@ -46,6 +46,15 @@ const socialLinks = [
     tiltClass: "hover:-rotate-3",
     icon: (
       <img loading="lazy" decoding="async" src="/icons/social-x.svg" alt="" className={MARK} />
+    ),
+  },
+  {
+    label: "GitHub",
+    href: GITHUB,
+    color: "#238636",
+    tiltClass: "hover:rotate-3",
+    icon: (
+      <img loading="lazy" decoding="async" src="/icons/social-github.svg" alt="" className={MARK} />
     ),
   },
 ];
@@ -623,7 +632,7 @@ export default function Footer() {
               aria-label="Copy Ashmik's email address"
               onClick={() => window.dispatchEvent(new Event(COPY_EMAIL_EVENT))}
               className={`${SOCIAL} hover:rotate-3`}
-              style={{ marginRight: "-4px", ["--z" as string]: socialLinks.length + 1, ["--badge" as string]: "#ea4335" }}
+              style={{ ["--z" as string]: socialLinks.length + 1, ["--badge" as string]: "#ea4335" }}
             >
               {/* The original filled envelope */}
               <svg viewBox="0 0 24 24" aria-hidden="true" className={MAIL_MARK}>
@@ -631,18 +640,6 @@ export default function Footer() {
                 <path fill="currentColor" d="M3 9.1V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.1l-8.47 5.27a1 1 0 0 1-1.06 0L3 9.1Z" />
               </svg>
             </button>
-            {/* GitHub, after the mail button: the personal profile, as in the hero's contributions */}
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              data-cursor="hover"
-              className={`${SOCIAL} hover:-rotate-6`}
-              style={{ ["--z" as string]: socialLinks.length + 2, ["--badge" as string]: "#2b3137" }}
-            >
-              <img loading="lazy" decoding="async" src="/icons/social-github.svg" alt="" className={MARK} />
-            </a>
           </div>
 
         </div>
