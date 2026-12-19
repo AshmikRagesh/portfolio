@@ -5,6 +5,14 @@ import { cookieName, isUnlocked, lockedPath } from "@/lib/caseLock";
 // password screen at the same address, and its images and videos aren't served.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // The password screen lives only at the case study's own address (rewritten below);
+  // its internal /locked/… route is never a page of its own
+  if (pathname === "/locked" || pathname.startsWith("/locked/")) {
+    const res = NextResponse.rewrite(new URL("/not-found-page", request.url), { status: 404 });
+    res.headers.set("X-Robots-Tag", "noindex");
+    return res;
+  }
+
   const hit = lockedPath(pathname);
   if (!hit) return NextResponse.next();
 
@@ -25,6 +33,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // One entry per locked case study in lib/caseLock (its page, plus any asset folders)
-  matcher: ["/works/tcs-search", "/works/tcs-search/:path*", "/images/tcs-search/:path*", "/videos/tcs-search/:path*"],
+  // The internal password route, then one entry per locked case study in lib/caseLock
+  // (its page, plus any asset folders)
+  matcher: ["/locked", "/locked/:path*", "/works/tcs-search", "/works/tcs-search/:path*", "/images/tcs-search/:path*", "/videos/tcs-search/:path*"],
 };
