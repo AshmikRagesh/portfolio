@@ -2707,7 +2707,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-image: url("/textures/matte-grain.webp");
   background-size: 80px 80px;
   opacity: 0.07;
   mix-blend-mode: soft-light;
@@ -2836,14 +2836,16 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    and fibres, lit from the top left and falling off a touch towards the bottom right. One
    paper for every folder: the sheets inside and the cards. */
 .folders, .folder-sheet-root {
+  /* The guestbook grain, pre-rendered (a live SVG noise filter here slowed scrolling) */
+  --paper-grain: url("/textures/paper-grain.webp") 0 0 / 240px 240px;
   --paper:
     linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40%),
     radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.05) 0%, rgba(90, 70, 40, 0) 45%),
-    var(--gb-grain),
+    var(--paper-grain),
     #fdfcf8;
   --paper-under:
     linear-gradient(155deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 38%),
-    var(--gb-grain),
+    var(--paper-grain),
     #f5f2eb;
   --paper-edge: rgba(110, 90, 60, 0.14);
   --paper-rule: rgba(110, 90, 60, 0.16);
@@ -2865,7 +2867,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    a little tooth, lit from the top left (as the article mailers' crumple was), centred on
    mid-grey and overlaid on the colour so it only adds relief. */
 .folders, .folder--mini {
-  --folder-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='t' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.011' numOctaves='2' seed='4' stitchTiles='stitch' result='dents'/><feTurbulence type='fractalNoise' baseFrequency='0.08 0.3' numOctaves='2' seed='9' stitchTiles='stitch' result='fibres'/><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='2' stitchTiles='stitch' result='tooth'/><feComposite in='dents' in2='fibres' operator='arithmetic' k2='0.9' k3='0.1' result='a'/><feComposite in='a' in2='tooth' operator='arithmetic' k2='1' k3='0.1' result='height'/><feDiffuseLighting in='height' surfaceScale='1.2' diffuseConstant='1' lighting-color='white'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='2' intercept='-1.2'/><feFuncG type='linear' slope='2' intercept='-1.2'/><feFuncB type='linear' slope='2' intercept='-1.2'/></feComponentTransfer><feColorMatrix values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 0.5'/></filter><rect width='600' height='600' filter='url(%23t)'/></svg>");
+  --folder-tex: url("/textures/folder-card-stock.webp");
 }
 
 /* One row, always: the folders never wrap. Closed folders keep their size; if an open
@@ -3016,7 +3018,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-image: url("/textures/matte-grain.webp");
   background-size: 80px 80px;
   opacity: 0.07;
   mix-blend-mode: soft-light;

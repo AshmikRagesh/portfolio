@@ -62,16 +62,26 @@ export function useCursorLight(
       target = near ? { x: u * view.w, y: v * view.h } : { ...rest };
       const inside = u > -0.2 && u < 1.2 && v > -0.2 && v < 1.2;
       lean = inside ? { x: Math.max(-1, Math.min(1, (u - 0.5) * 2)), y: Math.max(-1, Math.min(1, (v - 0.5) * 2)) } : { x: 0, y: 0 };
+      if (!raf) raf = requestAnimationFrame(tick);
     };
+    // Eases towards the target, then sleeps once it's there (snapped, so nothing creeps by
+    // a fraction of a pixel); the next pointer move wakes it. An idle page runs no loop.
     const tick = () => {
       now.x += (target.x - now.x) * 0.12;
       now.y += (target.y - now.y) * 0.12;
       leanNow = { x: leanNow.x + (lean.x - leanNow.x) * 0.1, y: leanNow.y + (lean.y - leanNow.y) * 0.1 };
+      const settled =
+        Math.abs(target.x - now.x) < 0.05 && Math.abs(target.y - now.y) < 0.05 &&
+        Math.abs(lean.x - leanNow.x) < 0.001 && Math.abs(lean.y - leanNow.y) < 0.001;
+      if (settled) {
+        now.x = target.x;
+        now.y = target.y;
+        leanNow = { ...lean };
+      }
       set();
-      raf = requestAnimationFrame(tick);
+      raf = settled ? 0 : requestAnimationFrame(tick);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);

@@ -1,4 +1,5 @@
 import type { ProjectType, Discipline } from "@/components/Tag";
+import { LOCKED } from "@/lib/caseLock";
 
 // ── Featured works data ───────────────────────────────────────────────────────
 // Cards render in order: the two main works as "flagship" rows, then the "standard" pair
@@ -128,10 +129,13 @@ export const artemisDesignSystem: FeaturedWork = {
 export const roomFor = (work: FeaturedWork) => String(101 + Math.max(0, featuredWorks.indexOf(work)));
 
 // The case studies that come after this one on the homepage — skipping works without a
-// page and wrapping round to the start; a page that isn't listed leads to the first ones
+// page and wrapping round to the start; a page that isn't listed leads to the first ones.
+// Password-locked case studies (lib/caseLock) are never offered: the home page card is the
+// only way in, so no other page links to them.
+const isLocked = (w: FeaturedWork) => w.href.startsWith("/works/") && w.href.slice(7) in LOCKED;
 export function nextWorks(href: string, count = 2): FeaturedWork[] {
   const pages = featuredWorks.filter((w) => w.href !== "#");
   const i = pages.findIndex((w) => w.href === href);
-  const others = [...pages.slice(i + 1), ...pages.slice(0, Math.max(i, 0))];
+  const others = [...pages.slice(i + 1), ...pages.slice(0, Math.max(i, 0))].filter((w) => !isLocked(w));
   return others.slice(0, count);
 }
