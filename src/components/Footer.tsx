@@ -8,14 +8,14 @@ import { chimeBell, ringBell } from "@/components/host/bellSound";
 import { celebrate, useMoment } from "@/lib/bella/progress";
 import BellaLine from "@/components/bella/BellaLine";
 import { useVideoGlasses } from "@/lib/curiosity/watching";
-import { COPY_EMAIL_EVENT, EMAIL, LINKEDIN, X_PROFILE } from "@/lib/contact";
+import { COPY_EMAIL_EVENT, EMAIL, GITHUB, LINKEDIN, X_PROFILE } from "@/lib/contact";
 import TimerBoard, { messageBoardWidth } from "@/components/host/TimerBoard";
 import { track } from "@/lib/curiosity/report";
 import Image from "next/image";
 import PaperTooth from "@/components/PaperTooth";
 
-// The social buttons: three overlapping matte buttons in their own colours (LinkedIn blue,
-// X black, mail red; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
+// The social buttons: four overlapping matte buttons in their own colours (LinkedIn blue,
+// X black, mail red, GitHub graphite; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
 // a button rises above the others, grows and tips a little, with a springy overshoot (kept
 // on purpose: it's the footer's one playful moment).
 const SOCIAL =
@@ -24,7 +24,7 @@ const SOCIAL =
   "focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9E4FF] md:size-[60px]";
 // The same filled marks the original coloured circles used
 const MARK_BASE = "relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/social:-translate-y-[1px]";
-// Sized by eye so the three read as the same weight: the LinkedIn and X files fill their
+// Sized by eye so the marks read as the same weight: the LinkedIn, X and GitHub files fill their
 // box, the envelope's drawing sits inside padding, so it's drawn a size up
 const MARK = `${MARK_BASE} h-[18px] w-[18px] md:h-[22px] md:w-[22px]`;
 const MAIL_MARK = `${MARK_BASE} h-[22px] w-[22px] md:h-[28px] md:w-[28px]`;
@@ -623,7 +623,7 @@ export default function Footer() {
               aria-label="Copy Ashmik's email address"
               onClick={() => window.dispatchEvent(new Event(COPY_EMAIL_EVENT))}
               className={`${SOCIAL} hover:rotate-3`}
-              style={{ ["--z" as string]: socialLinks.length + 1, ["--badge" as string]: "#ea4335" }}
+              style={{ marginRight: "-4px", ["--z" as string]: socialLinks.length + 1, ["--badge" as string]: "#ea4335" }}
             >
               {/* The original filled envelope */}
               <svg viewBox="0 0 24 24" aria-hidden="true" className={MAIL_MARK}>
@@ -631,6 +631,18 @@ export default function Footer() {
                 <path fill="currentColor" d="M3 9.1V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.1l-8.47 5.27a1 1 0 0 1-1.06 0L3 9.1Z" />
               </svg>
             </button>
+            {/* GitHub, after the mail button: the personal profile, as in the hero's contributions */}
+            <a
+              href={GITHUB}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              data-cursor="hover"
+              className={`${SOCIAL} hover:-rotate-6`}
+              style={{ ["--z" as string]: socialLinks.length + 2, ["--badge" as string]: "#2b3137" }}
+            >
+              <img loading="lazy" decoding="async" src="/icons/social-github.svg" alt="" className={MARK} />
+            </a>
           </div>
 
         </div>
