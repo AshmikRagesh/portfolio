@@ -2707,7 +2707,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-image: url("/textures/matte-grain.webp");
   background-size: 80px 80px;
   opacity: 0.07;
   mix-blend-mode: soft-light;
@@ -2865,7 +2865,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    a little tooth, lit from the top left (as the article mailers' crumple was), centred on
    mid-grey and overlaid on the colour so it only adds relief. */
 .folders, .folder--mini {
-  --folder-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='t' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.011' numOctaves='2' seed='4' stitchTiles='stitch' result='dents'/><feTurbulence type='fractalNoise' baseFrequency='0.08 0.3' numOctaves='2' seed='9' stitchTiles='stitch' result='fibres'/><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='2' stitchTiles='stitch' result='tooth'/><feComposite in='dents' in2='fibres' operator='arithmetic' k2='0.9' k3='0.1' result='a'/><feComposite in='a' in2='tooth' operator='arithmetic' k2='1' k3='0.1' result='height'/><feDiffuseLighting in='height' surfaceScale='1.2' diffuseConstant='1' lighting-color='white'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='2' intercept='-1.2'/><feFuncG type='linear' slope='2' intercept='-1.2'/><feFuncB type='linear' slope='2' intercept='-1.2'/></feComponentTransfer><feColorMatrix values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 0.5'/></filter><rect width='600' height='600' filter='url(%23t)'/></svg>");
+  --folder-tex: url("/textures/folder-card-stock.webp");
 }
 
 /* One row, always: the folders never wrap. Closed folders keep their size; if an open
@@ -2920,7 +2920,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   inset: 0;
   border-radius: var(--fr);
   background:
-    var(--folder-tex) 0 0 / 600px 600px,
+    var(--folder-tex) 0 -10px / 240px 350px no-repeat,
     radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
     radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
     var(--back-face);
@@ -2940,7 +2940,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   width: 44%;
   height: 24px;
   border-radius: var(--fr) var(--fr) 0 0;
-  background: var(--folder-tex) 0 10px / 600px 600px, var(--back-face);
+  background: var(--folder-tex) 0 0 / 240px 350px no-repeat, var(--back-face);
   background-blend-mode: overlay, normal;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
@@ -2983,7 +2983,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   overflow: hidden;
   border-radius: var(--fr);
   background:
-    var(--folder-tex) 0 0 / 600px 600px,
+    var(--folder-tex) 0 -10px / 240px 350px no-repeat,
     radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
     radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
     var(--face);
@@ -3016,7 +3016,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='80' height='80' filter='url(%23g)'/></svg>");
+  background-image: url("/textures/matte-grain.webp");
   background-size: 80px 80px;
   opacity: 0.07;
   mix-blend-mode: soft-light;
