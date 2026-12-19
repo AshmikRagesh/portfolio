@@ -2836,14 +2836,16 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
    and fibres, lit from the top left and falling off a touch towards the bottom right. One
    paper for every folder: the sheets inside and the cards. */
 .folders, .folder-sheet-root {
+  /* The guestbook grain, pre-rendered (a live SVG noise filter here slowed scrolling) */
+  --paper-grain: url("/textures/paper-grain.webp") 0 0 / 240px 240px;
   --paper:
     linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40%),
     radial-gradient(140% 100% at 100% 100%, rgba(90, 70, 40, 0.05) 0%, rgba(90, 70, 40, 0) 45%),
-    var(--gb-grain),
+    var(--paper-grain),
     #fdfcf8;
   --paper-under:
     linear-gradient(155deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 38%),
-    var(--gb-grain),
+    var(--paper-grain),
     #f5f2eb;
   --paper-edge: rgba(110, 90, 60, 0.14);
   --paper-rule: rgba(110, 90, 60, 0.16);
