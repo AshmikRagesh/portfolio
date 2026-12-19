@@ -2922,7 +2922,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   inset: 0;
   border-radius: var(--fr);
   background:
-    var(--folder-tex) 0 -10px / 240px 350px no-repeat,
+    var(--folder-tex) 0 0 / 600px 600px,
     radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
     radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
     var(--back-face);
@@ -2942,7 +2942,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   width: 44%;
   height: 24px;
   border-radius: var(--fr) var(--fr) 0 0;
-  background: var(--folder-tex) 0 0 / 240px 350px no-repeat, var(--back-face);
+  background: var(--folder-tex) 0 10px / 600px 600px, var(--back-face);
   background-blend-mode: overlay, normal;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
@@ -2985,7 +2985,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   overflow: hidden;
   border-radius: var(--fr);
   background:
-    var(--folder-tex) 0 -10px / 240px 350px no-repeat,
+    var(--folder-tex) 0 0 / 600px 600px,
     radial-gradient(120% 120% at 28% 18%, var(--hi) 0%, transparent 55%),
     radial-gradient(110% 110% at 76% 92%, var(--shade) 0%, transparent 62%),
     var(--face);
