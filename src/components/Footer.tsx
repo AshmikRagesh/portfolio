@@ -14,8 +14,8 @@ import { track } from "@/lib/curiosity/report";
 import Image from "next/image";
 import PaperTooth from "@/components/PaperTooth";
 
-// The social buttons: four overlapping matte buttons in their own colours (LinkedIn blue,
-// X black, GitHub olive, mail red last; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
+// The social buttons: overlapping matte buttons in their own colours (LinkedIn blue,
+// X black, mail red last; a GitHub olive one is ready behind SHOW_GITHUB; .social-badge in globals.css), carrying the original filled white marks. A ring in the footer's colour keeps the overlaps clean. On hover
 // a button rises above the others, grows and tips a little, with a springy overshoot (kept
 // on purpose: it's the footer's one playful moment).
 const SOCIAL =
@@ -30,6 +30,9 @@ const MARK = `${MARK_BASE} h-[18px] w-[18px] md:h-[22px] md:w-[22px]`;
 const MAIL_MARK = `${MARK_BASE} h-[22px] w-[22px] md:h-[28px] md:w-[28px]`;
 // The Octocat is a silhouette with no solid block like the "in" or the X, so it's drawn a size up too
 const GITHUB_MARK = `${MARK_BASE} h-[22px] w-[22px] md:h-[28px] md:w-[28px]`;
+
+// GitHub is off for now; set this to true to bring its badge back between X and mail
+const SHOW_GITHUB = false;
 
 const socialLinks = [
   {
@@ -50,7 +53,7 @@ const socialLinks = [
       <img loading="lazy" decoding="async" src="/icons/social-x.svg" alt="" className={MARK} />
     ),
   },
-  {
+  ...(SHOW_GITHUB ? [{
     label: "GitHub",
     href: GITHUB,
     color: "#7a9a24", // the Articles folder olive, saturated to sit with the LinkedIn blue and mail red
@@ -58,7 +61,7 @@ const socialLinks = [
     icon: (
       <img loading="lazy" decoding="async" src="/icons/social-github.svg" alt="" className={GITHUB_MARK} />
     ),
-  },
+  }] : []),
 ];
 
 // Bell height on phone / tablet / desktop
