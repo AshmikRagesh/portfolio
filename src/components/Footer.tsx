@@ -53,7 +53,7 @@ const socialLinks = [
   {
     label: "GitHub",
     href: GITHUB,
-    color: "#6f7f3e", // the olive of the Articles folder
+    color: "#7a9a24", // the Articles folder olive, saturated to sit with the LinkedIn blue and mail red
     tiltClass: "hover:rotate-3",
     icon: (
       <img loading="lazy" decoding="async" src="/icons/social-github.svg" alt="" className={GITHUB_MARK} />
