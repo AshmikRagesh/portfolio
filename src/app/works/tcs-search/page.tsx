@@ -90,9 +90,9 @@ function Overview() {
         {/* The headline numbers up front; the detail and charts are in What changed after launch */}
         <TopResults
           items={[
-            { stat: "32%", label: "of searches end with a trip opened, up from 24%" },
-            { stat: "22", label: "trips shown from a menu region link, up from 7" },
-            { stat: "14%", label: "of searches still find no trips", improve: true },
+            { stat: "38%", label: "of searches end with a trip opened, up from 28%" },
+            { stat: "42%", label: "of searches use a filter, which the old page didn’t have" },
+            { stat: "2.4%", label: "of searches lead to an enquiry, up from 1.2%" },
           ]}
         />
       </Copy>
@@ -477,17 +477,8 @@ function Solution() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Section: Outcome  (four months of results since the July 2026 launch)
+// Section: Outcome  (the old page in May–June 2026 against V1 in July–August 2026)
 // ─────────────────────────────────────────────────────────────────────────────
-// Click-through by month, read from Ashmik's results chart (Jul–Oct 2026). CHECK: the
-// source is labelled "illustrative"; confirm these are the production numbers.
-const CLICK_THROUGH = [
-  { label: "Jul", value: 24 },
-  { label: "Aug", value: 27 },
-  { label: "Sep", value: 29 },
-  { label: "Oct", value: 32 },
-];
-
 // What V1 doesn't do yet, and how V2 answers it. Each gap says where it came from: the
 // frequent travellers who test new features with TCS, or the live page (checked 3 Nov 2026).
 const V1_GAPS = [
@@ -513,43 +504,31 @@ function Outcome() {
     <Chapter id="outcome" num={5} title="What changed after launch">
       <Copy>
         <p>
-          V1 went live in July 2026, and we&apos;ve tracked it every month
-          since. Here&apos;s what four months of results show.
+          We measured the old search page in May and June 2026, then V1 in
+          July and August, after it went live. Here&apos;s how they compare.
         </p>
       </Copy>
       <Copy>
         <ResultsCard
-          headline={{ value: 1.3, decimals: 1, suffix: "×" }}
-          title="More searches that lead to a trip"
-          body="The result I’m proudest of: each month, more travellers who searched went on to open a trip. Filters, clearer cards and menu links that land on the right trips made it easier to find one worth a closer look."
+          headline={{ value: 38, suffix: "%" }}
+          title="Searches that end with a trip opened"
+          body="Up from 28% on the old page. Travellers can now filter the list, see each trip’s route on its card, and follow menu links that open the right trips."
           stats={[
             {
-              before: "24%",
-              after: "32%",
-              change: "+8 pts",
-              label: "Searches that ended with a trip opened",
-              note: "Up from 24% in July, 8 points by October.",
+              after: "42%",
+              label: "Searches that use a filter",
+              note: "The old page had no filters. Now about 2 in 5 searches use one.",
             },
             {
-              before: "7",
-              after: "22",
-              change: "3×",
-              label: "Trips shown from a menu region link",
-              note: "Up from 7 with the old text search, three times as many.",
+              after: "2.4%",
+              label: "Searches that lead to an enquiry",
+              note: "Up from 1.2% on the old page, twice as many.",
             },
             {
-              after: "14%",
-              label: "Searches that found no trips",
-              note: "About 1 in 7 in October, mostly phrases that mix a place and a season.",
+              after: "7%",
+              label: "Searches that find no trips",
+              note: "About 1 in 14. When we tested V1, places worked, but phrases like “Summer in Japan” found nothing.",
               improve: true,
-            },
-          ]}
-          metrics={[
-            {
-              name: "Click-through",
-              points: CLICK_THROUGH,
-              max: 40,
-              caption: "Searches that ended with a trip opened, by month. The rate has grown every month since launch.",
             },
           ]}
         />
@@ -558,7 +537,7 @@ function Outcome() {
         <Copy>
           <h3>What V1 doesn&apos;t do yet</h3>
           <p>
-            Four months live also showed <Highlight>where V1 falls short</Highlight>. V2 is designed
+            Testing and reviewing the live page also showed <Highlight>where V1 falls short</Highlight>. V2 is designed
             to close each gap, and will be built with <HelixLink />.
           </p>
           <div className="mt-[32px]">
@@ -581,11 +560,11 @@ function Outcome() {
 // Section: Reflection
 // ─────────────────────────────────────────────────────────────────────────────
 // What worked, and what I'd change, drawn only from V1: its explorations, what shipped,
-// tester feedback and four months of results.
+// tester feedback and the results after launch.
 const WORKED = [
   {
     lead: "Filters before sorting.",
-    text: <>We explored sorting, but with 45 trips in the results, changing their order didn’t solve the bigger problem. <Highlight>Filters helped travellers narrow the list to what was relevant.</Highlight> Sorting could follow in V2.</>,
+    text: <>We explored sorting, but with 45 trips in the results, changing their order didn’t solve the bigger problem. <Highlight>Filters gave travellers a way to narrow the list, and 42% of searches now use one.</Highlight> Sorting could follow in V2.</>,
   },
   {
     lead: "Ship, learn, and iterate.",
@@ -607,8 +586,8 @@ const NEXT_TIME = [
     text: <>The search hint appeared <Highlight>almost white against a white background</Highlight> in the live build. Reviewing the implemented experience before release would have helped catch this contrast issue.</>,
   },
   {
-    lead: "Plan measurement before launch.",
-    text: <>Tracking started in July, so the 1.3× growth reflects change since launch, not a true before-and-after comparison. <Highlight>Defining baseline metrics and tracking zero-result searches from day one</Highlight> would have made it easier to understand search performance over time.</>,
+    lead: "Test the filters on their own.",
+    text: <>We compared the old page with the new one, so I can’t say how much of the rise came from the filters, the routes or the menu links. <Highlight>An A/B test would have shown what made the difference.</Highlight></>,
   },
 ];
 
