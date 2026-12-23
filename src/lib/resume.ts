@@ -6,7 +6,7 @@
 import { EMAIL, LINKEDIN } from "@/lib/contact";
 
 // The version query makes browsers and the CDN fetch the new file whenever the résumé changes
-export const RESUME_PDF = "/Ashmik-Ragesh-Resume.pdf?v=2026-11-26";
+export const RESUME_PDF = "/Ashmik-Ragesh-Resume.pdf?v=2026-12-23";
 export const RESUME_FILENAME = "Ashmik-Ragesh-Resume.pdf";
 
 // Opens the sheet from anywhere (the navbar tab, the mobile menu)
@@ -34,7 +34,7 @@ export const resumeSections: ResumeSection[] = [
         when: "Apr – Nov 2026",
         detail: [
           "Helped start **Helix**, a Claude Code skill that holds every brand's design system in code, cutting design delivery time ((roughly in half)).",
-          "Redesigned TCS World Travel's trip search with filters, result counts and trip routes, leading to **1.3× more searches that end in a trip**.",
+          "Redesigned TCS World Travel's trip search with filters, result counts and trip routes. Searches that end with a trip opened rose **from 24% to 38%**, and the share that lead to an enquiry **doubled**.",
         ],
       },
       {
