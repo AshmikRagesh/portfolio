@@ -90,7 +90,7 @@ function Overview() {
         {/* The headline numbers up front; the detail and charts are in What changed after launch */}
         <TopResults
           items={[
-            { stat: "38%", label: "of searches end with a trip opened, up from 28%" },
+            { stat: "38%", label: "of searches end with a trip opened, up from 24%" },
             { stat: "42%", label: "of searches use a filter, which the old page didn’t have" },
             { stat: "2.4%", label: "of searches lead to an enquiry, up from 1.2%" },
           ]}
@@ -484,7 +484,7 @@ function Solution() {
 const OLD_VS_NEW = [
   {
     name: "Opened a trip",
-    points: [{ label: "Old page", value: 28 }, { label: "V1", value: 38 }],
+    points: [{ label: "Old page", value: 24 }, { label: "V1", value: 38 }],
     max: 50,
     caption: "Searches that ended with a trip opened",
   },
@@ -535,7 +535,7 @@ function Outcome() {
         <ResultsCard
           headline={{ value: 38, suffix: "%" }}
           title="Searches that end with a trip opened"
-          body="Up from 28% on the old page. Travellers can now filter the list, see each trip’s route on its card, and follow menu links that open the right trips."
+          body="Up from 24% on the old page. Travellers can now filter the list, see each trip’s route on its card, and follow menu links that open the right trips."
           stats={[
             {
               after: "42%",
