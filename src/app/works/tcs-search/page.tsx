@@ -479,6 +479,29 @@ function Solution() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Section: Outcome  (the old page in May–June 2026 against V1 in July–August 2026)
 // ─────────────────────────────────────────────────────────────────────────────
+// The old page (May–June 2026) against V1 (July–August 2026): two measured points per
+// metric, never months in between, since those weren't given
+const OLD_VS_NEW = [
+  {
+    name: "Opened a trip",
+    points: [{ label: "Old page", value: 28 }, { label: "V1", value: 38 }],
+    max: 50,
+    caption: "Searches that ended with a trip opened",
+  },
+  {
+    name: "Used a filter",
+    points: [{ label: "Old page", value: 0 }, { label: "V1", value: 42 }],
+    max: 50,
+    caption: "Searches that used a filter: the old page had none",
+  },
+  {
+    name: "Led to an enquiry",
+    points: [{ label: "Old page", value: 1.2 }, { label: "V1", value: 2.4 }],
+    max: 3,
+    caption: "Searches that led to an enquiry",
+  },
+];
+
 // What V1 doesn't do yet, and how V2 answers it. Each gap says where it came from: the
 // frequent travellers who test new features with TCS, or the live page (checked 3 Nov 2026).
 const V1_GAPS = [
@@ -516,21 +539,22 @@ function Outcome() {
           stats={[
             {
               after: "42%",
-              label: "Searches that use a filter",
-              note: "The old page had no filters. Now about 2 in 5 searches use one.",
+              label: "Used a filter",
+              note: "Not possible before",
             },
             {
               after: "2.4%",
-              label: "Searches that lead to an enquiry",
-              note: "Up from 1.2% on the old page, twice as many.",
+              label: "Led to an enquiry",
+              note: "Up from 1.2% before",
             },
             {
               after: "7%",
-              label: "Searches that find no trips",
-              note: "About 1 in 14. When we tested V1, places worked, but phrases like “Summer in Japan” found nothing.",
+              label: "Found no trips",
+              note: "Still about 1 in 14",
               improve: true,
             },
           ]}
+          metrics={OLD_VS_NEW}
         />
       </Copy>
       <div className="cs-sub">

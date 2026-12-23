@@ -9,7 +9,7 @@ import { pitchFor } from "@/lib/sound/ui";
  * A results card, sized to sit in the text column: the headline number with what it
  * means and a short paragraph, two or three supporting stats in cards side by side (each win's
  * number in grape with its starting value in the note, and any number still to improve in the
- * warning colour), then a line chart of one metric by month. All type comes from the
+ * warning colour), then a line chart of one metric over time (by month, or an old version against the new one). All type comes from the
  * DS scale.
  * When it scrolls into view the card rises in, the headline and the new stat values count
  * up, the line and the fill under it draw left to right, each point popping in as the line
@@ -107,7 +107,8 @@ function Chart({ metric, shown: inView }: { metric: Metric; shown: boolean }) {
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.value)}`).join(" ");
   const area = `${line} L100,100 L0,100 Z`;
   const now = points[active];
-  const change = active > 0 ? now.value - points[active - 1].value : null;
+  // Rounded to one place, so 2.4 − 1.2 never shows a long decimal
+  const change = active > 0 ? Number((now.value - points[active - 1].value).toFixed(1)) : null;
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") pick(Math.min(last, active + 1));
@@ -130,7 +131,7 @@ function Chart({ metric, shown: inView }: { metric: Metric; shown: boolean }) {
 
         <div
           role="group"
-          aria-label={`${metric.name} by month. Use the arrow keys to move between months.`}
+          aria-label={`${metric.name}, from ${points[0].label} to ${points[last].label}. Use the arrow keys to move between points.`}
           tabIndex={0}
           onKeyDown={onKey}
           onMouseLeave={() => touched && setActive(last)}
@@ -214,11 +215,13 @@ function Chart({ metric, shown: inView }: { metric: Metric; shown: boolean }) {
           {/* One tooltip that slides to the month in focus: the value and the change */}
           <span
             aria-live="polite"
-            className={`pointer-events-none absolute z-[1] flex -translate-x-1/2 items-center gap-[6px] whitespace-nowrap rounded-sm bg-primary px-[8px] py-[4px] font-geist text-caption text-white transition-all duration-500 ${EASE} motion-reduce:transition-none ${
+            className={`pointer-events-none absolute z-[1] flex items-center gap-[6px] whitespace-nowrap rounded-sm bg-primary px-[8px] py-[4px] font-geist text-caption text-white transition-all duration-500 ${EASE} motion-reduce:transition-none ${
               shown ? "opacity-100" : "opacity-0"
             }`}
             style={{
-              left: `clamp(32px, ${x(active)}%, calc(100% - 32px))`,
+              // Shifts by its own share of the width, so it stays inside the chart at both ends
+              left: `${x(active)}%`,
+              transform: `translateX(-${x(active)}%)`,
               top: `calc(${y(now.value)}% - 36px)`,
             }}
           >
@@ -301,7 +304,8 @@ export default function ResultsCard({
           a win, the warning colour for one still to improve, which also warms the card), what
           it counts in the heading serif, then a muted note carrying the starting value ("Up
           from 24% in July"). From tablet up the cards share their rows (a subgrid), so every
-          number, title and note starts level across cards. */}
+          number, title and note starts level across cards. Kept short: a title of a few words
+          and a one-line note, so the cards stay compact and equal in height. */}
       <div
         role="list"
         className={`mt-[32px] grid grid-cols-1 gap-[12px] md:gap-[16px] ${
@@ -313,17 +317,17 @@ export default function ResultsCard({
             key={s.label}
             role="listitem"
             {...rise(200 + i * 150)}
-            className={`${rise(200 + i * 150).className} relative flex flex-col overflow-hidden rounded-xl p-[20px] md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 md:p-[24px] ${
+            className={`${rise(200 + i * 150).className} relative flex flex-col overflow-hidden rounded-xl p-[16px] md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 md:p-[20px] ${
               s.improve ? "border border-warning/40 bg-white" : "border border-line-soft bg-white"
             }`}
           >
             {s.improve && <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-warning/[0.06]" />}
-            <p className={`relative m-0 font-heading text-h1 font-medium md:text-h1-md ${s.improve ? "text-warning" : "text-grape"}`}>
+            <p className={`relative m-0 font-heading text-h2 font-medium md:text-h2-md ${s.improve ? "text-warning" : "text-grape"}`}>
               <CountUp value={s.after} run={shown} />
               {s.change && <span className="sr-only">, {s.change}</span>}
             </p>
-            <p className="relative m-0 mt-[16px] font-heading text-h4 text-heading md:text-h4-md">{s.label}</p>
-            {s.note ? <p className="relative m-0 mt-[8px] font-body text-body text-muted md:text-body-md">{s.note}</p> : <span />}
+            <p className="relative m-0 mt-[8px] font-heading text-h4 text-heading md:text-h4-md">{s.label}</p>
+            {s.note ? <p className="relative m-0 mt-[4px] font-body text-body text-muted">{s.note}</p> : <span />}
           </div>
         ))}
       </div>
