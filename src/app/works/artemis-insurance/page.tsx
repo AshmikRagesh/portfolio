@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ListChecks, ShieldCheck, SuitcaseRolling, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { ListChecks, ShieldCheck, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import CaseStudyLayout, { CaseStudySection } from "@/components/CaseStudyLayout";
 import { reels } from "@/content/reels";
 import {
@@ -92,8 +92,6 @@ function Overview() {
 const CONVERSATION = [
   { text: "Can I add travel insurance to this trip? I couldn’t find it anywhere in the booking.", from: "Guest" },
   { text: "We don’t sell insurance ourselves, but I can arrange cover through an outside provider for you.", from: "Travel consultant" },
-  { text: "So I have to sort that out separately before I pay?", from: "Guest" },
-  { text: "Guests keep coming back to us to add insurance, and we’re arranging it one booking at a time.", from: "Travel consultant, to the project team" },
 ];
 
 // What the design had to do, one priority per Discovery finding. Needs, not the solution:
@@ -101,23 +99,18 @@ const CONVERSATION = [
 const PRIORITIES = [
   {
     icon: <ShieldCheck size={28} weight="fill" className="text-grape" />,
-    title: "Cover in the same booking",
-    description: "Guests had to stop and message their consultant to get insurance. Adding it has to be part of booking the trip in Artemis.",
+    title: "Part of the booking",
+    description: "Guests expect their whole trip from one place, so adding insurance has to be part of booking it.",
   },
   {
     icon: <ListChecks size={28} weight="fill" className="text-grape" />,
     title: "In view before payment",
-    description: "Guests went looking for insurance on the checklist and payment pages, and left when it wasn’t there. It has to appear before they get that far.",
-  },
-  {
-    icon: <SuitcaseRolling size={28} weight="fill" className="text-grape" />,
-    title: "Everything from one place",
-    description: "Guests expect their whole trip from Enchanting Travels, so insurance has to come with it, not as a separate errand.",
+    description: "Insurance has to appear before the checklist and payment pages, where guests used to leave.",
   },
   {
     icon: <UsersThree size={28} weight="fill" className="text-grape" />,
-    title: "No cover arranged by hand",
-    description: "Consultants sourced every policy from outside providers, one booking at a time. Cover added in Artemis takes that work off their desks.",
+    title: "No cover by hand",
+    description: "Guests adding cover in Artemis has to take that work off consultants’ desks.",
   },
 ];
 
@@ -126,46 +119,26 @@ function Discovery() {
     <Chapter id="discovery" num={2} title="From a consultant’s request to a design question">
       <Copy>
         <p>
-          The problem came from the front line. Travel consultants told Anish,
-          our project manager, that <Highlight>guests kept asking them to add travel
-          insurance</Highlight> to their trips. The team picked it up and brought me
-          in. We checked where guests were leaving the booking and talked to
-          guests directly.
+          Travel consultants told Anish, our project manager, that <Highlight>guests
+          kept asking them to add travel insurance</Highlight>. We checked where
+          guests left the booking and interviewed eight frequent guests.
         </p>
       </Copy>
       <div className="cs-sub">
         <Copy>
-          <h3>Where guests stopped</h3>
-          {/* TODO: add the drop-off figures for both pages once Ashmik has them */}
+          <h3>What we found</h3>
+          {/* TODO: add the drop-off figures for both pages once Ashmik has them, and a picture of
+              the booking steps showing where guests left once he shares the two old pages */}
           <p>
-            Drop-offs clustered on two pages near the end of the booking: Your
-            Travel Checklist, where guests review their trip before paying, and
-            the payment page. That&apos;s where guests looked for insurance once
-            their details were in. When they couldn&apos;t find it, they <Highlight>left
-            to ask their consultant, then came back to finish the booking</Highlight> once
-            cover was arranged. Most asked before paying; a few booked first and
-            asked after.
+            <strong>Guests left near the end.</strong> Drop-offs clustered on
+            Your Travel Checklist and the payment page. Guests looked for
+            insurance there, <Highlight>left to ask their consultant</Highlight>, and
+            came back once cover was arranged.
           </p>
-          {/* TODO: when Ashmik shares screenshots of the two pages before insurance, show them
-              here as a plain pair labelled only with the page names: the paragraph already says
-              what happened on them, so the pictures shouldn't repeat it */}
-        </Copy>
-      </div>
-      <div className="cs-sub">
-        <Copy>
-          <h3>What we heard</h3>
           {/* TODO: confirm the exact number interviewed (Ashmik: "around 8 to 9") */}
           <p>
-            We interviewed eight frequent guests about what bothered them in the
-            booking flow. Some raised other issues, but <Highlight>every one of them
-            mentioned insurance</Highlight>, and all of them wanted to add it while
-            they booked.
-          </p>
-          <p>
-            Most Enchanting Travels guests are 45 to 60-plus and well off. They
-            expect everything for their trip to come from one place, their travel
-            consultant, so <Highlight>none of them went looking for cover on their
-            own</Highlight>. A typical exchange went like this:
+            <strong>Every guest we interviewed mentioned insurance.</strong> All
+            of them wanted to <Highlight>add it while they booked</Highlight>.
           </p>
           <ChatQuotes label="A typical exchange between a guest and a travel consultant, paraphrased" items={CONVERSATION} />
         </Copy>
@@ -174,11 +147,8 @@ function Discovery() {
         <Copy>
           <h3>From a request to a design question</h3>
           <p>
-            The request was &ldquo;guests keep asking consultants for
-            insurance&rdquo;. The research showed something more specific: <Highlight>guests
-            didn&apos;t want to ask anyone</Highlight>. They wanted to add cover
-            themselves, while they booked. That turned the request into one
-            question:
+            Guests <Highlight>didn&apos;t want to ask anyone</Highlight> for insurance.
+            They wanted to add it themselves.
           </p>
           <DesignQuestion>
             How might we let guests add travel insurance on their own, right in
@@ -186,7 +156,7 @@ function Discovery() {
           </DesignQuestion>
         </Copy>
         <Visual>
-          <CardGrid items={PRIORITIES} label="The four priorities the findings gave the design" />
+          <CardGrid items={PRIORITIES} label="The three priorities the findings gave the design" />
         </Visual>
       </div>
     </Chapter>
