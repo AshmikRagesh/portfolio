@@ -159,10 +159,12 @@ const AUDIT: Parameters<typeof BarRows>[0]["items"] = [
   { label: "Trip names mentioning a country", value: 7, of: 32 },
 ];
 
-// What frequent travellers said in the interviews
+// What frequent travellers said about the old page. The first is verbatim; the two marked
+// "paraphrased" are not their exact words, so keep the label until the real wording is in
 const TRAVELLER_QUOTES = [
   { text: "I want to know where the trip goes and which destinations it covers without having to open every trip.", from: "Frequent TCS traveller" },
-  { text: "The number of matching trips is easy to miss when I’m changing filters.", from: "Frequent TCS traveller" },
+  { text: "Every trip is in one long list, and I can’t narrow it down to the ones that suit me.", from: "Frequent TCS traveller, paraphrased" },
+  { text: "The trip names don’t tell me which countries I’d be visiting.", from: "Frequent TCS traveller, paraphrased" },
 ];
 
 // The five priorities the interviews and the audit shaped
@@ -175,7 +177,7 @@ const CONTEXT_CARDS = [
   {
     icon: <SlidersHorizontal size={28} weight="fill" className="text-grape" />,
     title: "Make search feedback visible",
-    description: "Bring the result count closer to the filters and make applied selections easy to identify and remove.",
+    description: "Show how many trips match, and make applied filters easy to see and remove.",
   },
   {
     icon: <MapTrifold size={28} weight="fill" className="text-grape" />,
@@ -212,13 +214,13 @@ function Context() {
           <p>
             <Highlight><span className="text-heading">7 frequent TCS travellers interviewed.</span></Highlight> All
             were existing TCS customers who volunteered, and I asked each of them a
-            few questions. Two recurring observations stood out:
+            few questions. Three observations stood out:
           </p>
-          <ChatQuotes label="What two frequent TCS travellers said" items={TRAVELLER_QUOTES} />
+          <ChatQuotes label="What frequent TCS travellers said" items={TRAVELLER_QUOTES} />
           <p>
-            These conversations highlighted two important needs: <Highlight>better
-            visibility into trip itineraries and clearer feedback when
-            exploring search results</Highlight>.
+            These conversations highlighted two important needs: <Highlight>an
+            easier way to narrow a long list, and a clearer view of where each
+            trip goes</Highlight>.
           </p>
         </Copy>
       </div>
@@ -258,9 +260,9 @@ function Context() {
         <Copy>
           <h3>Turning findings into design priorities</h3>
           <p>
-            The brief asked for filters, but the interviews and audit showed
-            travellers also needed to see where a trip goes and how their
-            choices changed the results. That turned the brief into one
+            The brief asked for filters, and travellers wanted an easier way to
+            narrow the list too. The interviews and audit also showed they
+            needed to see where a trip goes. That turned the brief into one
             question:
           </p>
           <DesignQuestion>
