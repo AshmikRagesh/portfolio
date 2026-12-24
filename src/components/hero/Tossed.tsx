@@ -28,7 +28,9 @@ export default function Tossed({ rotate, delay = 0, className = "", children }: 
   // Arrival
   useEffect(() => {
     const node = el.current;
-    if (!node || reduced) return;
+    // Asked directly as well: `reduced` is still false on the first run, and hiding the object
+    // then would leave it hidden for good
+    if (!node || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     node.style.opacity = "0";
     const io = new IntersectionObserver(
       ([e]) => {
@@ -48,7 +50,10 @@ export default function Tossed({ rotate, delay = 0, className = "", children }: 
       { threshold: 0.2 },
     );
     io.observe(node);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      node.style.opacity = "";
+    };
   }, [delay, rotate, reduced]);
 
   // Picking it up and putting it down
