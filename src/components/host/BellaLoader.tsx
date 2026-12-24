@@ -2,27 +2,31 @@
 
 // ── Bella loader ──────────────────────────────────────────────────────────────
 // The first thing a visitor sees, once per browser session, while the site loads.
+// It is one jump long: about 1.5s of check-in, then the curtain, so the page is in view
+// around two seconds after the loader appears. Nothing is sped up to fit; there is just
+// less of it (one jump, one chore, one line of note).
 // A terminal-style check-in on a midnight screen, in Geist Mono caps:
 //
 //   left    a list of housekeeping chores ("// Fluffing your pillows...") that drifts
-//           slowly upward on a loop; the chore under way is marked by a vanilla bar.
+//           slowly upward; the chore under way is marked by a vanilla bar.
 //   centre  Bella, in her satin rendered finish, stands in a soft pool of light above
 //           the count "( 42% )", set in the display serif. Her face stays calm
 //           (eyes ahead, blinking). She stays in one spot and keeps jumping, with
 //           the weight of a real object: a crouch, a stretched take-off, a hang at
 //           the top, a fall that speeds up, a squash on impact, a small rebound,
 //           and a settle. Her contact shadow shrinks and fades as she rises.
-//           Tap her to ring for service. At 100 she rings and the curtain opens
-//           straight away.
+//           The jump is CSS (globals.css), so it starts with the first paint, before
+//           the scripts do. Tap her to ring for service.
 //   right   a note to the guest types itself out: each letter arrives as a solid
 //           block, flickers through a few random characters, then settles; a block
 //           cursor blinks at the end.
 //
-// The count reaches 100 only once the page has loaded (or after MAX_MS). Then the
-// last chore reads "Your room is ready", Bella rings, and the screen opens like a
+// The count reaches 100 as Bella lands, once the fonts and the pictures on the first
+// screen are in (or after MAX_MS); the rest of the page keeps loading behind. Then the
+// last chore reads "Your room is ready", Bella rings, settles, and the screen opens like a
 // curtain while the text fades up and away: two halves part from the middle, their
 // inner edges slanted (the bottom travels further than the top), over 1.05s on
-// cubic-bezier(0.76, 0, 0.24, 1). A click or key skips once the page has loaded.
+// cubic-bezier(0.76, 0, 0.24, 1). A click or key skips once the first screen is ready.
 // On phones the three parts stack: list on top, count in the middle, note below.
 //
 // Bella is flat, so she only moves in the picture plane (hops, squash).
@@ -36,8 +40,14 @@ import { useEffect, useRef, useState } from "react";
 import HostCharacter, { hostLayout } from "@/components/host/HostCharacter";
 
 const SEEN_KEY = "bella-loaded";
-const MAX_MS = 9000; // never hold the visitor longer than this, loaded or not
-const PACE_MS = 3600; // the count's pace when the page is quick
+const MAX_MS = 2500; // never hold the visitor longer than this, loaded or not
+// Bella's jump, as drawn in globals.css (bella-loader-jump): one cycle, and the parts of it
+// she spends in the air. She only finishes the count, and leaves, with her base on the desk.
+const JUMP_MS = 1700;
+const AIRBORNE = [[0.2, 0.63], [0.69, 0.85]];
+const LANDS_MS = 0.63 * JUMP_MS;
+const COUNT_MS = 600; // the shortest the count takes, however late the scripts start
+const HOLD_MS = 420; // from the landing to the curtain: the small rebound, then rest
 const CURTAIN_MS = 1050;
 const CURTAIN_EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 // Each half: from its side of the screen to off-screen, the inner edge slanting as it goes
@@ -55,10 +65,18 @@ const CHORES = [
   "Turning down the bed",
   "Your room is ready",
 ];
-const NOTE = "Welcome in. Housekeeping is putting the finishing touches on your room: fresh sheets, plumped pillows, the good soap.";
+const NOTE = "Welcome in. Fresh sheets, the good soap.";
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/\\[]{}#%&*+=?!;:^~";
-const NOTE_CHARS_PER_MS = 0.04; // ~3s to type the note
+const NOTE_CHARS_PER_MS = 0.04; // ~1s to type the note
 const SETTLE = 6; // characters behind the head that are still flickering
+const NOTE_MS = (NOTE.length + SETTLE) / NOTE_CHARS_PER_MS;
+
+// The next moment, from t on the jump's clock, that she is standing on the desk
+const nextOnDesk = (t: number) => {
+  const phase = (t % JUMP_MS) / JUMP_MS;
+  const air = AIRBORNE.find(([up, down]) => phase > up && phase < down);
+  return air ? t + (air[1] - phase) * JUMP_MS : t;
+};
 
 export default function BellaLoader() {
   const [gone, setGone] = useState(false);
@@ -66,47 +84,56 @@ export default function BellaLoader() {
   const [head, setHead] = useState(-1); // how far the note has typed
   const [tick, setTick] = useState(0); // re-rolls the flickering characters
   const [ding, setDing] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const bellaRef = useRef<HTMLDivElement>(null);
-  const shadowRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const active = n >= 100 ? CHORES.length - 1 : Math.min(CHORES.length - 2, Math.floor((n / 100) * (CHORES.length - 1)));
+  // The last chore is under way when the visitor walks in, and done at 100
+  const active = n >= 100 ? CHORES.length - 1 : CHORES.length - 2;
 
   useEffect(() => {
     const html = document.documentElement;
-    // The scripts are running: switch off the CSS safety net that fades the loader out on
-    // its own when they never start (globals.css, .bella-loader:not([data-live]))
-    document.querySelector(".bella-loader")?.setAttribute("data-live", "");
+    const el = rootRef.current;
     const forced = new URLSearchParams(window.location.search).has("loader");
     let seen = false;
     try {
       seen = !!sessionStorage.getItem(SEEN_KEY);
     } catch {}
-    // Scripts that start this late (a very slow connection) find the safety net has already
-    // faded the loader out and the page in view: don't bring it back
-    const late = performance.now() > 10500;
-    if ((seen || late) && !forced) {
+    if (seen && !forced) {
       setGone(true);
       return;
     }
+    // Scripts that start this late (a very slow connection) find the CSS safety net already
+    // fading the loader out and the page coming into view: let it finish, don't bring it back
+    if (el && Number(getComputedStyle(el).opacity) < 1) {
+      const t = window.setTimeout(() => setGone(true), 400);
+      return () => window.clearTimeout(t);
+    }
+    // The scripts are running: switch the safety net off (globals.css, .bella-loader:not([data-live]))
+    el?.setAttribute("data-live", "");
     html.classList.remove("loader-skip");
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReducedMotion(reduced);
-    const start = performance.now();
+    // The jump has been running since the first paint; everything keeps time with it
+    const jump = bellaRef.current?.getAnimations?.()[0];
+    const opened = performance.now() - Number(jump?.currentTime ?? 0);
+    const clock = () => performance.now() - opened;
+    const start = clock();
     const timers: number[] = [];
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
 
-    let loaded = document.readyState === "complete";
-    const onLoad = () => (loaded = true);
-    window.addEventListener("load", onLoad);
+    // Ready means the first screen is: the fonts, and the pictures a visitor lands on.
+    // Waiting for the whole page would hold phones for pictures far down it.
     let fontsReady = false;
     (document.fonts?.ready ?? Promise.resolve()).then(() => (fontsReady = true));
+    const firstScreen = Array.from(document.images).filter((img) => {
+      const r = img.getBoundingClientRect();
+      return r.width > 0 && r.top < window.innerHeight && r.bottom > 0;
+    });
+    const isReady = () => clock() > MAX_MS || (fontsReady && firstScreen.every((img) => img.complete));
 
     // ── Leaving: the curtain opens at once while the text fades up and away ───
     let leaving = false;
@@ -120,6 +147,7 @@ export default function BellaLoader() {
     const leave = () => {
       if (leaving) return;
       leaving = true;
+      window.clearInterval(counter);
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch {}
@@ -141,88 +169,51 @@ export default function BellaLoader() {
     const skip = (e: Event) => {
       // A tap on Bella rings her instead
       if (e.target instanceof Node && bellaRef.current?.contains(e.target)) return;
-      if (loaded) leave();
+      if (isReady()) leave();
     };
     window.addEventListener("keydown", skip);
     rootRef.current?.addEventListener("pointerdown", skip);
 
     // ── The count and the note, on a timer so they run in a tab that isn't painting
+    // The count aims for a landing. If the first screen isn't in by then it waits at 94
+    // while she jumps on, and aims for the next time she is standing.
     let shown = 0;
+    let from = { at: start, count: 0 };
+    let aim = nextOnDesk(Math.max(LANDS_MS, start + COUNT_MS));
+    // The note is typed out by the time she leaves; late scripts find it a few words in
+    const noteFrom = Math.min(start, aim + HOLD_MS - NOTE_MS);
+    let ready = false;
     let finished = false;
     const counter = window.setInterval(() => {
-      const t = performance.now() - start;
-      const ready = (loaded && fontsReady) || t > MAX_MS;
-      const timeCap = 100 * (1 - Math.pow(1 - Math.min(1, t / PACE_MS), 1.6));
-      const target = Math.min(timeCap, ready ? 100 : 94);
-      shown += (target - shown) * 0.12;
-      if (target - shown < 0.5) shown = target;
-      setN(Math.floor(shown));
-      setHead(reduced ? NOTE.length + SETTLE : (t - 300) * NOTE_CHARS_PER_MS);
+      const t = clock();
+      if (!finished) {
+        if (!ready && isReady()) {
+          ready = true;
+          if (t > aim - 240) {
+            from = { at: t, count: shown };
+            aim = nextOnDesk(t + 240);
+          }
+        }
+        const p = Math.min(1, Math.max(0, (t - from.at) / (aim - from.at)));
+        shown = Math.max(shown, Math.min(ready ? 100 : 94, from.count + (100 - from.count) * (1 - Math.pow(1 - p, 1.6))));
+        setN(Math.floor(shown));
+      }
+      setHead(reduced ? NOTE.length + SETTLE : (t - noteFrom) * NOTE_CHARS_PER_MS);
       setTick((k) => k + 1);
       if (shown >= 100 && !finished) {
         finished = true;
-        window.clearInterval(counter);
-        setHead(NOTE.length + SETTLE);
-        if (reduced) {
-          at(600, leave);
-        } else {
-          setDing((d) => d + 1);
-          at(160, leave);
-        }
+        if (!reduced) setDing((d) => d + 1);
+        at(reduced ? 600 : nextOnDesk(t + HOLD_MS) - t, leave);
       }
     }, 40);
 
     return () => {
       window.clearInterval(counter);
       timers.forEach(window.clearTimeout);
-      window.removeEventListener("load", onLoad);
       window.removeEventListener("keydown", skip);
       html.style.overflow = prevOverflow;
     };
   }, []);
-
-  // Bella jumps on the spot, on a loop. One cycle is a big jump and a small rebound,
-  // then a beat of rest. Each keyframe carries the easing of the stretch after it:
-  // rises ease out (slowing to the top), falls ease in (speeding up), so the arc
-  // reads as gravity. Stretch is strongest leaving and nearing the ground, none at
-  // the top; squash happens only on contact. Squash pivots on her base.
-  useEffect(() => {
-    if (reducedMotion) return;
-    const body = bellaRef.current;
-    const shadow = shadowRef.current;
-    if (!body?.animate) return;
-    const UP = "cubic-bezier(0.33, 1, 0.68, 1)";
-    const DOWN = "cubic-bezier(0.32, 0, 0.67, 0)";
-    const PUSH = "cubic-bezier(0.5, 0, 0.75, 0)";
-    const EASE = "cubic-bezier(0.37, 0, 0.63, 1)";
-    const REST = "cubic-bezier(0.22, 1, 0.36, 1)";
-    // [offset, y px, scaleX, scaleY, contact shadow scale, shadow opacity, easing of the next stretch]
-    const cycle: [number, number, number, number, number, number, string][] = [
-      [0, 0, 1, 1, 1, 1, EASE],
-      [0.14, 0, 1.06, 0.92, 1.06, 1, PUSH], // crouch
-      [0.2, -5, 0.95, 1.07, 0.96, 0.9, UP], // take-off, stretched
-      [0.42, -30, 1, 1, 0.56, 0.4, DOWN], // the top
-      [0.6, -4, 0.96, 1.05, 0.96, 0.9, "linear"], // about to land, stretched
-      [0.63, 0, 1.08, 0.9, 1.08, 1, REST], // impact
-      [0.69, 0, 0.98, 1.03, 1, 1, UP], // springs back
-      [0.77, -6, 1, 1, 0.88, 0.8, DOWN], // a small rebound
-      [0.85, 0, 1.03, 0.97, 1.03, 1, REST],
-      [0.92, 0, 0.995, 1.005, 1, 1, EASE],
-      [1, 0, 1, 1, 1, 1, EASE],
-    ];
-    const opts: KeyframeAnimationOptions = { duration: 1700, iterations: Infinity, delay: 300 };
-    const a = body.animate(cycle.map(([offset, y, sx, sy, , , easing]) => ({ offset, easing, transform: `translateY(${y}px) scale(${sx}, ${sy})` })), opts);
-    const b = shadow?.animate(cycle.map(([offset, , , , k, o, easing]) => ({ offset, easing, opacity: o, transform: `translateX(-50%) scale(${k}, 1)` })), opts);
-    return () => {
-      a.cancel();
-      b?.cancel();
-    };
-  }, [reducedMotion, gone]);
-
-  // At the polish chore, she rings
-  useEffect(() => {
-    if (active === 1) setDing((d) => d + 1);
-  }, [active]);
 
   // Tap Bella to ring for service (doesn't skip the loader)
   const ring = (e: React.PointerEvent) => {
@@ -264,7 +255,7 @@ export default function BellaLoader() {
         <div className="relative flex flex-col items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-[60%]">
           {/* The pool of light she stands in, and her contact shadow (both stay on the floor when she hops) */}
           <div className="bella-loader-pool" style={{ top: bella.base - 16 }} aria-hidden="true" />
-          <div ref={shadowRef} className="bella-loader-contact" style={{ top: bella.base - 2 }} aria-hidden="true" />
+          <div className="bella-loader-contact" style={{ top: bella.base - 2 }} aria-hidden="true" />
           <div ref={bellaRef} onPointerDown={ring} className="bella-loader-bella relative cursor-pointer" style={{ transformOrigin: `50% ${bella.base}px` }} title="Ring for service">
             <HostCharacter rendered ding={ding} gaze={{ x: 0, y: 0 }} style={{ width: bella.width, height: BELLA_H }} />
           </div>
@@ -272,7 +263,7 @@ export default function BellaLoader() {
         </div>
 
         {/* The note, typing itself out */}
-        <p className="relative max-w-[320px] text-center md:max-w-[300px] md:text-right" aria-label={NOTE}>
+        <p className="relative max-w-[320px] text-center [text-wrap:balance] md:max-w-[300px] md:text-right" aria-label={NOTE}>
           <span aria-hidden="true">
             {"// "}
             {Array.from(NOTE).map((ch, i) => {
