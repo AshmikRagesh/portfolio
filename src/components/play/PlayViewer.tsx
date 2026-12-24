@@ -67,7 +67,6 @@ export default function PlayViewer({
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setVp({ w: window.innerWidth, h: window.innerHeight });
     returnFocus.current = document.activeElement as HTMLElement | null;
-    playSound("pop");
     // Two frames: the first paints the box over the tile, the second lets it travel
     let b = 0;
     const a = requestAnimationFrame(() => (b = requestAnimationFrame(() => setPhase("open"))));

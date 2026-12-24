@@ -1,45 +1,51 @@
 // ── Interface sounds (DS) ─────────────────────────────────────────────────────
-// The site's small sounds for pointing and pressing, synthesised with the Web Audio API
-// (no files to load). Learnt from dutilh.net: every sound is a few short layers, each a
-// burst of filtered noise (the "click" of paper, a key, a switch) or a sine/triangle tone
-// (the "ping"), shaped by a fast attack and an exponential fade. Kept tiny and quiet so
-// they read as texture, not as notifications.
+// The site speaks with two sounds, after d-s.me: a tiny tick when the mouse moves onto
+// something you can use, and a brighter, louder snap when you click it. Both are over in
+// about 5ms, so they read as touch, not as notifications. They are synthesised with the Web
+// Audio API (no files to load), tuned to the pitch, length and loudness of that site's own.
 //
-// Where each one is used (wired up in components/SoundLayer.tsx):
-//   tick     hovering any link or button
-//   whisper  hovering media and diagrams (images, videos, play tiles, a modal diagram)
-//   note     hovering a bar or chart point; pitched by its value (data-pitch), so taller
-//            bars sound higher and sweeping across a chart plays its shape
-//   press    pressing a button down
-//   toggle   switching a tab, variant or option (data-sound-click="toggle")
-//   page     arriving on a new page
-//   pop      opening something (a viewer, a panel)
-//   done     a small success (copied, finished)
+// Components name the sound by its role; the roles share the two sounds:
+//   tick, whisper      → HOVER   a link or button; media and diagrams
+//   click, toggle, pop → CLICK   any click; switching a tab or option; opening something
+//
+// Three sounds stand outside the pair, because they say something hover and click can't:
+//   note     a bar or chart point, pitched by its value (data-pitch), so sweeping across a
+//            chart plays its shape
+//   press    the guestbook stamp landing
+//   done     a small success (a note or comment sent)
 //
 // The visitor can mute them all from the navbar; the choice is kept in localStorage and
 // the other synthesised sounds (Bella's bell, the marker, the paper) follow it too.
+// The page-wide wiring is in components/SoundLayer.tsx.
 
 type WebkitWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 type Layer =
   | { kind: "noise"; filter: BiquadFilterType; freq: number; q?: number; offset?: number; attack: number; decay: number; peak: number }
-  | { kind: "tone"; wave: OscillatorType; freq: number; glideTo?: number; offset?: number; attack: number; decay: number; peak: number };
+  | { kind: "tone"; wave: OscillatorType; freq: number; offset?: number; attack: number; decay: number; peak: number };
 type Recipe = { gain: number; layers: Layer[] };
 
-// Tuned to the site: soft paper and felt rather than hard plastic, the tones on a
-// pentatonic-friendly pitch so chart sweeps sound musical
+// One damped ring at 1.9kHz, gone in 5ms
+const HOVER: Recipe = {
+  gain: 0.08,
+  layers: [{ kind: "tone", wave: "sine", freq: 1880, attack: 0.0003, decay: 0.0065, peak: 1 }],
+};
+
+// Two strikes a millisecond apart, like a key going down: a short knock, then a brighter ring
+const CLICK: Recipe = {
+  gain: 0.35,
+  layers: [
+    { kind: "tone", wave: "sine", freq: 3200, attack: 0.0002, decay: 0.003, peak: 0.9 },
+    { kind: "tone", wave: "sine", freq: 4150, offset: 0.001, attack: 0.0001, decay: 0.0072, peak: 1 },
+  ],
+};
+
 const RECIPES = {
-  tick: {
-    gain: 0.18,
-    layers: [
-      { kind: "noise", filter: "bandpass", freq: 3800, q: 1.4, attack: 0.001, decay: 0.016, peak: 0.1 },
-      { kind: "tone", wave: "sine", freq: 2100, attack: 0.001, decay: 0.012, peak: 0.01 },
-    ],
-  },
-  whisper: {
-    gain: 0.16,
-    layers: [{ kind: "noise", filter: "lowpass", freq: 1300, q: 0.8, attack: 0.004, decay: 0.032, peak: 0.07 }],
-  },
+  tick: HOVER,
+  whisper: HOVER,
+  click: CLICK,
+  toggle: CLICK,
+  pop: CLICK,
   note: {
     gain: 0.2,
     layers: [
@@ -50,27 +56,6 @@ const RECIPES = {
   press: {
     gain: 0.3,
     layers: [{ kind: "noise", filter: "bandpass", freq: 1500, q: 1.3, attack: 0.001, decay: 0.02, peak: 0.12 }],
-  },
-  toggle: {
-    gain: 0.22,
-    layers: [
-      { kind: "noise", filter: "bandpass", freq: 2600, q: 1.5, attack: 0.001, decay: 0.018, peak: 0.12 },
-    ],
-  },
-  page: {
-    gain: 0.2,
-    layers: [
-      { kind: "noise", filter: "lowpass", freq: 1800, q: 0.7, attack: 0.006, decay: 0.085, peak: 0.11 },
-      { kind: "noise", filter: "bandpass", freq: 4200, q: 1.2, offset: 0.04, attack: 0.004, decay: 0.06, peak: 0.07 },
-      { kind: "tone", wave: "sine", freq: 2093, offset: 0.08, attack: 0.002, decay: 0.045, peak: 0.018 },
-    ],
-  },
-  pop: {
-    gain: 0.32,
-    layers: [
-      { kind: "tone", wave: "sine", freq: 600, glideTo: 300, attack: 0.002, decay: 0.07, peak: 0.06 },
-      { kind: "noise", filter: "bandpass", freq: 1200, q: 1.2, attack: 0.001, decay: 0.02, peak: 0.07 },
-    ],
   },
   done: {
     gain: 0.16,
@@ -85,12 +70,14 @@ export type SoundName = keyof typeof RECIPES;
 export const isSoundName = (s: string): s is SoundName => s in RECIPES;
 
 const MASTER = 1.2;
+const ONE_CLICK_MS = 60;
 const KEY = "ashmik:sounds";
 
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 let muted: boolean | null = null;
 let unlocked = false;
+let lastClick = -Infinity;
 const listeners = new Set<(muted: boolean) => void>();
 
 function audio() {
@@ -141,8 +128,9 @@ function render(c: AudioContext, r: Recipe, volume: number, pitch: number) {
     } else {
       const o = c.createOscillator();
       o.type = l.wave;
-      o.frequency.setValueAtTime(l.freq * pitch, at);
-      if (l.glideTo) o.frequency.exponentialRampToValueAtTime(l.glideTo * pitch, end);
+      // Set now, not scheduled for `at`: scheduled, the first fraction of a millisecond plays
+      // at the oscillator's default 440Hz, which is half of a click this short
+      o.frequency.value = l.freq * pitch;
       o.connect(env);
       o.start(at);
       o.stop(end + 0.02);
@@ -189,6 +177,13 @@ export function playSound(name: SoundName, { volume = 1, pitch = 1 }: { volume?:
   const c = audio();
   if (!c) return;
   const r: Recipe = RECIPES[name];
+  // One press, one click: a component's own toggle or pop, or the second click a browser
+  // sends from a label to its input, lands on top of the page-wide click
+  if (r === CLICK) {
+    const now = performance.now();
+    if (now - lastClick < ONE_CLICK_MS) return;
+    lastClick = now;
+  }
   if (c.state === "running") render(c, r, volume, pitch);
   else c.resume().then(() => render(c, r, volume, pitch)).catch(() => {});
 }
