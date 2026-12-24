@@ -2,15 +2,13 @@
 // The site speaks with two sounds, after d-s.me: a tiny tick when the mouse moves onto
 // something you can use, and a brighter, louder snap when you click it. Both are over in
 // about 5ms, so they read as touch, not as notifications. They are synthesised with the Web
-// Audio API (no files to load), tuned to the pitch, length and loudness of that site's own.
+// Audio API (no files to load), tuned to the pitch and length of that site's own.
 //
 // Components name the sound by its role; the roles share the two sounds:
-//   tick, whisper      → HOVER   a link or button; media and diagrams
-//   click, toggle, pop → CLICK   any click; switching a tab or option; opening something
+//   tick, whisper, note → HOVER  a link or button; media and diagrams; a chart bar
+//   click, toggle, pop  → CLICK  any click; switching a tab or option; opening something
 //
-// Three sounds stand outside the pair, because they say something hover and click can't:
-//   note     a bar or chart point, pitched by its value (data-pitch), so sweeping across a
-//            chart plays its shape
+// Two sounds stand outside the pair, because they say something hover and click can't:
 //   press    the guestbook stamp landing
 //   done     a small success (a note or comment sent)
 //
@@ -25,34 +23,29 @@ type Layer =
   | { kind: "tone"; wave: OscillatorType; freq: number; offset?: number; attack: number; decay: number; peak: number };
 type Recipe = { gain: number; layers: Layer[] };
 
-// One damped ring at 1.9kHz, gone in 5ms
+// One damped ring at 1.9kHz, gone in 5ms, eased in so it lands softly. Both sounds sit a
+// little under d-s.me's own level: this site has far more to point at
 const HOVER: Recipe = {
-  gain: 0.08,
-  layers: [{ kind: "tone", wave: "sine", freq: 1880, attack: 0.0003, decay: 0.0065, peak: 1 }],
+  gain: 0.04,
+  layers: [{ kind: "tone", wave: "sine", freq: 1880, attack: 0.0006, decay: 0.0065, peak: 1 }],
 };
 
-// Two strikes a millisecond apart, like a key going down: a short knock, then a brighter ring
+// Two strikes a millisecond apart, like a key going down: a light knock, then a brighter ring
 const CLICK: Recipe = {
-  gain: 0.35,
+  gain: 0.13,
   layers: [
-    { kind: "tone", wave: "sine", freq: 3200, attack: 0.0002, decay: 0.003, peak: 0.9 },
-    { kind: "tone", wave: "sine", freq: 4150, offset: 0.001, attack: 0.0001, decay: 0.0072, peak: 1 },
+    { kind: "tone", wave: "sine", freq: 3200, attack: 0.0004, decay: 0.003, peak: 0.6 },
+    { kind: "tone", wave: "sine", freq: 4150, offset: 0.0008, attack: 0.0005, decay: 0.0072, peak: 1 },
   ],
 };
 
 const RECIPES = {
   tick: HOVER,
   whisper: HOVER,
+  note: HOVER,
   click: CLICK,
   toggle: CLICK,
   pop: CLICK,
-  note: {
-    gain: 0.2,
-    layers: [
-      { kind: "tone", wave: "sine", freq: 523.25, attack: 0.003, decay: 0.11, peak: 0.05 },
-      { kind: "tone", wave: "sine", freq: 1046.5, attack: 0.003, decay: 0.05, peak: 0.008 },
-    ],
-  },
   press: {
     gain: 0.3,
     layers: [{ kind: "noise", filter: "bandpass", freq: 1500, q: 1.3, attack: 0.001, decay: 0.02, peak: 0.12 }],
@@ -187,6 +180,3 @@ export function playSound(name: SoundName, { volume = 1, pitch = 1 }: { volume?:
   if (c.state === "running") render(c, r, volume, pitch);
   else c.resume().then(() => render(c, r, volume, pitch)).catch(() => {});
 }
-
-/** The pitch for a value on a chart: 0 → low, max → about two octaves up. */
-export const pitchFor = (value: number, max: number) => (0.6 + 1.4 * (max > 0 ? Math.max(0, value) / max : 0)).toFixed(3);

@@ -6,8 +6,7 @@
 //
 //   any link or button                  → the hover tick, and the click
 //   data-sound="whisper"                → the hover tick on something else (media, diagrams)
-//   data-sound="note"                   → a chart note on hover (and on a tap on phones)
-//   data-pitch="1.4"                    → pitches the sound's tones (bars, chart points)
+//   data-sound="note"                   → the hover tick on a chart bar or point
 //   data-sound="none"                   → silent (things with a sound of their own, like Bella)
 //   data-sound-click="toggle" | …       → the click on something that isn't a link or button
 //
@@ -16,13 +15,13 @@
 // counts: when things move or appear under a still pointer (an object flying in, a book's
 // pages turning, the page scrolling) the browser reports an enter too, and those used to tick.
 // Phones have no hover, so no hover tick: taps click, and sliding a finger sideways across
-// a chart plays each bar it crosses.
+// a chart ticks over the bars it crosses.
 
 import { useEffect } from "react";
 import { isSoundName, playSound, unlockSounds } from "@/lib/sound/ui";
 
 const INTERACTIVE = "a[href], button, [role=button], [role=tab], summary, select, input[type=checkbox], input[type=radio]";
-const THROTTLE_MS = 35;
+const THROTTLE_MS = 70; // sweeping across a chart or a row of links stays sparse
 
 function soundFor(el: Element) {
   // In case study feedback mode, clicks on the page pick a block instead of doing
@@ -32,10 +31,10 @@ function soundFor(el: Element) {
   const own = el.closest(`[data-sound], ${INTERACTIVE}`);
   if (own?.hasAttribute("data-sound")) {
     const name = own.getAttribute("data-sound") ?? "";
-    return isSoundName(name) ? { el: own, name, pitch: parseFloat(own.getAttribute("data-pitch") ?? "") } : { el: own, name: null };
+    return isSoundName(name) ? { el: own, name } : { el: own, name: null };
   }
   if (!own || (own as HTMLButtonElement).disabled) return null;
-  return { el: own, name: "tick" as const, pitch: NaN };
+  return { el: own, name: "tick" as const };
 }
 
 // Links, buttons and anything marked data-sound-click; not things with their own sound
@@ -58,17 +57,12 @@ export default function SoundLayer() {
       const now = performance.now();
       if (now - last < THROTTLE_MS) return;
       last = now;
-      playSound(s.name, Number.isFinite(s.pitch) ? { pitch: s.pitch } : undefined);
+      playSound(s.name);
     };
 
     const onDown = (e: PointerEvent) => {
       unlockSounds();
       touch = e.pointerType !== "mouse";
-      // Phones have no hover: a tap on a bar plays its note instead
-      if (touch && e.target instanceof Element) {
-        const s = soundFor(e.target);
-        if (s?.name === "note") play(s);
-      }
     };
     const onKey = () => unlockSounds();
 
