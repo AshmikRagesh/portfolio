@@ -18,7 +18,7 @@
 // a chart ticks over the bars it crosses.
 
 import { useEffect } from "react";
-import { isSoundName, playSound, unlockSounds } from "@/lib/sound/ui";
+import { clickHeard, isSoundName, playSound, soundsMuted, unlockSounds } from "@/lib/sound/ui";
 
 const INTERACTIVE = "a[href], button, [role=button], [role=tab], summary, select, input[type=checkbox], input[type=radio]";
 const THROTTLE_MS = 70; // sweeping across a chart or a row of links stays sparse
@@ -40,7 +40,7 @@ function soundFor(el: Element) {
 // Links, buttons and anything marked data-sound-click; not things with their own sound
 function clicks(el: Element) {
   const marked = el.closest("[data-sound-click]");
-  if (marked) return true;
+  if (marked) return !(marked as HTMLButtonElement).disabled;
   return !!el.closest(INTERACTIVE) && !!soundFor(el)?.name;
 }
 
@@ -49,6 +49,7 @@ export default function SoundLayer() {
     let current: Element | null = null;
     let last = 0;
     let touch = false;
+    let pressed = false; // the mouse press in progress has already clicked
     let moved = 0; // when the mouse itself last moved
     let sweep: { x: number; y: number; dir: "x" | "y" | null; el: Element | null } | null = null;
 
@@ -57,12 +58,16 @@ export default function SoundLayer() {
       const now = performance.now();
       if (now - last < THROTTLE_MS) return;
       last = now;
-      playSound(s.name);
+      // Bars sit side by side, so each is lighter than a link or button
+      playSound(s.name, { volume: s.name === "note" ? 0.7 : 1 });
     };
 
     const onDown = (e: PointerEvent) => {
       unlockSounds();
       touch = e.pointerType !== "mouse";
+      // With a mouse the click sounds as the button goes down, the way a real one does
+      pressed = !touch && e.button === 0 && !soundsMuted() && e.target instanceof Element && clicks(e.target);
+      if (pressed) playSound("click");
     };
     const onKey = () => unlockSounds();
 
@@ -83,7 +88,11 @@ export default function SoundLayer() {
       if (current && !(e.relatedTarget instanceof Node && current.contains(e.relatedTarget))) current = null;
     };
     const onClick = (e: MouseEvent) => {
-      if (e.target instanceof Element && clicks(e.target)) playSound("click");
+      if (!e.isTrusted) return;
+      // Taps and keys click here: a finger going down may only be the start of a scroll
+      if (!touch && e.detail > 0) {
+        if (pressed) clickHeard();
+      } else if (e.target instanceof Element && clicks(e.target)) playSound("click");
     };
 
     // Phones: a sideways slide across [data-sound] things plays each one it crosses

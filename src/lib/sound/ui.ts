@@ -2,7 +2,8 @@
 // The site speaks with two sounds, after d-s.me: a tiny tick when the mouse moves onto
 // something you can use, and a brighter, louder snap when you click it. Both are over in
 // about 5ms, so they read as touch, not as notifications. They are synthesised with the Web
-// Audio API (no files to load), tuned to the pitch and length of that site's own.
+// Audio API (no files to load), tuned to the pitch and length of that site's own, and built like a real contact
+// rather than a beep: a burst of noise setting a few parts ringing, never twice the same.
 //
 // Components name the sound by its role; the roles share the two sounds:
 //   tick, whisper, note → HOVER  a link or button; media and diagrams; a chart bar
@@ -23,19 +24,34 @@ type Layer =
   | { kind: "tone"; wave: OscillatorType; freq: number; offset?: number; attack: number; decay: number; peak: number };
 type Recipe = { gain: number; layers: Layer[] };
 
-// One damped ring at 1.9kHz, gone in 5ms, eased in so it lands softly. Both sounds sit a
-// little under d-s.me's own level: this site has far more to point at
-const HOVER: Recipe = {
-  gain: 0.04,
-  layers: [{ kind: "tone", wave: "sine", freq: 1880, attack: 0.0006, decay: 0.0065, peak: 1 }],
+// A real contact: one or more strikes, each a burst of contact noise that sets a few parts
+// ringing at once. `rings` are [Hz, how long it rings in ms, strength]; `ease` is how softly
+// it starts (ms), `cut` takes out the bass below that many Hz, and
+// `seed` fixes the grain of the noise, so every take keeps the same colour.
+type Strike = { at: number; noise: number; rings: [number, number, number][] };
+type Contact = { seed: number; peak: number; ms: number; ease: number; cut: number; strikes: Strike[] };
+
+// Both are fitted to measurements of d-s.me's recordings: pitch, bass, length and loudness.
+// A fingertip on something small and hard: one light touch
+const HOVER: Contact = {
+  seed: 8164489,
+  peak: 0.066,
+  ms: 10,
+  ease: 0.26,
+  cut: 380,
+  strikes: [{ at: 0, noise: 1.09, rings: [[1973, 0.74, 0.88], [2414, 0.79, 0.2], [2654, 0.42, 0.33], [4509, 0.18, 1.04]] }],
 };
 
-// Two strikes a millisecond apart, like a key going down: a light knock, then a brighter ring
-const CLICK: Recipe = {
-  gain: 0.13,
-  layers: [
-    { kind: "tone", wave: "sine", freq: 3200, attack: 0.0004, decay: 0.003, peak: 0.6 },
-    { kind: "tone", wave: "sine", freq: 4150, offset: 0.0008, attack: 0.0005, decay: 0.0072, peak: 1 },
+// A key going down: it gives, then lands just under a millisecond later
+const CLICK: Contact = {
+  seed: 18791787,
+  peak: 0.263,
+  ms: 24,
+  ease: 0.06,
+  cut: 1485,
+  strikes: [
+    { at: 0, noise: 0.77, rings: [[3376, 0.75, 0.4], [5207, 0.3, 0.05]] },
+    { at: 0.83, noise: 0.12, rings: [[4178, 0.81, 0.93], [2853, 0.87, 0.66], [7131, 0.21, 0.55]] },
   ],
 };
 
@@ -57,7 +73,7 @@ const RECIPES = {
       { kind: "tone", wave: "sine", freq: 1175, offset: 0.09, attack: 0.003, decay: 0.16, peak: 0.04 },
     ],
   },
-} satisfies Record<string, Recipe>;
+} satisfies Record<string, Recipe | Contact>;
 
 export type SoundName = keyof typeof RECIPES;
 export const isSoundName = (s: string): s is SoundName => s in RECIPES;
@@ -93,6 +109,64 @@ function noiseBuffer(c: AudioContext) {
   const d = noise.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
   return noise;
+}
+
+// Each contact is worked out once as a handful of takes, every one a hair different in pitch,
+// strength and timing, because no two real clicks are the same
+const TAKES = 8;
+const takes = new Map<Contact, AudioBuffer[]>();
+let lastTake = -1;
+
+function strikeTake(c: AudioContext, k: Contact) {
+  const sr = c.sampleRate;
+  const buf = c.createBuffer(1, Math.ceil((k.ms / 1000) * sr), sr);
+  const d = buf.getChannelData(0);
+  let n = k.seed;
+  const noiseAt = () => {
+    n = (Math.imul(n, 1664525) + 1013904223) | 0;
+    return n / 2147483648;
+  };
+  const vary = (by: number) => 1 + (Math.random() * 2 - 1) * by;
+  const lag = Math.max(1, Math.round(sr / 12000)); // keeps the noise around 6kHz: crisp, no hiss
+  for (const s of k.strikes) {
+    const from = Math.round(((s.at * vary(0.03)) / 1000) * sr);
+    const grain = Array.from({ length: d.length + lag }, noiseAt);
+    const rings = s.rings.map(([hz, ms, a]) => [hz * vary(0.006), ms * vary(0.03), a * vary(0.05)]);
+    for (let i = from; i < d.length; i++) {
+      const ms = ((i - from) / sr) * 1000;
+      const ease = 1 - Math.exp(-ms / k.ease);
+      let v = s.noise * 0.5 * (grain[i - from + lag] - grain[i - from]) * Math.exp(-ms / 0.18);
+      for (const [hz, len, a] of rings) v += a * Math.sin((2 * Math.PI * hz * ms) / 1000) * Math.exp(-ms / len);
+      d[i] += v * ease;
+    }
+  }
+  // The low cut, twice over, so nothing thuds
+  const keep = Math.exp((-2 * Math.PI * k.cut) / sr);
+  for (let pass = 0; pass < 2; pass++) {
+    let before = 0;
+    let out = 0;
+    for (let i = 0; i < d.length; i++) {
+      out = keep * (out + d[i] - before);
+      before = d[i];
+      d[i] = out;
+    }
+  }
+  const top = d.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  const level = (k.peak * vary(0.03)) / top;
+  for (let i = 0; i < d.length; i++) d[i] *= level;
+  return buf;
+}
+
+function strike(c: AudioContext, k: Contact, volume: number) {
+  let set = takes.get(k);
+  if (!set) takes.set(k, (set = Array.from({ length: TAKES }, () => strikeTake(c, k))));
+  lastTake = (lastTake + 1 + Math.floor(Math.random() * (TAKES - 1))) % TAKES; // never the same one twice running
+  const src = c.createBufferSource();
+  src.buffer = set[lastTake];
+  const out = c.createGain();
+  out.gain.value = volume;
+  src.connect(out).connect(c.destination);
+  src.start();
 }
 
 function render(c: AudioContext, r: Recipe, volume: number, pitch: number) {
@@ -164,12 +238,17 @@ export function unlockSounds() {
   audio()?.resume().catch(() => {});
 }
 
+/** The press already clicked, so anything a component plays for the same click stays quiet. */
+export const clickHeard = () => {
+  lastClick = performance.now();
+};
+
 /** Play one interface sound. `pitch` scales the tones (1 = as written). */
 export function playSound(name: SoundName, { volume = 1, pitch = 1 }: { volume?: number; pitch?: number } = {}) {
   if (!unlocked || soundsMuted()) return;
   const c = audio();
   if (!c) return;
-  const r: Recipe = RECIPES[name];
+  const r: Recipe | Contact = RECIPES[name];
   // One press, one click: a component's own toggle or pop, or the second click a browser
   // sends from a label to its input, lands on top of the page-wide click
   if (r === CLICK) {
@@ -177,6 +256,7 @@ export function playSound(name: SoundName, { volume = 1, pitch = 1 }: { volume?:
     if (now - lastClick < ONE_CLICK_MS) return;
     lastClick = now;
   }
-  if (c.state === "running") render(c, r, volume, pitch);
-  else c.resume().then(() => render(c, r, volume, pitch)).catch(() => {});
+  const go = () => ("strikes" in r ? strike(c, r, volume) : render(c, r, volume, pitch));
+  if (c.state === "running") go();
+  else c.resume().then(go).catch(() => {});
 }
