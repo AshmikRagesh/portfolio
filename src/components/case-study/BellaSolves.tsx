@@ -32,8 +32,8 @@ export default function BellaSolves({ items }: { items: Point[] }) {
             />
           </div>
           <div className="flex flex-col gap-[4px] px-[8px] pb-[8px] pt-[16px]">
-            <h4 className="font-heading text-[24px] leading-[30px] tracking-[0px] text-heading">{lead}</h4>
-            <p className="m-0 font-body text-[18px] leading-[30px] text-muted">{text}</p>
+            <h4 className="font-heading text-h4 tracking-[0px] text-heading md:text-h4-md md:tracking-[0px]">{lead}</h4>
+            <p className="m-0 font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-muted">{text}</p>
           </div>
         </li>
       ))}

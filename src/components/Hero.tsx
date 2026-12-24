@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="flex flex-col items-center gap-[16px] text-center w-full md:gap-6">
         {/* Phones: three even lines (breaks after "product" and "turned") at a size that fits
             them, with tighter leading and tracking for a large serif; tablet up breaks after "designer" */}
-        <h1 className="font-heading font-normal text-[30px] leading-[34px] tracking-[-0.6px] text-heading min-[376px]:text-[32px] min-[376px]:leading-[36px] min-[376px]:tracking-[-0.64px] md:text-[44px] md:leading-[48px] md:tracking-[-0.44px] lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.48px]">
+        <h1 className="font-heading font-normal text-[30px] leading-[34px] tracking-[-0.6px] text-heading min-[375px]:text-[32px] min-[375px]:leading-[36px] min-[375px]:tracking-[-0.64px] min-[390px]:text-[34px] min-[390px]:leading-[38px] min-[390px]:tracking-[-0.68px] min-[414px]:text-[36px] min-[414px]:leading-[40px] min-[414px]:tracking-[-0.72px] md:text-[44px] md:leading-[48px] md:tracking-[-0.44px] lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.48px]">
           I&apos;m Ashmik, a product<br className="md:hidden" /> designer<br className="hidden md:block" /> turned
           <br className="md:hidden" /> design engineer.
         </h1>

@@ -575,8 +575,17 @@ html[data-leaving] .page-enter {
   .cs-sub {
     @apply mt-[64px] md:mt-[80px];
   }
+  /* Every section heading, on the home page and in case studies. The steps, at each width:
+     page title > section > h3 > card title > text, never two of them the same size
+       phone    32+ > 28 > 22 > 18 > 16
+       tablet   44+ > 36 > 24 > 20 > 18
+       desktop  48+ > 40 > 24 > 20 > 18 */
+  .section-title,
   .cs-h2 {
-    @apply mb-[40px] font-heading text-[34px] font-normal leading-[36px] tracking-[-2px] text-heading md:text-[40px] md:leading-[44px];
+    @apply font-heading text-[28px] font-normal leading-[32px] tracking-[-1px] md:text-[36px] md:leading-[40px] md:tracking-[-1.6px] lg:text-[40px] lg:leading-[44px] lg:tracking-[-2px];
+  }
+  .cs-h2 {
+    @apply mb-[32px] text-heading md:mb-[40px];
   }
   .cs-number {
     @apply mr-[12px] tabular-nums md:mr-[14px];
@@ -586,16 +595,16 @@ html[data-leaving] .page-enter {
      boxes inside it keep their own type */
   .cs-copy > p,
   .cs-copy > ul > li {
-    @apply font-body text-[18px] leading-[30px] text-secondary;
+    @apply font-body text-[16px] leading-[26px] text-secondary md:text-[18px] md:leading-[30px];
   }
   .cs-copy > p + p {
     @apply mt-[20px];
   }
   .cs-copy > h3 {
-    @apply mb-[16px] mt-[56px] font-heading text-[24px] font-normal leading-[30px] tracking-[0px] text-heading;
+    @apply mb-[12px] mt-[48px] font-heading text-[22px] font-normal leading-[28px] md:mb-[16px] md:mt-[56px] md:text-[24px] md:leading-[30px] tracking-[0px] text-heading;
   }
   .cs-copy > h4 {
-    @apply mb-[8px] mt-[32px] font-body text-[20px] font-medium leading-[28px] text-heading;
+    @apply mb-[8px] mt-[32px] font-body text-[18px] font-medium leading-[26px] text-heading md:text-[20px] md:leading-[28px];
   }
   .cs-copy strong {
     @apply font-medium text-heading;
@@ -607,7 +616,7 @@ html[data-leaving] .page-enter {
     @apply mt-[20px];
   }
   .cs-copy > .cs-lead {
-    @apply mb-[24px] font-heading text-[26px] leading-[34px] text-heading md:text-[30px] md:leading-[38px];
+    @apply mb-[24px] font-heading text-[20px] leading-[30px] text-heading md:text-[30px] md:leading-[38px];
   }
   /* A switched visual fades in (VariantFigure) */
   .cs-fade {

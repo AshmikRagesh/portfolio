@@ -64,12 +64,12 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
   const pad = "p-[24px] md:p-[32px]";
 
   const title = (
-    <h3 className="m-0 max-w-[560px] text-balance font-heading text-[26px] font-normal leading-[32px] tracking-[-1px] text-heading md:text-[28px] md:leading-[36px] lg:text-[32px] lg:leading-[40px]">
+    <h3 className="m-0 max-w-[560px] text-balance font-heading text-[22px] font-normal leading-[28px] tracking-[-0.5px] text-heading md:tracking-[-1px] md:text-[28px] md:leading-[36px] lg:text-[32px] lg:leading-[40px]">
       {work.title}
     </h3>
   );
   const description = (
-    <p className="m-0 max-w-[560px] text-pretty font-body text-lead-md text-secondary">{work.description}</p>
+    <p className="m-0 max-w-[560px] text-pretty font-body text-lead text-secondary md:text-lead-md">{work.description}</p>
   );
   // Locked works: unlock to read. NDA works can't be shown, so the card asks for access by email.
   // Both greyed, as they can't simply be opened.
@@ -197,7 +197,7 @@ export default function Works() {
         <header className="mb-8 md:mb-10">
           <h2
             id="works-heading"
-            className="m-0 text-balance font-heading text-[34px] font-normal leading-[36px] tracking-[-2px] text-heading md:text-[44px] md:leading-[44px]"
+            className="m-0 text-balance section-title text-heading"
           >
             Selected work.
           </h2>

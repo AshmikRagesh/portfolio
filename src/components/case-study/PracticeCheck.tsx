@@ -35,7 +35,7 @@ export default function PracticeCheck({ items, subject }: { items: Practice[]; s
       {/* Summary: how the page did */}
       <div className="flex flex-col gap-[4px] border-b border-line-soft pb-[24px]">
         <span className="font-brand text-[12px] uppercase leading-[16px] tracking-[1px] text-muted">{subject}</span>
-        <span className="font-heading text-[24px] leading-[32px] text-heading md:text-[28px] md:leading-[36px]">
+        <span className="font-heading text-[20px] leading-[28px] text-heading md:text-[24px] md:leading-[32px]">
           Met {count("met")} of {items.length} best practices
           {count("partly") > 0 && <span className="text-secondary">, {count("partly")} in part</span>}
         </span>
