@@ -33,12 +33,14 @@ export default function Hero() {
         {/* The desk objects, always beside the portrait. Left: the trips book over the
             Chelsea pin. Right: the GitHub card over the Superhost medal. On a phone the
             book and the GitHub card sit at the shoulders and the pin and the medal just
-            under the portrait. Each can be picked up and moved (Tossed). */}
+            under the portrait. Each can be picked up and moved (Tossed). The --book-k and
+            --card-k values are each width over the drawing's own, so both are the right size
+            from the first paint, before their scripts measure them. */}
         <Tossed rotate={-4} delay={0} className="absolute left-[-32px] top-[-8px] z-10 md:left-[-160px] md:top-[0px] lg:left-[-188px] lg:top-[8px] xl:left-[-120px] xl:top-[-20px]">
-          <TripsBook className="w-[104px] md:w-[168px] lg:w-[184px]" />
+          <TripsBook className="w-[104px] md:w-[168px] lg:w-[184px] [--book-k:0.3250] md:[--book-k:0.5250] lg:[--book-k:0.5750]" />
         </Tossed>
         <Tossed rotate={4} delay={110} className="absolute right-[-32px] top-[-8px] z-10 md:right-[-160px] md:top-[0px] lg:right-[-188px] lg:top-[8px] xl:right-[-136px] xl:top-[-20px]">
-          <GithubWidget className="w-[104px] md:w-[168px] lg:w-[184px]" />
+          <GithubWidget className="w-[104px] md:w-[168px] lg:w-[184px] [--card-k:0.4643] md:[--card-k:0.7500] lg:[--card-k:0.8214]" />
         </Tossed>
         <div className="relative z-10 -mt-14 flex w-full items-start justify-between px-6 md:contents">
           <Tossed rotate={-6} delay={220} className="md:absolute md:left-[-128px] md:top-[264px] lg:left-[-136px] lg:top-[300px] xl:left-[-256px] xl:top-[200px]">
