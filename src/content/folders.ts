@@ -1,6 +1,6 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
 // The two folders in the home page's "Off the clock." section (components/Folders): the
-// products Ashmik has made (Utter, Snakes and Ladders, and Bella) and his articles.
+// products Ashmik has made (Utter, Bella, and Snakes and Ladders) and his articles.
 // A folder holds three items at most; they all come out of the folder when it opens.
 //
 // The products are placeholders until their details arrive. To fill one in, replace it with
@@ -91,6 +91,17 @@ export const folders: Folder[] = [
         },
       },
       {
+        title: "Bella",
+        summary: "The desk bell that hosts this site and times your visit.",
+        href: "/works/bella",
+        media: {
+          kind: "video",
+          src: "/folders/bella.mp4",
+          poster: "/folders/bella.jpg",
+          alt: "Bella the desk bell ringing, then holding up a board that counts the time spent on the site",
+        },
+      },
+      {
         title: "Snakes and Ladders",
         summary: "The classic board game, on a 3D board.",
         href: "https://snakes-and-ladders-2.vercel.app/",
@@ -100,17 +111,6 @@ export const folders: Folder[] = [
           src: "/folders/snakes-and-ladders.mp4",
           poster: "/folders/snakes-and-ladders.jpg",
           alt: "A game of Snakes and Ladders on a 3D board, from the first roll to the win",
-        },
-      },
-      {
-        title: "Bella",
-        summary: "The desk bell that hosts this site and times your visit.",
-        href: "/works/bella",
-        media: {
-          kind: "video",
-          src: "/folders/bella.mp4",
-          poster: "/folders/bella.jpg",
-          alt: "Bella the desk bell ringing, then holding up a board that counts the time spent on the site",
         },
       },
     ],
