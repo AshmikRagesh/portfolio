@@ -2,8 +2,8 @@ import type { ProjectType, Discipline } from "@/components/Tag";
 import { LOCKED } from "@/lib/caseLock";
 
 // ── Featured works data ───────────────────────────────────────────────────────
-// Cards render in order: the two main works as "flagship" rows, then the "standard" pair
-// (604px each, equal height). Flagships are horizontal from lg up: the text column is
+// Cards render in order: "flagship" works take a row each, and consecutive "standard" works
+// pair up (604px each, equal height). Flagships are horizontal from lg up: the text column is
 // min(640px, 62.5% − 136px) — 640px at the 1240px max width, giving way to the image on
 // narrower desktops (≈380px text / 440px image at a 1024px window). Below lg they stack
 // with a 224px (phone) / 400px (tablet) image. Values are multiples of 2/4px.
@@ -25,9 +25,9 @@ export interface FeaturedWork {
   layout: FeaturedLayout;
 }
 
-// Order (Ashmik, 27 Nov): Helix, insurance and Find a Trip as flagships, then Bella and the
-// locked TCS search as the smaller pair. Each description is one line: what changed for whom,
-// and why it matters; no build details.
+// Four case studies, all open, one flagship row each: Helix, insurance, TCS search and
+// Find a Trip. Each description is one line: what changed for whom, and why it matters; no
+// build details.
 export const artemisInsurance: FeaturedWork = {
   type: "Case study",
   discipline: "Product design",
@@ -60,6 +60,19 @@ export const featuredWorks: FeaturedWork[] = [
   {
     type: "Case study",
     discipline: "Product design",
+    title: "From every trip at once to just the few that fit: search filters for TCS",
+    description:
+      "Filters, a result count and each trip's route on its card, so travellers can narrow thousands of trips to the few that fit.",
+    image: "/images/tcs-search/cover.webp",
+    video: "/videos/tcs-search/card.mp4",
+    poster: "/images/tcs-search/card-poster.webp",
+    imageAlt: "TCS World Travel search results for Japan, with a result count and tabs for expeditions, destinations and guides",
+    href: "/works/tcs-search",
+    layout: "flagship",
+  },
+  {
+    type: "Case study",
+    discipline: "Product design",
     title: "Letting TCS travellers explore a destination before they book",
     description:
       "A choice in the Find a Trip menu, so travellers still deciding where to go can explore a destination before they look at trips.",
@@ -70,34 +83,23 @@ export const featuredWorks: FeaturedWork[] = [
     href: "/works/tcs-find-a-trip",
     layout: "flagship",
   },
-  {
-    type: "Side project",
-    discipline: "Interaction design",
-    title: "Designing Bella, the desk bell that hosts this portfolio, in Claude Code",
-    description:
-      "A desk bell in the navbar that greets visitors and counts how long they actually spend here.",
-    image: "/images/bella/cover.webp",
-    video: "/videos/bella/card.mp4",
-    poster: "/images/bella/card-poster.webp",
-    imageAlt: "Bella the desk bell in eight moods: idle, ringing, reading, watching, dozing, celebrating, surprised and champion",
-    href: "/works/bella",
-    layout: "standard",
-  },
-  {
-    type: "Case study",
-    discipline: "Product design",
-    title: "From every trip at once to just the few that fit: search filters for TCS",
-    description:
-      "Filters, a result count and each trip's route on its card, so travellers can narrow thousands of trips to the few that fit.",
-    image: "/images/tcs-search/cover.webp",
-    video: "/videos/tcs-search/card.mp4",
-    poster: "/images/tcs-search/card-poster.webp",
-    imageAlt: "TCS World Travel search results for Japan, with a result count and tabs for expeditions, destinations and guides",
-    href: "/works/tcs-search", // password-locked (lib/caseLock)
-    nda: true, // under NDA: the stamp presses down on the greyed media on first hover
-    layout: "standard",
-  },
 ];
+
+// Bella is a side project, not a case study: it opens from the Products folder in
+// "Off the clock." (content/folders.ts), and its page stays live
+export const bella: FeaturedWork = {
+  type: "Side project",
+  discipline: "Interaction design",
+  title: "Designing Bella, the desk bell that hosts this portfolio, in Claude Code",
+  description:
+    "A desk bell in the navbar that greets visitors and counts how long they actually spend here.",
+  image: "/images/bella/cover.webp",
+  video: "/videos/bella/card.mp4",
+  poster: "/images/bella/card-poster.webp",
+  imageAlt: "Bella the desk bell in eight moods: idle, ringing, reading, watching, dozing, celebrating, surprised and champion",
+  href: "/works/bella",
+  layout: "standard",
+};
 
 // The Artemis case studies stay live at their URLs but are off the homepage list
 export const artemisReservations: FeaturedWork = {
