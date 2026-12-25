@@ -1,11 +1,9 @@
-import Image from "next/image";
 import TripsBook from "./hero/book/TripsBook";
 import NivasaMedal from "./hero/NivasaMedal";
 import GithubWidget from "./hero/GithubWidget";
 import ChelseaBadge from "./hero/ChelseaBadge";
 import Tossed from "./hero/Tossed";
-
-const PORTRAIT_SRC = "/images/portrait-sketch-glasses-cutout.webp";
+import Portrait from "./hero/Portrait";
 
 export default function Hero() {
   return (
@@ -30,17 +28,7 @@ export default function Hero() {
       <div className="relative flex w-[80%] flex-col items-center md:w-auto">
         {/* Portrait */}
         <div className="relative overflow-hidden w-full aspect-[502/514] md:w-[400px] md:h-[410px] md:aspect-auto lg:w-[502px] lg:h-[514px]">
-          <Image
-            src={PORTRAIT_SRC}
-            alt="Portrait of Ashmik Ragesh"
-            width={1004}
-            height={1053}
-            priority
-            // Already a sized, compressed WebP (157KB). Through the optimizer its fine hatching
-            // in the transparency came back nearly twice the size.
-            unoptimized
-            className="absolute inset-0 h-full w-full object-contain object-bottom"
-          />
+          <Portrait />
         </div>
         {/* The desk objects, always beside the portrait. Left: the trips book over the
             Chelsea pin. Right: the GitHub card over the Superhost medal. On a phone the
