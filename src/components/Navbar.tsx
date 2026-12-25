@@ -22,11 +22,11 @@ import { useBellStage } from "@/components/host/BellStage";
 import { useTouchScreen } from "@/components/host/useTouchScreen";
 import { chimeBell, primeBell, ringBell } from "@/components/host/bellSound";
 
-// All on the right of the bell. Fancy paper is a tab like the others, not a button.
+// All on the right of the bell. Resume is a tab like the others, not a button.
 const navLinks = [
   { label: "Works", href: "#works" },
   { label: "About", href: "/about" },
-  { label: "Fancy paper", href: RESUME_PDF },
+  { label: "Resume", href: RESUME_PDF },
   // Play is held back until the page is ready: { label: "Play", href: "/play" },
 ];
 
