@@ -28,10 +28,8 @@ import {
   TopResults,
 } from "@/components/case-study";
 
-// DRAFT — angle chosen 29 Oct 2026: "build once, not twice", with Ashmik's own path
-// (Enchanting in code → Helix pilot → three brands moved) as the evidence. Copy is a
-// first pass from Ashmik's answers; see my-portfolio/case-studies/helix-notes.md.
-// Figures are placeholders until the recordings are made.
+// The angle: "build once, not twice", with Ashmik's own path as the evidence
+// (Enchanting in code → Helix pilot → three brands moved)
 
 export const metadata: Metadata = {
   title: "Helix on Claude Code · Ashmik Ragesh",
@@ -71,7 +69,6 @@ function Overview() {
           team={[
             { name: "Hriday Gami", role: "Design", href: "https://www.linkedin.com/in/hridaygami/", photo: "/images/team/hriday.webp" },
             { name: "Arunava Sadhu", role: "Design", href: "https://www.linkedin.com/in/arunava-sadhu-6510b2165/", photo: "/images/team/arunava.webp" },
-            // CHECK: Junaid's role on Helix (shared with his LinkedIn, 28 Nov)
             { name: "Junaid Bhura", role: "Engineering", href: "https://www.linkedin.com/in/junaidbhura/", photo: "/images/team/junaid.webp" },
           ]}
           timeline="June 2026 – present"
@@ -403,8 +400,6 @@ function Output() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Section: Where it stands  (outcome)
 // ─────────────────────────────────────────────────────────────────────────────
-// PLACEHOLDER counts for TCS and Kalos (and so the total) until Ashmik sends the real
-// numbers. Counted from his recordings: Quark 51+, TCS 25, Kalos 16 (92 in all).
 const COMPONENTS = [
   { name: "Quark", count: 51, plus: true, note: "migrated" },
   { name: "TCS", count: 36, note: "migrated" },

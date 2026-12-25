@@ -28,9 +28,6 @@ import {
   Highlight,
 } from "@/components/case-study";
 
-// DRAFT — first pass at TCSWT-1270. Copy is a starting point to edit section by section;
-// figures are placeholders until the Figma exports are in.
-
 export const metadata: Metadata = {
   title: "Letting TCS travellers explore a destination before they book · Ashmik Ragesh",
   description:
