@@ -1,12 +1,17 @@
 import type { NextConfig } from "next";
 
-// Safe for the YouTube embeds, Google fonts and ESPN/GitHub images: none of these
-// limit what the page loads, only who may frame it and what the browser guesses.
-const securityHeaders = [
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+// None of these limit what the page loads, only who may frame it and what the browser guesses.
+// Public pages carry no framing limit, so any site (portfolio galleries, for one) can show
+// the live site in an iframe.
+const baseHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
+// The owner's pages and the API stay closed to every other site
+const privateHeaders = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
 ];
 
 const nextConfig: NextConfig = {
@@ -14,7 +19,10 @@ const nextConfig: NextConfig = {
   // running from this folder don't overwrite each other's build cache. Vercel uses .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: baseHeaders },
+      { source: "/(stats|feedback|api)/:path*", headers: privateHeaders },
+    ];
   },
   // The Curiosity Pass was retired; old and shared pass links land on the home page
   async redirects() {
