@@ -13,6 +13,7 @@ import BellaLine from "@/components/bella/BellaLine";
 import { openResume, RESUME_PDF } from "@/lib/resume";
 import { MenuToggle, MobileMenu } from "@/components/MobileMenu";
 import SoundToggle from "@/components/SoundToggle";
+import { usePhone } from "@/components/usePhone";
 
 type QueuedMoment = Moment & { id: number };
 
@@ -22,11 +23,11 @@ import { useBellStage } from "@/components/host/BellStage";
 import { useTouchScreen } from "@/components/host/useTouchScreen";
 import { chimeBell, primeBell, ringBell } from "@/components/host/bellSound";
 
-// All on the right of the bell. Fancy paper is a tab like the others, not a button.
+// All on the right of the bell. Resume is a tab like the others, not a button.
 const navLinks = [
   { label: "Works", href: "#works" },
   { label: "About", href: "/about" },
-  { label: "Fancy paper", href: RESUME_PDF },
+  { label: "Resume", href: RESUME_PDF },
   // Play is held back until the page is ready: { label: "Play", href: "/play" },
 ];
 
@@ -393,8 +394,12 @@ export default function Navbar() {
   const { footerOnStage } = useBellStage();
   // Bella's moments play here unless the footer's Bella is up
   const moment = useMoment();
-  const momentHere = moment && !footerOnStage ? moment : null;
-  const bubble = useMilestoneBubble(record, footerOnStage || momentHere !== null);
+  // On phones the tooltip would sit over the page's headline, so Bella doesn't speak up
+  // unasked there: no time milestones and no welcome back. A celebration still shows, since
+  // it answers something the visitor just did, and a tap on Bella still shows the time.
+  const phone = usePhone();
+  const momentHere = moment && !footerOnStage && !(phone && moment.kind === "welcome") ? moment : null;
+  const bubble = useMilestoneBubble(record, phone || footerOnStage || momentHere !== null);
   const speaking = bubble.message !== null;
   const showNav = isNavVisible || speaking || momentHere !== null || menuOpen;
   const closeMenu = useCallback(() => setMenuOpen(false), []);

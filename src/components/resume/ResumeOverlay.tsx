@@ -1,7 +1,7 @@
 "use client";
 
 // ── Fancy paper ───────────────────────────────────────────────────────────────
-// The résumé as a real sheet of paper. Clicking "Fancy paper" blurs the page, and a
+// The résumé as a real sheet of paper. Clicking "Resume" blurs the page, and a
 // sheet folded in half springs up into the middle of the screen and opens out
 // (Unfold.tsx). Two more sheets slide out into a loose pile underneath. The sheet leans
 // gently towards the pointer.

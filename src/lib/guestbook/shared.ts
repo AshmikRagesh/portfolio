@@ -73,10 +73,7 @@ export function normaliseLinkedIn(raw: string) {
 // ── Hand-picked notes ─────────────────────────────────────────────────────────
 // They live here, not in storage, so a fresh database still has a guestbook. They're
 // featured until the inbox picks other notes for the big row; then they show as slips.
-// Amlan's quote is the recommendation as written, with the pronouns corrected to he/him.
-// TODO: Muzammil's (rewritten 16 Dec 2026) and Anish's (shortened 17 Nov 2026) are drafts;
-// confirm both with them before publishing. Their signature strokes are drawn to read as
-// each name, scribbles, not their real signatures.
+// The signature strokes are drawn to read as each name, not their real signatures.
 export const HOUSE_NOTES: GuestNote[] = [
   {
     id: "house-amlan",

@@ -45,7 +45,7 @@ function onDark(el: Element): boolean {
 /** Links that leave the site, open a new tab, or are files. */
 function isOut(target: Element) {
   const link = target.closest("a[href]") as HTMLAnchorElement | null;
-  // data-cursor="hover": a link that stays on the page (Fancy paper opens the résumé here,
+  // data-cursor="hover": a link that stays on the page (Resume opens the résumé here,
   // though its href is the PDF for no-JS and new tabs)
   if (!link || link.href.startsWith("mailto:") || link.dataset.cursor === "hover") return false;
   return link.target === "_blank" || link.origin !== window.location.origin || /\.pdf$/i.test(link.pathname);
