@@ -7,16 +7,17 @@ import Portrait from "./hero/Portrait";
 
 export default function Hero() {
   return (
-    <section className="page-container bg-background flex flex-col items-center gap-[48px] pt-[120px] md:gap-[60px] md:pt-[140px] lg:pt-[144px]">
+    <section className="page-container bg-background flex flex-col items-center gap-[32px] pt-[120px] md:gap-[60px] md:pt-[140px] lg:pt-[144px]">
       {/* Text */}
       <div className="flex flex-col items-center gap-[16px] text-center w-full md:gap-6">
-        {/* Phones: three even lines (breaks after "product" and "turned") at a size that fits
-            them, with tighter leading and tracking for a large serif; tablet up breaks after "designer" */}
-        <h1 className="font-heading font-normal text-[30px] leading-[34px] tracking-[-0.6px] text-heading min-[375px]:text-[32px] min-[375px]:leading-[36px] min-[375px]:tracking-[-0.64px] min-[390px]:text-[34px] min-[390px]:leading-[38px] min-[390px]:tracking-[-0.68px] min-[414px]:text-[36px] min-[414px]:leading-[40px] min-[414px]:tracking-[-0.72px] md:text-[44px] md:leading-[48px] md:tracking-[-0.44px] lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.48px]">
-          I&apos;m Ashmik, a product<br className="md:hidden" /> designer<br className="hidden md:block" /> turned
-          <br className="md:hidden" /> design engineer.
+        {/* Phones: three even lines (breaks after "product" and "turned"), as large as each
+            width holds them. From 600px there's room for two lines, broken after "designer".
+            The description grows with the headline and stays about as wide */}
+        <h1 className="font-heading font-normal text-[26px] leading-[30px] tracking-[-0.02em] text-heading min-[360px]:text-[30px] min-[360px]:leading-[34px] min-[375px]:text-[32px] min-[375px]:leading-[36px] min-[390px]:text-[34px] min-[390px]:leading-[38px] min-[414px]:text-[36px] min-[414px]:leading-[40px] min-[480px]:text-[40px] min-[480px]:leading-[44px] min-[600px]:text-[36px] min-[600px]:leading-[40px] min-[680px]:text-[40px] min-[680px]:leading-[44px] md:text-[44px] md:leading-[48px] md:tracking-[-0.44px] lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.48px]">
+          I&apos;m Ashmik, a product<br className="min-[600px]:hidden" /> designer<br className="hidden min-[600px]:block" /> turned
+          <br className="min-[600px]:hidden" /> design engineer.
         </h1>
-        <p className="font-body font-normal text-[16px] leading-[26px] text-secondary w-full max-w-[320px] [text-wrap:balance] md:text-[20px] md:leading-[32px] md:max-w-[652px] lg:text-[20px] lg:leading-[32px] lg:max-w-[652px]">
+        <p className="font-body font-normal text-[16px] leading-[26px] text-secondary w-full max-w-[360px] [text-wrap:balance] min-[480px]:max-w-[420px] min-[480px]:text-[18px] min-[480px]:leading-[28px] min-[600px]:max-w-[560px] md:text-[20px] md:leading-[32px] md:max-w-[652px] lg:text-[20px] lg:leading-[32px] lg:max-w-[652px]">
           I design it, then build it in code, so teams can click through an idea
           before they commit to it. Off the clock, I host on Airbnb.
         </p>
@@ -25,7 +26,7 @@ export default function Hero() {
       {/* Portrait, with the desk objects around it: beside it on a wide screen, in a
           row underneath on smaller ones. The wrapper is the portrait's own width, so the
           objects are placed against the portrait itself */}
-      <div className="relative flex w-[80%] flex-col items-center md:w-auto">
+      <div className="relative flex w-[80%] max-w-[400px] flex-col items-center md:w-auto md:max-w-none">
         {/* Portrait */}
         <div className="relative overflow-hidden w-full aspect-[502/514] md:w-[400px] md:h-[410px] md:aspect-auto lg:w-[502px] lg:h-[514px]">
           <Portrait />
