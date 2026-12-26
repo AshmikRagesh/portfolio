@@ -35,7 +35,6 @@ const SECTIONS: CaseStudySection[] = [
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Section: Overview  (with Role / Team / Timeline)
-// TODO: Verify product count (~6) and active contributor count (~10).
 // ─────────────────────────────────────────────────────────────────────────────
 function Overview() {
   return (
@@ -208,9 +207,7 @@ function FiveFronts() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Section: My Contributions  (six pillars of the work, drawn from Notion §7)
-// Impacts marked REAL come from the user's Notion doc; others are
-// dummy-but-logical per the agreed metrics handling. Confirm before publish.
+// Section: My Contributions  (six pillars of the work)
 // ─────────────────────────────────────────────────────────────────────────────
 type ContributionItem = {
   num: number;
@@ -280,8 +277,8 @@ const CONTRIBUTION_ITEMS: ContributionItem[] = [
       "Each component was designed with responsiveness, accessibility, and edge cases in mind — using Figma's auto-layout, variants, and tokens to keep them flexible and scalable. Worked closely with developers to ensure 1:1 parity between design and code.",
     images: ["Shipping Components — library overview", "Shipping Components — variant matrix"],
     impacts: [
-      "~35% reduction in net-new UI design effort", // REAL — Notion §7a
-      "40% increase in overall component coverage", // REAL — Notion §7a
+      "~35% reduction in net-new UI design effort",
+      "40% increase in overall component coverage",
       "Developers started proactively referencing DS components without designer involvement",
     ],
   },

@@ -35,5 +35,5 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // The internal password route, then one entry per locked case study in lib/caseLock
   // (its page, plus any asset folders)
-  matcher: ["/locked", "/locked/:path*", "/works/tcs-search", "/works/tcs-search/:path*", "/images/tcs-search/:path*", "/videos/tcs-search/:path*"],
+  matcher: ["/locked", "/locked/:path*"],
 };

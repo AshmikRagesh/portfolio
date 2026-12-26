@@ -34,11 +34,6 @@ import {
   TopResults,
 } from "@/components/case-study";
 
-// DRAFT — first pass at TCSWT-1151 (site search filters). Built from
-// case-studies/tcs-search-notes.md; copy is a starting point to edit section by section,
-// figures are placeholders until the Figma exports are in. Lines marked TODO wait on
-// Ashmik's answers (role, who moved the filters into dropdowns, team roles).
-
 export const metadata: Metadata = {
   title: "Search that helps you narrow it down · Ashmik Ragesh",
   description:
@@ -78,7 +73,6 @@ function Overview() {
         </p>
         <Meta
           role="I owned the design end to end, from the brief to the handoff to TCS developers."
-          // TODO: add Travis's role once known
           team={[
             { name: "Sharayu Jadhav", role: "Product Owner" },
             { name: "Travis Snelling" },

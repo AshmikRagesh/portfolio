@@ -27,7 +27,7 @@ export default function NextCase({ current }: { current: string }) {
             </p>
             <h2
               id="next-case-study"
-              className="m-0 font-heading text-[34px] font-normal leading-[40px] tracking-[-2px] text-white md:text-[40px] md:leading-[48px]"
+              className="m-0 section-title text-white"
             >
               Down the hall
             </h2>
@@ -62,7 +62,7 @@ export default function NextCase({ current }: { current: string }) {
                   <span className="font-brand text-[12px] uppercase leading-[16px] tracking-[1px] text-grape-light">
                     Room {roomFor(work)}
                   </span>
-                  <span className="text-balance font-heading text-[24px] leading-[32px] text-white md:text-[28px] md:leading-[36px]">
+                  <span className="text-balance font-heading text-[20px] leading-[28px] text-white md:text-[24px] md:leading-[32px]">
                     {work.title}
                   </span>
                   <span className="line-clamp-2 font-body text-[16px] leading-[26px] text-white/60">

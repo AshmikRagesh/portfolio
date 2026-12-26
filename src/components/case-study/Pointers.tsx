@@ -28,7 +28,7 @@ export default function Pointers({ items }: { items: Pointer[] }) {
             {/* The dot sits on the first line of text */}
             <span aria-hidden="true" className="mt-[12px] h-[8px] w-[8px] rounded-full bg-grape" />
             <div className="flex flex-col gap-[4px]">
-              <p className="m-0 font-body text-[18px] leading-[30px] text-secondary">
+              <p className="m-0 font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-secondary">
                 <strong className="font-medium text-heading">{item.lead}</strong> {item.text}
               </p>
               {item.result && (
