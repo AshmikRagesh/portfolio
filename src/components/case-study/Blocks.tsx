@@ -92,8 +92,8 @@ export function Meta({
     <dl className="mb-[28px] mt-[48px] grid grid-cols-1 gap-[20px] md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-[28px]">
       {items.map(({ label, value }) => (
         <div key={label}>
-          <dt className="mb-[8px] font-body text-[18px] font-medium leading-[28px] text-heading">{label}</dt>
-          <dd className="m-0 font-body text-[18px] leading-[28px] text-secondary">{value}</dd>
+          <dt className="mb-[8px] font-body text-[16px] font-medium leading-[26px] md:text-[18px] md:leading-[28px] text-heading">{label}</dt>
+          <dd className="m-0 font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[28px] text-secondary">{value}</dd>
         </div>
       ))}
     </dl>
@@ -263,9 +263,7 @@ export function CardGrid({
           >
             <div className="shrink-0">{icon}</div>
             <h4
-              className={`font-heading tracking-[0px] text-heading ${
-                plain ? "text-h4 md:text-h4-md" : "text-h3-md md:text-h3-lg"
-              }`}
+              className="font-heading text-h4 tracking-[0px] text-heading md:text-h4-md md:tracking-[0px]"
             >
               {title}
             </h4>
@@ -396,7 +394,7 @@ export function PullQuote({
       <span aria-hidden="true" className={`${label ? "mt-[16px]" : ""} block h-[28px] font-heading text-[72px] leading-[72px] text-grape md:h-[32px] md:text-[88px] md:leading-[88px]`}>
         &ldquo;
       </span>
-      <p className="mt-[8px] font-heading text-[22px] leading-[32px] text-heading md:text-[26px] md:leading-[38px]">
+      <p className="mt-[8px] font-heading text-[20px] leading-[30px] text-heading md:text-[26px] md:leading-[38px]">
         {text} <span className="text-grape">{emphasis}</span>
       </p>
     </div>
@@ -458,7 +456,7 @@ export function StatTiles({
             <span className={`font-heading text-stat font-medium md:text-stat-md lg:text-stat-lg ${look.stat}`}>
               {stat}
             </span>
-            <p className="font-body text-[18px] leading-[28px] text-secondary">{label}</p>
+            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[28px] text-secondary">{label}</p>
             {metered && (
               <div className="mt-auto w-full">
                 {meter !== undefined && (
@@ -688,8 +686,8 @@ export function NumberedPoints({
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="flex flex-col gap-[8px]">
-              <h4 className="font-heading text-[24px] leading-[30px] tracking-[0px] text-heading">{title}</h4>
-              <p className="font-body text-[18px] leading-[30px] text-secondary">{description}</p>
+              <h4 className="font-heading text-h4 tracking-[0px] text-heading md:text-h4-md md:tracking-[0px]">{title}</h4>
+              <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-secondary">{description}</p>
             </div>
           </li>
         ))}
@@ -707,8 +705,8 @@ export function NumberedPoints({
           <span className="font-heading text-[40px] font-normal leading-none tracking-[-2px] text-grape">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h4 className="mt-[8px] font-heading text-[24px] leading-[30px] tracking-[0px] text-heading">{title}</h4>
-          <p className="font-body text-[18px] leading-[30px] text-secondary">{description}</p>
+          <h4 className="mt-[8px] font-heading text-h4 tracking-[0px] text-heading md:text-h4-md md:tracking-[0px]">{title}</h4>
+          <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-secondary">{description}</p>
         </li>
       ))}
     </ol>
@@ -741,8 +739,8 @@ export function Timeline({ items }: { items: { title: string; description: strin
             {i + 1}
           </span>
           <div className="flex flex-col gap-[8px] md:mt-[20px]">
-            <h4 className="font-heading text-[20px] leading-[28px] tracking-[0px] text-heading">{title}</h4>
-            <p className="font-body text-[18px] leading-[30px] text-secondary">{description}</p>
+            <h4 className="font-heading text-h4 tracking-[0px] text-heading md:text-h4-md md:tracking-[0px]">{title}</h4>
+            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-secondary">{description}</p>
           </div>
         </li>
       ))}
@@ -780,7 +778,7 @@ export function Metrics({ items }: { items: { stat: string; label: string }[] })
             <TrendUpArrow />
           </div>
           <div className="flex flex-1 flex-col gap-[12px]">
-            <p className="font-body text-[18px] leading-[30px] text-secondary">{label}</p>
+            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-secondary">{label}</p>
             <span className="mt-auto font-heading text-stat font-medium text-heading md:text-stat-md lg:text-stat-lg">
               {stat}
             </span>
@@ -801,7 +799,7 @@ export function Stats({ items, className = "mt-[32px]" }: { items: { stat: strin
           <span className="font-heading text-stat font-medium leading-none text-heading md:text-stat-md lg:text-stat-lg">
             {stat}
           </span>
-          <p className="font-body text-[18px] leading-[30px] text-muted">{label}</p>
+          <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-muted">{label}</p>
         </div>
       ))}
     </div>
@@ -824,7 +822,7 @@ export function TopResults({
 }) {
   return (
     <div className="mb-[28px]">
-      <p className="font-body text-[18px] font-medium leading-[28px] text-heading">{title}</p>
+      <p className="font-body text-[16px] font-medium leading-[26px] md:text-[18px] md:leading-[28px] text-heading">{title}</p>
       {/* Each number in its own card: white with a hairline, the number in the heading serif
           at h2 (smaller than the stat size, so it reads as a summary), the label muted under it */}
       <div
@@ -863,7 +861,7 @@ export function ImpactList({ items }: { items: string[] }) {
       <p className="font-brand text-[12px] font-medium uppercase tracking-[1px] text-success">Impact</p>
       <ul className="flex list-disc flex-col gap-[8px] pl-[20px]">
         {items.map((i) => (
-          <li key={i} className="font-body text-[18px] leading-[30px] text-muted">
+          <li key={i} className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[30px] text-muted">
             {i}
           </li>
         ))}

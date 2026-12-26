@@ -25,6 +25,9 @@ export default function GlobalLayout({ children }: { children: ReactNode }) {
 
   return (
     <CuriosityProvider>
+      {/* First visit in a session: Bella jumps once while the site loads. First in the page,
+          so on a slow connection it is there before the page it covers */}
+      <BellaLoader />
       {/* Bella dozes in the browser tab too, and the title holds the paused time */}
       <TabPresence />
       {/* The DS interface sounds: ticks on links, notes on bars, a page-turn between pages */}
@@ -41,8 +44,6 @@ export default function GlobalLayout({ children }: { children: ReactNode }) {
       <ResumeOverlay />
       {/* Only on a browser Ashmik marked as his: a reminder it isn't being counted */}
       <OwnerBadge />
-      {/* First visit in a session: Bella does tricks while the site loads */}
-      <BellaLoader />
       {/* The grape square that replaces the arrow on mouse and trackpad screens */}
       <Cursor />
     </CuriosityProvider>

@@ -33,7 +33,7 @@ export default async function Testimonials() {
             <div className="mb-8 pb-5 shadow-[inset_0_-1px_0_rgba(255,255,255,0.22)] md:mb-10">
               <h2
                 id="testimonials-heading"
-                className="m-0 text-balance font-heading text-[34px] font-normal leading-[36px] tracking-[-2px] text-white md:text-[44px] md:leading-[44px]"
+                className="m-0 text-balance section-title text-white"
               >
                 The guestbook.
               </h2>

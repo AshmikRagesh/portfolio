@@ -575,8 +575,17 @@ html[data-leaving] .page-enter {
   .cs-sub {
     @apply mt-[64px] md:mt-[80px];
   }
+  /* Every section heading, on the home page and in case studies. The steps, at each width:
+     page title > section > h3 > card title > text, never two of them the same size
+       phone    32+ > 28 > 22 > 18 > 16
+       tablet   44+ > 36 > 24 > 20 > 18
+       desktop  48+ > 40 > 24 > 20 > 18 */
+  .section-title,
   .cs-h2 {
-    @apply mb-[40px] font-heading text-[34px] font-normal leading-[36px] tracking-[-2px] text-heading md:text-[40px] md:leading-[44px];
+    @apply font-heading text-[28px] font-normal leading-[32px] tracking-[-1px] md:text-[36px] md:leading-[40px] md:tracking-[-1.6px] lg:text-[40px] lg:leading-[44px] lg:tracking-[-2px];
+  }
+  .cs-h2 {
+    @apply mb-[32px] text-heading md:mb-[40px];
   }
   .cs-number {
     @apply mr-[12px] tabular-nums md:mr-[14px];
@@ -586,16 +595,16 @@ html[data-leaving] .page-enter {
      boxes inside it keep their own type */
   .cs-copy > p,
   .cs-copy > ul > li {
-    @apply font-body text-[18px] leading-[30px] text-secondary;
+    @apply font-body text-[16px] leading-[26px] text-secondary md:text-[18px] md:leading-[30px];
   }
   .cs-copy > p + p {
     @apply mt-[20px];
   }
   .cs-copy > h3 {
-    @apply mb-[16px] mt-[56px] font-heading text-[24px] font-normal leading-[30px] tracking-[0px] text-heading;
+    @apply mb-[12px] mt-[48px] font-heading text-[22px] font-normal leading-[28px] md:mb-[16px] md:mt-[56px] md:text-[24px] md:leading-[30px] tracking-[0px] text-heading;
   }
   .cs-copy > h4 {
-    @apply mb-[8px] mt-[32px] font-body text-[20px] font-medium leading-[28px] text-heading;
+    @apply mb-[8px] mt-[32px] font-body text-[18px] font-medium leading-[26px] text-heading md:text-[20px] md:leading-[28px];
   }
   .cs-copy strong {
     @apply font-medium text-heading;
@@ -607,7 +616,7 @@ html[data-leaving] .page-enter {
     @apply mt-[20px];
   }
   .cs-copy > .cs-lead {
-    @apply mb-[24px] font-heading text-[26px] leading-[34px] text-heading md:text-[30px] md:leading-[38px];
+    @apply mb-[24px] font-heading text-[20px] leading-[30px] text-heading md:text-[30px] md:leading-[38px];
   }
   /* A switched visual fades in (VariantFigure) */
   .cs-fade {
@@ -1396,9 +1405,9 @@ html[data-leaving] .page-enter {
 .loader-skip .bella-loader { display: none; }
 /* Safety net: if the page's scripts never start (a browser too old for them, a blocked
    file), the loader would cover the page for good. Until the loader's script marks it
-   data-live, it fades itself out after 11s, longer than it ever runs, so the page shows. */
+   data-live, it fades itself out after 5s, longer than it ever runs, so the page shows. */
 @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-.bella-loader:not([data-live]) { animation: loader-failsafe 400ms ease-out 11s forwards; }
+.bella-loader:not([data-live]) { animation: loader-failsafe 400ms ease-out 5s forwards; }
 /* Midnight screen, vanilla text and highlight bar. The screen colour is on the two
    curtain halves, so the page shows through as they part. */
 .bella-loader { --ld-bg: #1e0525; --ld-ink: #ece5d8; --ld-bar: #ece5d8; --ld-bar-ink: #1e0525; color: var(--ld-ink); }
@@ -1423,6 +1432,40 @@ html[data-leaving] .page-enter {
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(12, 1, 16, 0.9), rgba(12, 1, 16, 0));
+}
+/* Bella jumps on the spot, on a loop: a big jump, a small rebound, then a beat of rest.
+   Each keyframe carries the easing of the stretch after it: rises ease out (slowing to the
+   top), falls ease in (speeding up), so the arc reads as gravity. Stretch is strongest
+   leaving and nearing the ground, none at the top; squash happens only on contact, on her
+   base (transform-origin is set inline). Here and not in the script, so it starts with the
+   first paint. BellaLoader.tsx keeps time with it: change the two together. */
+.bella-loader-bella { animation: bella-loader-jump 1700ms infinite; }
+@keyframes bella-loader-jump {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  14% { transform: scale(1.06, 0.92); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); } /* crouch */
+  20% { transform: translateY(-5px) scale(0.95, 1.07); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } /* take-off */
+  42% { transform: translateY(-30px) scale(1); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); } /* the top */
+  60% { transform: translateY(-4px) scale(0.96, 1.05); animation-timing-function: linear; } /* about to land */
+  63% { transform: scale(1.08, 0.9); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); } /* impact */
+  69% { transform: scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } /* springs back */
+  77% { transform: translateY(-6px) scale(1); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); } /* a small rebound */
+  85% { transform: scale(1.03, 0.97); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  92% { transform: scale(0.995, 1.005); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: none; }
+}
+/* Her contact shadow keeps the same time, shrinking and fading as she rises */
+.bella-loader-contact { animation: bella-loader-contact 1700ms infinite; }
+@keyframes bella-loader-contact {
+  0% { transform: translateX(-50%); opacity: 1; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  14% { transform: translateX(-50%) scaleX(1.06); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+  20% { transform: translateX(-50%) scaleX(0.96); opacity: 0.9; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  42% { transform: translateX(-50%) scaleX(0.56); opacity: 0.4; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  60% { transform: translateX(-50%) scaleX(0.96); opacity: 0.9; animation-timing-function: linear; }
+  63% { transform: translateX(-50%) scaleX(1.08); opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  69% { transform: translateX(-50%); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  77% { transform: translateX(-50%) scaleX(0.88); opacity: 0.8; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  85% { transform: translateX(-50%) scaleX(1.03); opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  92%, 100% { transform: translateX(-50%); opacity: 1; }
 }
 /* The chores drift upward forever: the list is doubled, and one loop moves it by
    six rows (16px line + 12px gap each) */
@@ -1449,7 +1492,7 @@ html[data-leaving] .page-enter {
 .bella-loader-cursor { animation: bella-loader-blink 600ms steps(1, end) infinite; }
 @keyframes bella-loader-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .bella-loader-items, .bella-loader-cursor { animation: none; }
+  .bella-loader-items, .bella-loader-cursor, .bella-loader-bella, .bella-loader-contact { animation: none; }
 }
 
 /* ── Case study feedback ──────────────────────────────────────────────────────
