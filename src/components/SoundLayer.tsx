@@ -4,48 +4,52 @@
 // Listens across the whole page and plays the DS interface sounds (lib/sound/ui), so
 // components only describe what they are and never call audio code themselves:
 //
-//   any link or button                  → "tick" on hover
-//   data-sound="whisper" | "note" | …   → that sound on hover (and on a tap on phones)
-//   data-pitch="1.4"                    → pitches the sound's tones (bars, chart points)
+//   any link or button                  → the hover tick, and the click
+//   data-sound="whisper"                → the hover tick on something else (media, diagrams)
+//   data-sound="note"                   → the hover tick on a chart bar or point
 //   data-sound="none"                   → silent (things with a sound of their own, like Bella)
-//   data-sound-click="toggle" | …       → that sound on click
-//   a new page                          → "page"
+//   data-sound-click="toggle" | …       → the click on something that isn't a link or button
 //
 // One sound per element entered, not per pixel moved; while something is being dragged
 // (an ancestor has data-dragging) hovering stays quiet. Only the mouse moving onto something
 // counts: when things move or appear under a still pointer (an object flying in, a book's
-// pages turning, the page scrolling) the browser reports an enter too, and those used to tick. On phones, sliding a finger
-// sideways across a chart plays each bar it crosses.
+// pages turning, the page scrolling) the browser reports an enter too, and those used to tick.
+// Phones have no hover, so no hover tick: taps click, and sliding a finger sideways across
+// a chart ticks over the bars it crosses.
 
-import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import { isSoundName, playSound, unlockSounds } from "@/lib/sound/ui";
+import { useEffect } from "react";
+import { clickHeard, isSoundName, playSound, soundsMuted, unlockSounds } from "@/lib/sound/ui";
 
 const INTERACTIVE = "a[href], button, [role=button], [role=tab], summary, select, input[type=checkbox], input[type=radio]";
-const THROTTLE_MS = 35;
+const THROTTLE_MS = 70; // sweeping across a chart or a row of links stays sparse
 
 function soundFor(el: Element) {
   // In case study feedback mode, clicks on the page pick a block instead of doing
   // their usual thing, so the page's links, buttons and media stay silent
   if (document.documentElement.dataset.feedback === "on" && el.closest("[data-cs-main]")) return null;
-  const own = el.closest("[data-sound]");
-  if (own) {
+  // The nearest one wins, so a video's own buttons tick inside the video's larger area
+  const own = el.closest(`[data-sound], ${INTERACTIVE}`);
+  if (own?.hasAttribute("data-sound")) {
     const name = own.getAttribute("data-sound") ?? "";
-    return isSoundName(name) ? { el: own, name, pitch: parseFloat(own.getAttribute("data-pitch") ?? "") } : { el: own, name: null };
+    return isSoundName(name) ? { el: own, name } : { el: own, name: null };
   }
-  const hit = el.closest(INTERACTIVE);
-  if (!hit || (hit as HTMLButtonElement).disabled) return null;
-  return { el: hit, name: "tick" as const, pitch: NaN };
+  if (!own || (own as HTMLButtonElement).disabled) return null;
+  return { el: own, name: "tick" as const };
+}
+
+// Links, buttons and anything marked data-sound-click; not things with their own sound
+function clicks(el: Element) {
+  const marked = el.closest("[data-sound-click]");
+  if (marked) return !(marked as HTMLButtonElement).disabled;
+  return !!el.closest(INTERACTIVE) && !!soundFor(el)?.name;
 }
 
 export default function SoundLayer() {
-  const pathname = usePathname();
-  const first = useRef(true);
-
   useEffect(() => {
     let current: Element | null = null;
     let last = 0;
     let touch = false;
+    let pressed = false; // the mouse press in progress has already clicked
     let moved = 0; // when the mouse itself last moved
     let sweep: { x: number; y: number; dir: "x" | "y" | null; el: Element | null } | null = null;
 
@@ -54,17 +58,16 @@ export default function SoundLayer() {
       const now = performance.now();
       if (now - last < THROTTLE_MS) return;
       last = now;
-      playSound(s.name, Number.isFinite(s.pitch) ? { pitch: s.pitch } : undefined);
+      // Bars sit side by side, so each is lighter than a link or button
+      playSound(s.name, { volume: s.name === "note" ? 0.7 : 1 });
     };
 
     const onDown = (e: PointerEvent) => {
       unlockSounds();
       touch = e.pointerType !== "mouse";
-      // Phones have no hover: a tap on a bar or a picture plays its sound instead
-      if (touch && e.target instanceof Element) {
-        const s = soundFor(e.target);
-        if (s && s.name && s.name !== "tick") play(s);
-      }
+      // With a mouse the click sounds as the button goes down, the way a real one does
+      pressed = !touch && e.button === 0 && !soundsMuted() && e.target instanceof Element && clicks(e.target);
+      if (pressed) playSound("click");
     };
     const onKey = () => unlockSounds();
 
@@ -85,9 +88,11 @@ export default function SoundLayer() {
       if (current && !(e.relatedTarget instanceof Node && current.contains(e.relatedTarget))) current = null;
     };
     const onClick = (e: MouseEvent) => {
-      const el = e.target instanceof Element ? e.target.closest("[data-sound-click]") : null;
-      const name = el?.getAttribute("data-sound-click") ?? "";
-      if (isSoundName(name)) playSound(name);
+      if (!e.isTrusted) return;
+      // Taps and keys click here: a finger going down may only be the start of a scroll
+      if (!touch && e.detail > 0) {
+        if (pressed) clickHeard();
+      } else if (e.target instanceof Element && clicks(e.target)) playSound("click");
     };
 
     // Phones: a sideways slide across [data-sound] things plays each one it crosses
@@ -107,7 +112,7 @@ export default function SoundLayer() {
       if (sweep.dir !== "x") return;
       const under = document.elementFromPoint(t.clientX, t.clientY);
       const s = under ? soundFor(under) : null;
-      if (!s || s.name === "tick" || s.el === sweep.el) return;
+      if (s?.name !== "note" || s.el === sweep.el) return;
       sweep.el = s.el;
       play(s);
     };
@@ -137,15 +142,6 @@ export default function SoundLayer() {
       document.removeEventListener("touchcancel", onTouchEnd, true);
     };
   }, []);
-
-  // A soft page-turn on arriving somewhere new (not on the first load)
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    playSound("page");
-  }, [pathname]);
 
   return null;
 }

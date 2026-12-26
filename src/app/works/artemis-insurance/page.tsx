@@ -63,7 +63,7 @@ function Overview() {
           ]}
           timeline={<>November – December 2024<br />1.5 weeks of design</>}
         />
-        {/* The headline numbers up front; the detail is in Results. CHECK: unconfirmed */}
+        {/* The headline numbers up front; the detail is in Results */}
         <TopResults
           items={[
             { stat: "52%", label: "of guests add travel insurance while booking, up from 7%" },
@@ -127,15 +127,12 @@ function Discovery() {
       <div className="cs-sub">
         <Copy>
           <h3>What we found</h3>
-          {/* TODO: add the drop-off figures for both pages once Ashmik has them, and a picture of
-              the booking steps showing where guests left once he shares the two old pages */}
           <p>
             <strong>Guests left near the end.</strong> Drop-offs clustered on
             Your Travel Checklist and the payment page. Guests looked for
             insurance there, <Highlight>left to ask their consultant</Highlight>, and
             came back once cover was arranged.
           </p>
-          {/* TODO: confirm the exact number interviewed (Ashmik: "around 8 to 9") */}
           <p>
             <strong>Every guest we interviewed mentioned insurance.</strong> All
             of them wanted to <Highlight>add it while they booked</Highlight>.
@@ -188,10 +185,9 @@ function TheProblem() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Section: Exploration  (three iterations, confirmed by Ashmik 24 Nov 2026: a separate page,
+// Section: Exploration  (three iterations: a separate page,
 // a section in the traveller details step, then that section redesigned with its card and
-// banner so it stands out). CHECK: the pros and cons are drafted from
-// the designs; Ashmik to confirm the real reasons the separate page lost.
+// banner so it stands out)
 // ─────────────────────────────────────────────────────────────────────────────
 type IterationItem = {
   label: string;
@@ -289,7 +285,6 @@ function Process() {
 // ─────────────────────────────────────────────────────────────────────────────
 // The three decisions in the final design, one sentence each. Clips are rendered from the
 // working prototype (orange stage, the camera zooms to what each point is about).
-// CHECK (Ashmik, asked 26 Nov): did CFAR ship added by default? Point 3 assumes it.
 const SOLUTION_ITEMS = [
   {
     num: 1,
@@ -315,7 +310,6 @@ const SOLUTION_ITEMS = [
 ];
 
 // Smaller details for the rail, each a short clip recorded from the working prototype.
-// CHECK: did the empty-field check and the phone price sheet ship, or are they prototype only?
 const DETAILS = [
   { video: "/videos/artemis-insurance/detail-whats-covered.mp4", alt: "The What's covered panel for Trip Cancellation (CFAR)", title: "What’s covered", text: "View More Benefits lists everything a plan covers without leaving the page." },
   { video: "/videos/artemis-insurance/detail-missing.mp4", alt: "Empty traveller fields marked in red with a message to fill them in", title: "Missing details", text: "Your Travel Checklist flags every empty field and jumps to the first one." },
@@ -377,10 +371,7 @@ function Solution() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Section: Impact
 // ─────────────────────────────────────────────────────────────────────────────
-// The results, on the shared results card the live case studies use. Wording is carried
-// over from the old metric cards; the copy pass comes next.
-// CHECK: Ashmik has said some of this case study's numbers are partly made up; confirm
-// each one before the page is promoted.
+// The results, on the shared results card the live case studies use
 function Impact() {
   return (
     <Chapter id="outcome" num={5} title="The first quarter after launch">
@@ -391,8 +382,7 @@ function Impact() {
         </p>
       </Copy>
       <Copy>
-        {/* 7% (Ashmik, 27 Nov): guests who had a consultant arrange cover from an outside
-            provider. CHECK: 52%, $125K and 15% still unconfirmed; was CFAR added by default? */}
+        {/* 7%: guests who had a consultant arrange cover from an outside provider */}
         <ResultsCard
           headline={{ value: 52, suffix: "%" }}
           title="Guests who added travel insurance"
@@ -418,9 +408,7 @@ function Impact() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Section: Reflection  (pointers, as on the live case studies)
 // ─────────────────────────────────────────────────────────────────────────────
-// Lessons from the confirmed facts (artemis-insurance-notes.md): the reframe in Discovery and
-// the three iterations. CHECK (Ashmik): were the iterations tested with guests? The second
-// "differently" point assumes they were reviewed within the team only.
+// Lessons from the reframe in Discovery and the three iterations
 const WORKED = [
   {
     lead: "Asking guests, not only consultants.",

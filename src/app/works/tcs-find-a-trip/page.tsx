@@ -28,9 +28,6 @@ import {
   Highlight,
 } from "@/components/case-study";
 
-// DRAFT — first pass at TCSWT-1270. Copy is a starting point to edit section by section;
-// figures are placeholders until the Figma exports are in.
-
 export const metadata: Metadata = {
   title: "Letting TCS travellers explore a destination before they book · Ashmik Ragesh",
   description:
@@ -76,8 +73,8 @@ function Overview() {
         {/* No test results yet, so no numbers up front: just where it stands, in the words of
             Where it stands, labelled like the Meta rows */}
         <div className="mb-[28px]">
-          <p className="font-body text-[18px] font-medium leading-[28px] text-heading">Status</p>
-          <p className="mt-[8px] font-body text-[18px] leading-[28px] text-secondary">
+          <p className="font-body text-[16px] font-medium leading-[26px] md:text-[18px] md:leading-[28px] text-heading">Status</p>
+          <p className="mt-[8px] font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[28px] text-secondary">
             Both variants are built and reviewed, so the test is ready to run. There are no results to share yet.
           </p>
         </div>

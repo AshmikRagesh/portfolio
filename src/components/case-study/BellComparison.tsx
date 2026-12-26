@@ -21,7 +21,7 @@ export default function BellComparison({ questions, finalists }: { questions: st
           }`}
         >
           <div className="flex items-center justify-between gap-[12px] px-[8px] pb-[12px] pt-[4px]">
-            <h3 className="m-0 font-heading text-[24px] leading-[30px] tracking-[0px] text-heading">{name}</h3>
+            <h3 className="m-0 font-heading text-[22px] leading-[28px] tracking-[0px] text-heading md:text-[24px] md:leading-[30px]">{name}</h3>
             <Tag face="geist" tone={picked ? "grape" : "grey"}>{picked ? "Picked" : "Not picked"}</Tag>
           </div>
           <div className="flex h-[136px] items-center justify-center rounded-md bg-grape-light/30 p-[16px]">

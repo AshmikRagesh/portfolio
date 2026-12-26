@@ -2,7 +2,6 @@
 
 import { useState, type KeyboardEvent } from "react";
 import useInView from "./useInView";
-import { pitchFor } from "@/lib/sound/ui";
 
 /**
  * How visit numbers travel, told on one real bar chart of visits per day. Tabs switch what
@@ -190,7 +189,6 @@ export default function RhythmChart({
                 tabIndex={-1}
                 aria-label={`${nice(d.date)}: ${d.visits} visits`}
                 data-sound="note"
-                data-pitch={pitchFor(d.visits, top)}
                 onMouseEnter={() => pick(i)}
                 onFocus={() => pick(i)}
                 onClick={() => pick(i)}
