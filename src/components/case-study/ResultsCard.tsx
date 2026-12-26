@@ -3,7 +3,6 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { ArrowDown, ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import useInView from "./useInView";
-import { pitchFor } from "@/lib/sound/ui";
 
 /**
  * A results card, sized to sit in the text column: the headline number with what it
@@ -186,7 +185,6 @@ function Chart({ metric, shown: inView }: { metric: Metric; shown: boolean }) {
                 tabIndex={-1}
                 aria-label={`${p.label}: ${p.value}%`}
                 data-sound="note"
-                data-pitch={pitchFor(p.value, top)}
                 onMouseEnter={() => pick(i)}
                 onFocus={() => pick(i)}
                 onClick={() => pick(i)}
