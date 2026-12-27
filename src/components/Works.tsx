@@ -39,8 +39,7 @@ function CardVideo({ src, className }: { src: string; className: string }) {
 // pinned to the foot. Flagships sit side by side from lg (words 0.82fr, image 1.18fr); every
 // card image keeps one fixed aspect; the smaller pair always stack.
 // Hovering the card rolls pink pixel clouds (grey for NDA works) in round the image, and
-// turns the pill grape as it makes room for an arrow
-// circle (see .work-cta). NDA works grey their image and take a stamp while hovered.
+// turns the button blackcurrant (see .work-cta). NDA works grey their image and take a stamp while hovered.
 // NDA media keep their colour until the card is hovered or focused, then turn grey under the
 // stamp; on touch screens (no hover) they turn grey when the stamp lands on scroll-in
 const NDA_GREY =
@@ -74,7 +73,7 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
   // Locked works: unlock to read. NDA works can't be shown, so the card asks for access by email.
   // Both greyed, as they can't simply be opened.
   const cta = locked ? (
-    // Short, so it fits a phone-width card; the lock slides out in the circle on hover
+    // Short, so it fits a phone-width card; the lock sits beside the label
     <CtaPill muted icon={<LockKeyhole size={18} strokeWidth={2} />}>
       <span className="sr-only">Locked: </span>
       Read case study
