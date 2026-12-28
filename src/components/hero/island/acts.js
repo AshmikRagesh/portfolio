@@ -11,7 +11,7 @@ const wob = (t, s) => sin(t * 0.83 + s) * 0.5 + sin(t * 1.37 + s * 2.3) * 0.3 + 
 /** Standing easy. lh/rh: wrists. lp/rp: where elbows point. lo/ro: [how much, fingers' way, palm's way]. lc/rc: how curled the fingers are.
  *  lf/rf: ankles. lw/rw: foot pitch and turn. lk/rk: knees outward. ey: gaze and how open. mo: mouth. */
 export const rest = () => ({
-  hip: [0, 42.6, 0], hr: [0, 0, 0], cr: [0, 0, 0], hd: [0, 0, 0], lh: [14.2, -11, 2], rh: [-14.2, -11, 2], lp: [0.35, -0.1, -1], rp: [-0.35, -0.1, -1], lo: [0, 0, -1, 0, -1, 0, 0], ro: [0, 0, -1, 0, 1, 0, 0], lc: [0.35, 0.55], rc: [0.35, 0.55],
+  hip: [0, 42.6, 0], hr: [0, 0, 0], cr: [0, 0, 0], hd: [0, 0, 0], lh: [13.8, -11.2, 2], rh: [-13.8, -11.2, 2], lp: [0.35, -0.1, -1], rp: [-0.35, -0.1, -1], lo: [0, 0, -1, 0, -1, 0, 0], ro: [0, 0, -1, 0, 1, 0, 0], lc: [0.35, 0.55], rc: [0.35, 0.55],
   lf: [6.4, 6, 0.6], rf: [-6.4, 6, -0.4], lw: [0, 0.2], rw: [0, -0.2], lk: [0.18], rk: [0.18], ey: [0, 0, 1], mo: [1, 1],
 });
 export const PARTS = Object.keys(rest());
@@ -25,7 +25,7 @@ function alive(P, t, k = 1) { const b = sin(t * 1.9); add(P.cr, [-0.012 * b, 0.0
 // ── Waiting: feet apart, shoulders square, his weight easing from one foot to the other ──
 /** The same pose the other way round */
 const mirror = (P) => { const o = rest(), n = (v) => v.map((x, i) => (i % 3 === 0 ? -x : x)), e = ([x, y, z]) => [x, -y, -z], w = ([q, ...d]) => [q, -d[0], d[1], d[2], -d[3], d[4], d[5]]; o.hip = n(P.hip); for (const k of ["hr", "cr", "hd"]) o[k] = e(P[k]); for (const [l, r] of [["lh", "rh"], ["lp", "rp"], ["lf", "rf"]]) { o[l] = n(P[r]); o[r] = n(P[l]); } o.lo = w(P.ro); o.ro = w(P.lo); [o.lc, o.rc, o.lk, o.rk] = [P.rc, P.lc, P.rk, P.lk]; o.lw = [P.rw[0], -P.rw[1]]; o.rw = [P.lw[0], -P.lw[1]]; o.ey = [-P.ey[0], P.ey[1], P.ey[2]]; o.mo = [...P.mo]; return o; };
-const plant = () => ({ ...rest(), hip: [1.5, 41.4, 0], hr: [0.01, -0.03, 0.02], cr: [-0.03, 0.04, -0.03], hd: [0.02, 0.05, 0], lf: [8, 6, -1], lw: [0, 0.3], lk: [0.12], rf: [-8.8, 6, 2.2], rw: [0, -0.36], rk: [0.2], lh: [15.2, -10.8, 1.4], lp: [0.75, 0, -1], rh: [-15.4, -10.4, 2.6], rp: [-0.8, 0, -1], lc: [0.85, 1.05], rc: [0.9, 1.1] });
+const plant = () => ({ ...rest(), hip: [1.5, 41.4, 0], hr: [0.01, -0.03, 0.02], cr: [-0.03, 0.04, -0.03], hd: [0.02, 0.05, 0], lf: [8, 6, -1], lw: [0, 0.3], lk: [0.12], rf: [-8.8, 6, 2.2], rw: [0, -0.36], rk: [0.2], lh: [13.8, -11.3, 1.8], lp: [0.4, 0, -1], rh: [-14, -11, 2.8], rp: [-0.45, 0, -1], lc: [0.45, 0.7], rc: [0.5, 0.76] });
 const STANCE = {
   left: plant, right: () => mirror(plant()),
   folded: () => ({ ...plant(), hip: [0.4, 41.4, 0], cr: [-0.07, 0.02, -0.01], hd: [0, 0.02, 0], lh: [-5.6, 4.6, 10.8], lp: [1, -0.6, 0.1], lo: [1, -0.95, 0.12, -0.05, 0, 0.1, -1], lc: [0.7, 0.8], rh: [5.2, 1.8, 12.2], rp: [-1, -0.6, 0.1], ro: [1, 0.85, 0.35, -0.35, 0.3, -0.1, -1], rc: [0.5, 0.6] }),
@@ -48,19 +48,19 @@ export function idle(t) {
 
 // ── Walking, and walking fast. p: how far round the step is. v: speed in his own lengths a second. dir: which way, seen from him.
 // One foot is always on the ground, heel first and off the toe. In a hurry the steps come quicker, the elbows bend and he leans in ──
-export const pace = (v) => mix(0.7, 1, clamp(v / 0.6)) + 0.42 * clamp((v - 0.6) / 0.25);
+export const pace = (v) => mix(0.72, 1.1, clamp(v / 0.56)) + 0.4 * clamp((v - 0.56) / 0.25); // steps no longer than his legs reach, so each foot really lands
 export function stride(p, v, dir, turn = 0) {
   const P = rest(), r = ease(v, 0.6, 0.82), go = clamp(v / 0.45), duty = mix(0.62, 0.56, r), S = min(38, (v * 98 * duty) / pace(v)), c = cos(TAU * p), s = sin(TAU * p), F = dir[1] * go;
   const foot = (u, side) => { u -= floor(u); let z, y, pitch;
     if (u < duty) { const k = u / duty, land = 1 - ease(k, 0, 0.18), off = ease(k, 0.6, 1); z = S * (0.5 - k); pitch = -0.4 * land + 0.8 * off; y = 6 + 5.4 * off + 0.7 * land; }
     else { const k = (u - duty) / (1 - duty), e = k * k * (3 - 2 * k); z = S * (e - 0.5); y = 6 + 5.4 * (1 - ease(k, 0, 0.5)) + 0.7 * ease(k, 0.7, 1) + mix(4.6, 5.4, r) * sin(PI * min(1, k * 1.08)) ** 1.3 * (1 - 0.35 * k); pitch = mix(0.8, -0.4, ease(k, 0.08, 0.85)); }
     return [[6.1 * side + dir[0] * z, 6 + (y - 6) * go, dir[1] * z + 0.6], [pitch * F, 0.16 * side]]; };
-  [P.lf, P.lw] = foot(p, 1); [P.rf, P.rw] = foot(p + 0.5, -1); const bob = cos(2 * TAU * p - 0.35), c2 = cos(TAU * (p - 0.04)), s2 = sin(TAU * (p - 0.05));
-  P.hip = [0.8 * go * s, 41.8 - mix(1, 1.2, r) * go * bob, 0.4 * go * sin(2 * TAU * p)]; P.hr = [mix(0.03, 0.08, r) * F, -0.09 * go * c, 0.022 * go * s - 0.1 * turn * go];
-  P.cr = [(mix(0, 0.05, r) + 0.015 * bob) * F, mix(0.21, 0.26, r) * go * c2, -0.03 * go * s2]; P.hd = [0.04 - 0.025 * cos(2 * TAU * (p - 0.06)) * go, 0.3 * turn + 0.02 * c2 * go, -0.05 * turn]; P.lk = P.rk = [0.1];
+  [P.lf, P.lw] = foot(p, 1); [P.rf, P.rw] = foot(p + 0.5, -1); const bob = cos(2 * TAU * p - 0.5), c2 = cos(TAU * (p - 0.04)), s2 = sin(TAU * (p - 0.05));
+  P.hip = [0.8 * go * s, 41.8 - 0.8 * go - mix(1.3, 1.4, r) * go * bob, 0.5 * go * sin(2 * TAU * p)]; P.hr = [mix(0.05, 0.09, r) * F, -0.12 * go * c, 0.022 * go * s - 0.12 * turn * go];
+  P.cr = [(mix(0.03, 0.06, r) + 0.028 * cos(2 * TAU * (p - 0.09))) * F, mix(0.24, 0.27, r) * go * c2, -0.03 * go * s2]; P.hd = [0.05 - 0.035 * cos(2 * TAU * (p - 0.13)) * go, 0.3 * turn + 0.02 * c2 * go, -0.05 * turn]; P.lk = P.rk = [0.1];
   // arms swing from the shoulder, clear of the body, and the elbow bends as they come forward
-  const arm = (ph, side, big) => { const q = -cos(TAU * ph) * side * go * big, e = -cos(TAU * (ph - 0.06)) * side * go * big, a = mix(0.02 + 0.38 * q, -0.14 + 0.5 * q, r), w = a + mix(0.24 + 0.13 * (e + 1) * go, 1.28 + 0.16 * e, r); return [side * (14.6 - mix(0.5, 1.6, r) * max(0, e)), 13.4 - 13.4 * cos(a) - 12.2 * cos(w), 13.4 * sin(a) + 12.2 * sin(w)]; };
-  P.lh = arm(p, 1, 0.95); P.rh = arm(p, -1, 1.04); P.lp = [0.6, -0.1, -1]; P.rp = [-0.6, -0.1, -1]; P.lc = [mix(0.85, 1.35, r), mix(1.05, 1.5, r)]; P.rc = [...P.lc]; return P;
+  const arm = (ph, side, big) => { const q = -cos(TAU * ph) * side * go * big, e = -cos(TAU * (ph - 0.09)) * side * go * big, a = mix(0.03 + 0.34 * q, -0.1 + 0.44 * q, r), w = a + mix(0.2 + 0.23 * (e + 1) * go, 0.95 + 0.24 * e, r); return [side * (14.2 - mix(1.4, 2, r) * max(0, e)), 13.4 - 13.4 * cos(a) - 12.2 * cos(w), 13.4 * sin(a) + 12.2 * sin(w)]; };
+  P.lh = arm(p, 1, 0.95); P.rh = arm(p, -1, 1.04); P.lp = [0.6, -0.1, -1]; P.rp = [-0.6, -0.1, -1]; P.lc = [mix(0.45, 0.8, r), mix(0.75, 1, r)]; P.rc = [...P.lc]; return P;
 }
 
 // ── Sitting down, and the same backwards to get up. u: how far along. h.stand: where he stood, from his feet ──
@@ -105,7 +105,7 @@ export function nap(t) {
   const P = rest(), b = sin(t * 1.25), deep = ease(t, 0.9, 1.9), stir = hump(t % 19, 12, 13, 15.5, 16.5); // slow breaths, and now and then he shifts
   P.hip = [0, 24.6, 0]; P.hr = [-1.56, 0, 0]; P.cr = [0.05 - 0.012 * b, 0, 0]; P.hd = [0.18 - 0.012 * b, 0.32 * deep * (1 - stir), 0.04];
   P.lf = [6, 24.8, 40.5]; P.lw = [-1.35, 0.3]; P.lk = [0.1]; P.rf = [-6.4, 25.6, mix(22, 26, stir)]; P.rw = [0.05, -0.05]; P.rk = [0.02];
-  P.rh = [-6.5, 23.5, -7]; P.rp = [-1, -0.1, -0.7]; P.ro = [1, 0.85, 0.4, 0, 0, 0.1, 1]; P.rc = [0.3, 0.4]; P.lh = [2.5, -3.5, 10.8 + 0.5 * b]; P.lp = [1, -0.3, -0.1]; P.lo = [1, -0.9, -0.2, 0, 0, 0, -1]; P.lc = [0.3, 0.4];
+  P.rh = [-6.5, 23.5, -7]; P.rp = [-1, -0.1, -0.7]; P.ro = [1, 0.85, 0.4, 0, 0, 0.1, 1]; P.rc = [0.3, 0.4]; P.lh = [3.4, -6.2, 8.4 + 0.4 * b]; P.lp = [1, -0.35, -0.3]; P.lo = [1, -0.92, -0.3, -0.1, 0, 0, -1]; P.lc = [0.2, 0.3];
   P.ey[2] = mix(blink(t), 0.04, deep); P.mo = [1 - 0.1 * deep, 1]; return mirror(P); // the arm behind his head and the raised knee are on the far side, his face on yours
 }
 /** On the phone: listens, talks with his free hand, laughs, shifts about */

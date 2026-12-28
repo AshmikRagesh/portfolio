@@ -6,8 +6,8 @@ import * as T from "three";
 import { Figure, TALL } from "./figure.js";
 import { PARTS, blend, ease, idle, pace, send, stride } from "./acts.js";
 
-const WALK = { speed: 1.55, up: 3, down: 2.6 }, HURRY = { speed: 2.15, up: 3.2, down: 3 }, FAR = 4; // units a second, and how hard he speeds up and slows down
-const LOOSE = { lh: [21, 0.72], rh: [20, 0.7], cr: [20, 0.7], hd: [15, 0.75] }; // how quickly each part follows, and how much it swings past
+const WALK = { speed: 1.42, up: 2.2, down: 1.8 }, HURRY = { speed: 1.95, up: 2.5, down: 2.1 }, FAR = 4; // units a second, and how hard he speeds up and slows down
+const LOOSE = { lh: [17, 0.62], rh: [16, 0.6], cr: [17, 0.68], hd: [13, 0.72] }; // how quickly each part follows, and how much it swings past
 const { abs, atan2, cos, exp, hypot, max, min, PI, sin, sqrt } = Math;
 const near = (a) => a - 2 * PI * Math.round(a / (2 * PI)), clamp = (x) => min(1, max(0, x));
 
@@ -75,7 +75,7 @@ export class Character {
   step(dt) {
     if (!this.here || this.calm) return; this.t += dt; this.life += dt; const m = this.move, was = this.pos.clone(), yaw0 = this.yaw; let toYaw = null, quick = 9, ahead = 0;
     if (this.mount) { // on to the stool or down to the grass, or back up
-      const M = this.mount, g = M.j.mount, a = this.o.places[M.j.at], b = M.j.seat; M.t += dt; const rate = min(1, 0.25 + M.t * 5) / g.of; M.u = M.up ? max(0, M.u - dt * rate * 1.25) : min(1, M.u + dt * rate); this.t = 0;
+      const M = this.mount, g = M.j.mount, a = this.o.places[M.j.at], b = M.j.seat; M.t += dt; const rate = min(1, 0.4 + M.t * 4) / g.of; M.u = M.up ? max(0, M.u - dt * rate * 1.25) : min(1, M.u + dt * rate); this.t = 0;
       const k = ease(M.u, ...g.move), w = g.turn ? ease(M.u, ...g.turn) : 0; this.pos.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); const y0 = atan2(...g.out), full = g.turn ? abs(near(atan2(...M.j.faces) - y0)) : 0; /* always round by the side you see */ this.yaw += near(y0 + full * w - this.yaw) * (1 - exp(-dt * 24)); this.yv = 0; g.ride?.(m, full * w);
       if (M.up && M.u <= 0) { this.mount = null; this.cut(9); if (this.after) { const n = this.after; this.after = null; this.head(n); } } else if (!M.up && M.u >= 1) { this.mount = null; this.begin(); }
     } else if (this.leaving) {
@@ -88,7 +88,7 @@ export class Character {
       const a = this.along(p, min(p.len, p.s + 0.12 + this.speed * 0.09)), q = this.along(p, max(0, min(p.len, p.s + 0.12 + this.speed * 0.09) - 0.1)); toYaw = atan2(a.x - q.x, a.z - q.z); quick = 10; const far = this.along(p, min(p.len, p.s + 1.3)), nx = far.x - this.pos.x, nz = far.z - this.pos.z; ahead = hypot(nx, nz) > 0.3 ? max(-0.7, min(0.7, near(atan2(nx, nz) - this.yaw))) : 0;
       const turn = max(0, cos(near(toYaw - this.yaw))), top = min(G.speed * size * (0.12 + 0.88 * turn), sqrt(2 * G.down * max(0, end - p.s)) + 0.06); this.speed += max(-G.down * 1.6 * dt, min(G.up * dt, top - this.speed)); if (this.wait <= 0) p.s = min(end, p.s + this.speed * dt);
       const c = this.along(p, p.s); p.i = c.i; this.pos.set(c.x, c.y, c.z); this.k = c.k; this.from = c.seg.a; this.to = c.seg.b; if (p.len - p.s < 0.008) { this.at = this.o.jobs[this.job].at; this.from = this.to = null; this.arrive(); }
-    } else if (this.settle) { const s = this.settle; s.t += dt; const u = min(1, s.t / s.of); this.pos.lerpVectors(s.from, s.to, u * u * (3 - 2 * u)); toYaw = atan2(...s.faces); if (u >= 1) { const j = this.o.jobs[this.job]; if (j.mount) { this.settle = null; this.mount = { j, u: 0, up: false, t: 0 }; this.cut(9); } else this.begin(); } }
+    } else if (this.settle) { const s = this.settle; s.t += dt; const u = min(1, s.t / s.of); this.pos.lerpVectors(s.from, s.to, u * u * (3 - 2 * u)); toYaw = atan2(...s.faces); if (u >= (this.o.jobs[this.job].mount ? 0.84 : 1)) { const j = this.o.jobs[this.job]; /* he is on his way down before the turn has quite ended */ if (j.mount) { this.settle = null; this.mount = { j, u: 0, up: false, t: 0 }; this.cut(9); } else this.begin(); } }
     else if (this.busy) { const j = this.o.jobs[this.job], w = this.jobT; this.jobT += dt; toYaw = atan2(...j.faces); if (j.roam) { const [x, , z] = j.seat ?? this.o.places[j.at], [dx, dz] = j.roam(this.jobT); this.pos.x += (x + dx - this.pos.x) * (1 - exp(-dt * 4)); this.pos.z += (z + dz - this.pos.z) * (1 - exp(-dt * 4)); } j.step?.(m, this, this.jobT, w); }
     if (toYaw !== null) { const d = near(toYaw - this.yaw), n = Math.ceil(dt / 0.012); for (let i = 0; i < n; i++) { const e = near(toYaw - this.yaw); this.yv = max(-6, min(6, this.yv + (e * quick * quick - 2 * quick * this.yv) * (dt / n))); this.yaw += this.yv * (dt / n); } if (abs(d) < 1e-4) this.yv = 0; } else this.yv = 0;
     // how fast he is really moving, which way as he sees it: the steps are made to fit
