@@ -182,8 +182,8 @@ void main(){ vec2 px=1./uRes; vec4 c=texture(tl,v);
    float dark=(1.-smoothstep(.16,.3,dot(g.rgb,vec3(.3,.6,.1))))*step(fol,.24); e=max(edge1,big); col=mix(col,mix(ink,vec3(.66,.54,.82),dark),own*(1.-e)*mix(.8,.72,dark)); }
   col=mix(col,ink,clamp(e,0.,1.)*.94); }
  col+=(vn(h*1.4)-.5)*.014+(vn(h*.25)-.5)*.014; 
- // the last touch: the strongest colours are held back a little, the soft ones and the greys stay as they are
- col=clamp(col,0.,1.); float loud=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)); col=mix(col,vec3(dot(col,vec3(.3,.59,.11))),.16*smoothstep(.1,.6,loud));
+ // the last touch: the strongest colours are held back a little, then everything is made 10% more colourful
+ col=clamp(col,0.,1.); float loud=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)); col=mix(col,vec3(dot(col,vec3(.3,.59,.11))),.16*smoothstep(.1,.6,loud)); col=clamp(mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.1),0.,1.);
  o=vec4(col*al,al); }`;
 const DOWN = `precision highp float; in vec2 v; out vec4 o; uniform sampler2D t; uniform vec2 uOut; uniform int uN; void main(){ if(uN==0){ o=texture(t,v); return; }
  // drawn finer than the screen, then brought down to exactly its pixels: averaged so lines are smooth, and a touch of contrast at edges so they are crisp
