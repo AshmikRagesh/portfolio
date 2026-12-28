@@ -102,6 +102,7 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
             }
           : undefined
       }
+      data-guides=""
       className={`work-card group relative grid h-full min-w-0 rounded-xl text-heading ${
         isFlagship
           ? "grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:grid-rows-1"
@@ -189,7 +190,7 @@ export default function Works() {
     <section
       id="works"
       aria-labelledby="works-heading"
-      className="page-container section-spacing scroll-mt-20 bg-background"
+      className="page-container section-spacing scroll-mt-20"
     >
       <div className="w-full">
         {/* Header */}

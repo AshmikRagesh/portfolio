@@ -1197,6 +1197,11 @@ html[data-leaving] .page-enter {
   .works-list:has(.work-card:hover) .work-card:not(:hover) { filter: blur(8px); opacity: 0.5; }
 }
 .works-list:has(.work-card:focus-visible) .work-card:not(:focus-visible) { filter: blur(8px); opacity: 0.5; }
+/* The home page's dashed guide lines (components/Backdrop), in grape: 3px on, 6px off */
+.guide-x, .guide-y { --dash: rgb(157 19 106 / 0.24); }
+.guide-x { height: 1px; background: repeating-linear-gradient(90deg, var(--dash) 0 3px, transparent 3px 9px); }
+.guide-y { width: 1px; background: repeating-linear-gradient(180deg, var(--dash) 0 3px, transparent 3px 9px); }
+
 /* Polish: a top-lit surface with a hairline edge and a highlight along the top; hover lifts the
    card 4px onto a long soft shadow. The image sits in a framed well (hairline + soft drop) and
    eases in a touch on hover. */
