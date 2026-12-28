@@ -9,12 +9,12 @@ T.ColorManagement.enabled = false; // the palettes are plain screen colours
 
 // ── Colours: [pixel, ink, glow]. Ink is the site's own: grape, blackcurrant and lilac ───────────────────────────────────────────────
 const PAL = {
-  grass:   ["#7dbb4a", "#dcb4f4", "#3f8a4c"], grass2: ["#a6d65a", "#ecd0fc", "#62b05a"], grass3: ["#4f9447", "#b684dc", "#23603f"],
+  grass:   ["#7dbb4a", "#d0b8f0", "#3f8a4c"], grass2: ["#a6d65a", "#e2d2fa", "#62b05a"], grass3: ["#4f9447", "#aa8cd8", "#23603f"],
   soil:    ["#8a5a3c", "#d98a5e", "#4a3340"], soil2:  ["#6d4433", "#c06f4e", "#35263a"],
   // the cliffs under the lawn: darker and cooler than the lawn, so the two never blend
   cliff:   ["#8b8aa0", "#5e4688", "#4a4a70"], cliff2: ["#6c6a86", "#432b6a", "#333459"], cliff3: ["#b0aebd", "#8a74b6", "#6a6c9a"],
   rock:    ["#8b8aa0", "#b488c8", "#4a4a70"], rock2:  ["#6c6a86", "#8e5ea6", "#333459"], rock3: ["#b0aebd", "#d4b4e2", "#6a6c9a"],
-  roof:    ["#d4573f", "#a81c72", "#84485e"], roof2:  ["#e8794c", "#c23a88", "#985a68"], roof3: ["#b24040", "#7c0e54", "#6a3a56"],
+  roof:    ["#d4573f", "#a02a70", "#84485e"], roof2:  ["#e8794c", "#b84684", "#985a68"], roof3: ["#b24040", "#7c0e54", "#6a3a56"],
   wall:    ["#f6ead4", "#f7e4dc", "#c7a9c0"], wall2:  ["#ead7b8", "#eccdc9", "#a88aa8"],
   wood:    ["#8c5636", "#b5573c", "#6b3d4c"], wood2:  ["#a96c42", "#d67a48", "#855060"], wood3: ["#63392c", "#6e2540", "#472a3c"],
   bark:    ["#7a4a34", "#8a4460", "#5a3448"], bark2: ["#96603f", "#b4687a", "#74465a"], bark3: ["#553026", "#561f42", "#3c2234"],
@@ -24,7 +24,7 @@ const PAL = {
   red:     ["#d5373a", "#d32f4c", "#c23350"], red2:   ["#a72435", "#9d2048", "#84264c"],
   glass:   ["#cfeaf5", "#ffe3c4", "#ffd9a0"], lit:    ["#ffd98a", "#ffc46b", "#ffb45e"],
   screen:  ["#8fe3ee", "#ffd6ea", "#7fdcff"], dark:   ["#2f2a44", "#32073e", "#1c1830"],
-  sand:    ["#f0dcae", "#d6b2ee", "#5e86a8"], white:  ["#ffffff", "#fff4ee", "#f3e6ff"],
+  sand:    ["#f0dcae", "#ccb4ec", "#5e86a8"], white:  ["#ffffff", "#fff4ee", "#f3e6ff"],
   koi:     ["#ff6a2a", "#ff5630", "#ff7a3c"], brass:  ["#f0b93c", "#f4ae3e", "#ffc860"], path: ["#d6cfc6", "#f0d6e2", "#7d7aa6"],
   case:    ["#eae0c8", "#f6ddd0", "#a79cc0"], case2:  ["#d8cbb0", "#e6c3c4", "#8a80aa"], case3:  ["#b5a68e", "#b98cb4", "#625a86"], screenbg: ["#3b2a5c", "#4c125c", "#3a2a78"],
   lantern: ["#ffe08a", "#ffd27a", "#58c8ff"], spray: ["#e4fbff", "#dfeaff", "#a8eaff"], smoke: ["#e9e4ee", "#f2e2ee", "#8f7fb4"],
@@ -180,7 +180,10 @@ void main(){ vec2 px=1./uRes; vec4 c=texture(tl,v);
   float e=leafy?de*step(.3,de)*.2:max(max(de*.9,ie*.55),ne*.42); if(leafy) e=max(e,0.); if(fol<.2||fol>.3) e=max(e,big); if(him){ // his outline is as strong as the furniture's. Inside it, ink on skin and shoes, but a pale line on dark cloth, where ink would not show
    float dark=(1.-smoothstep(.16,.3,dot(g.rgb,vec3(.3,.6,.1))))*step(fol,.24); e=max(edge1,big); col=mix(col,mix(ink,vec3(.66,.54,.82),dark),own*(1.-e)*mix(.8,.72,dark)); }
   col=mix(col,ink,clamp(e,0.,1.)*.94); }
- col+=(vn(h*1.4)-.5)*.014+(vn(h*.25)-.5)*.014; o=vec4(clamp(col,0.,1.)*al,al); }`;
+ col+=(vn(h*1.4)-.5)*.014+(vn(h*.25)-.5)*.014; 
+ // the last touch: the strongest colours are held back a little, the soft ones and the greys stay as they are
+ col=clamp(col,0.,1.); float loud=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)); col=mix(col,vec3(dot(col,vec3(.3,.59,.11))),.16*smoothstep(.1,.6,loud));
+ o=vec4(col*al,al); }`;
 const DOWN = `precision highp float; in vec2 v; out vec4 o; uniform sampler2D t; uniform vec2 uOut; uniform int uN; void main(){ if(uN==0){ o=texture(t,v); return; }
  // drawn finer than the screen, then brought down to exactly its pixels: averaged so lines are smooth, and a touch of contrast at edges so they are crisp
  vec4 s=vec4(0.), w=vec4(0.); vec2 p=1./uOut; for(int i=0;i<4;i++)for(int j=0;j<4;j++){ vec2 q=(vec2(i,j)-1.5)*.5; s+=texture(t,v+q*p)*(abs(q.x)<.5?.4:.1)*(abs(q.y)<.5?.4:.1); }
