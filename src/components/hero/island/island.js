@@ -22,6 +22,7 @@ const PAL = {
   leaf:    ["#d85a9c", "#e2609c", "#e46a96"], leaf2:  ["#f08dbb", "#f794b8", "#f29ab4"], leaf3: ["#a83a86", "#b03a80", "#9c4276"], leaf4: ["#ffc2d9", "#ffc4d2", "#ffc4d4"],
   green:   ["#4c9a52", "#7d3f92", "#2f8060"], green2: ["#77bb55", "#a567b6", "#57a877"], green3: ["#2f7350", "#56246a", "#1c5550"],
   red:     ["#d5373a", "#d32f4c", "#c23350"], red2:   ["#a72435", "#9d2048", "#84264c"],
+  booth:   ["#d5373a", "#e4203f", "#c23350"], booth2: ["#a72435", "#ae143c", "#84264c"],
   glass:   ["#cfeaf5", "#ffe3c4", "#ffd9a0"], lit:    ["#ffd98a", "#ffc46b", "#ffb45e"],
   screen:  ["#8fe3ee", "#ffd6ea", "#7fdcff"], dark:   ["#2f2a44", "#32073e", "#1c1830"],
   sand:    ["#f0dcae", "#ccb4ec", "#5e86a8"], white:  ["#ffffff", "#fff4ee", "#f3e6ff"],
