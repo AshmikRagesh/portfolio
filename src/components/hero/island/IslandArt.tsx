@@ -31,7 +31,7 @@ const fromUrl = <V extends string>(key: string, all: { id: V }[]) => {
 function finenesses(style: IslandStyle, width: number) {
   const dpr = window.devicePixelRatio || 1;
   if (style === "pixel") return [Math.max(dpr < 2 ? 2 : 1, Math.round((width < 480 ? 1 : 1.5) * dpr)) / dpr];
-  const top = style === "ink" ? Math.max(2, Math.min(3, dpr * 1.5)) : Math.min(1.6, Math.max(1.25, dpr));
+  const top = style === "ink" ? Math.max(2, dpr, Math.min(3, dpr * 1.5)) : Math.min(1.6, Math.max(1.25, dpr));
   // the larger islands (1600px screens and up) stop at the screen's own sharpness, or turning them drops frames
   const most = Math.max(1.5, (width > 760 ? 2700 : 3000) / (width + 2 * SIDE_PX));
   return [top, top * 0.8, top * 0.66].map((n) => Math.min(n, most)).map((n) => 1 / Math.max(1, n));
@@ -171,9 +171,12 @@ export default function IslandArt() {
 
         // ── Size ── The box has an exact size at each screen width; redraw at the new one
         let level = 0;
+        let dpr = window.devicePixelRatio;
         sizes = new ResizeObserver(() => {
           const { width: w, side: s } = size();
-          if (!w || (w === isle.width && s === isle.side)) return;
+          // zooming the page changes how many screen pixels there are, so it is drawn again to match
+          if (!w || (w === isle.width && s === isle.side && dpr === window.devicePixelRatio)) return;
+          dpr = window.devicePixelRatio;
           fine = finenesses(style, w);
           isle.width = w;
           isle.side = s;

@@ -27,7 +27,7 @@ const LIFE = {
       start: (w) => { const c = w.parts.find((p) => p.act === "boot"); w.later(0.5, () => w.run(c, 1, null, true)); },
       step: (w, me, t, was) => { if (t % 12 < 5.4 && Math.floor(t * 7.5) !== Math.floor(was * 7.5)) { const k = w.group("keys"); k[(w.r() * k.length) | 0]?.push("y", -1.6); } } },
     // sits on the edge of the bed, swings his legs up and lies back
-    sleep: { at: "bedside", land: "stone", act: nap, faces: [1, 0], seat: [-5.4, 0.36, -1.02], rest: 6, mount: { of: 2.1, out: [0, 1], by: recline, move: [0.02, 0.84], turn: [0.4, 0.86] } },
+    sleep: { at: "bedside", land: "stone", act: nap, faces: [1, 0], seat: [-5.4, 0.36, -1.02], rest: 6, mount: { of: 2.4, out: [0, 1], by: recline, move: [0.02, 0.96], turn: [0.32, 0.72] } },
     // goes in, shuts the door, and talks. The glass on your side clears so you can see
     call: { at: "booth", land: "step", act: call, faces: [0.62, 0.78], seat: [-6.66, 0.16, 2.99], up: true, hold: 0.4, rest: 3, start: (w) => w.sound("ring"), end: (w) => w.group("panes").forEach((p) => p.to("air", 0)),
       step: (w) => { const y = PI / 4 + w.view.yaw; for (const p of w.group("panes")) p.to("air", sin(p.o.out) * sin(y) + cos(p.o.out) * cos(y) > 0.1 ? 1 : 0); } },

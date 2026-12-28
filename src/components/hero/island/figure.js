@@ -6,18 +6,18 @@ import * as T from "three";
 
 const { sin, cos, PI, abs, max, min, sqrt, exp, hypot } = Math;
 export const TALL = 98;
-const INK = { skin: "#efb789", skin2: "#dc9b6f", skin3: "#c37c52", lip: "#934a3b", iris: "#4b2418", white: "#fbf3ea", hair: "#2a1233", hair2: "#5e3a6a", hair3: "#170820", hair4: "#3c1a48", blush: "#e8a27c", tee: "#32143c", tee2: "#210a29", trim: "#b8a4be", trim2: "#806888", jean: "#452650", jean2: "#301638", jean3: "#633f70", red: "#cf2a52", red2: "#8f1933", black: "#190a1e", rod: "#b5573c", grip: "#5a2a30", steel: "#9aa3c4", ember: "#ff8a3c" };
+const INK = { skin: "#f6c096", skin2: "#e2a276", skin3: "#c37c52", lip: "#934a3b", iris: "#4b2418", white: "#fbf3ea", hair: "#2a1233", hair2: "#5e3a6a", hair3: "#170820", hair4: "#3c1a48", blush: "#e8a27c", tee: "#1b0a22", tee2: "#12061a", trim: "#d8c8e0", trim2: "#9a82a6", jean: "#291d3e", jean2: "#1b122c", jean3: "#5a4878", red: "#e02c50", red2: "#8f1933", black: "#190a1e", rod: "#b5573c", grip: "#5a2a30", steel: "#9aa3c4", ember: "#ff8a3c" };
 
 // ── Bones: where each joint is when he stands straight ──
 const REST = {
-  hips: [0, 43, 0], chest: [0, 54, 0], neck: [0, 71, -0.6], head: [0, 76, 0.2], eyes: [0, 84.4, 0], mouth: [0, 79, 0],
+  hips: [0, 43, 0], chest: [0, 54, 0], neck: [0, 71, -0.6], head: [0, 76, 0.2], eyes: [0, 84.4, 0], lids: [0, 84.4, 0], mouth: [0, 79, 0],
   armL: [11, 67.4, 0], foreL: [11, 54, 0], handL: [11, 41.8, 0], tipL: [11, 37, 0.9], tip2L: [11, 34.2, 0.9], curlL: [11, 37, -1.6], curl2L: [11, 34.4, -1.6],
   armR: [-11, 67.4, 0], foreR: [-11, 54, 0], handR: [-11, 41.8, 0], tipR: [-11, 37, 0.9], tip2R: [-11, 34.2, 0.9], curlR: [-11, 37, -1.6], curl2R: [-11, 34.4, -1.6],
   legL: [5, 43, 0], shinL: [5, 24.4, 0], footL: [5, 6, 0], legR: [-5, 43, 0], shinR: [-5, 24.4, 0], footR: [-5, 6, 0],
   prop: [0, 0, 0], ball: [0, 0, 0],
 };
 const BONES = Object.keys(REST), at = Object.fromEntries(BONES.map((b, i) => [b, i]));
-const HEAD = 1.1, BIG = new T.Vector3(HEAD, HEAD, HEAD), UP_ARM = 13.4, FORE = 12.2, THIGH = 18.6, SHIN = 18.4;
+const HEAD = 1.16, BIG = new T.Vector3(HEAD, HEAD, HEAD), UP_ARM = 13.4, FORE = 12.2, THIGH = 18.6, SHIN = 18.4;
 
 // ── Skin and clothes ──────────────────────────────────────────────────────────
 class Cloth {
@@ -84,6 +84,7 @@ function body() {
   for (const s of [1, -1]) { C.id = head + 40; C.ball([7.9 * s, 83.6, -0.6], [1.2, 2.5, 1.7], "skin2", "head", { same: true }); C.id = head;
     C.patch(1.8 * s, 83.1, 5.3 * s, 85.3, "white", "eyes", on2, 4); C.patch(2.75 * s, 83, 4.45 * s, 85.3, "iris", "eyes", front(FACE, 0.2), 2); C.patch(3.2 * s, 83.3, 4 * s, 84.6, "black", "eyes", front(FACE, 0.26), 1); C.patch(3.5, 84.5, 4.05, 85.05, "white", "eyes", (u, v) => front(FACE, 0.32)(s > 0 ? u : u - 7.1, v), 1);
     C.patch(1.6 * s, 85.1, 5.6 * s, 85.8, "hair3", "eyes", front(FACE, 0.28), 4); C.patch(1.5 * s, 88, 5.9 * s, 89, "hair", "head", (u, v) => front(FACE, 0.3)(u, v - 0.05 * (abs(u) - 3) ** 2), 5); C.patch(4.2 * s, 79.7, 6 * s, 81.1, "blush", "head", front(FACE, 0.08), 3); C.ball([8.5 * s, 83.6, -0.5], [0.8, 1.4, 0.9], "skin3", "head", { same: true });
+    C.patch(1.9 * s, 83.4, 5.5 * s, 84.3, "hair3", "lids", (u, v) => front(FACE, 0.34)(u, v + 0.16 * (abs(u) - 3.7) ** 2), 6); // the eye when it is shut: one curved line
     // a rounded frame round each eye, and an arm back to the ear
     const pts = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * 2 * PI, q = (v) => Math.sign(v) * abs(v) ** 0.55, x = 3.9 * s + 3.4 * q(cos(a)), y = 84.3 + 2.8 * q(sin(a)); return [x, y, 9.35 - 0.045 * x * x]; }); const n = [0.15 * s, 0, 0.99];
     pts.forEach((p, i) => { const q = pts[(i + 1) % 20], o = (v, g, d) => ({ p: [3.9 * s + (v[0] - 3.9 * s) * g, 84.3 + (v[1] - 84.3) * g, v[2] - d], n, c: rgb("black"), b: bone("head") }); C.tri(o(p, 1.06, 0), o(q, 1.06, 0), o(q, 0.8, 0)); C.tri(o(p, 1.06, 0), o(q, 0.8, 0), o(p, 0.8, 0)); C.tri(o(p, 1.06, 0), o(q, 1.06, 0), o(q, 1.06, 0.9)); C.tri(o(p, 1.06, 0), o(q, 1.06, 0.9), o(p, 1.06, 0.9)); });
@@ -117,12 +118,12 @@ function hair(C) {
 }
 
 // ── Drawing ───────────────────────────────────────────────────────────────────
-const VERT = `in vec3 col,bon,dat; uniform mat4 uVP; uniform mat4 uB[${BONES.length}]; uniform float uKind,uKind2,uWarp,uSize; out vec3 vC; out vec3 vN; flat out vec2 vD;
-void main(){ mat4 a=uB[int(bon.x+.5)], b=uB[int(bon.y+.5)]; vec4 p=mix(a*vec4(position,1.),b*vec4(position,1.),bon.z); vN=mix(mat3(a)*normal,mat3(b)*normal,bon.z); vC=col; vD=vec2(dat.x,dat.z);
+const VERT = `in vec3 col,bon,dat; uniform mat4 uVP; uniform mat4 uB[${BONES.length}]; uniform float uKind,uKind2,uWarp,uSize; out vec3 vC; out vec3 vN; flat out vec2 vD; out float vH;
+void main(){ vH=step(73.5,position.y); mat4 a=uB[int(bon.x+.5)], b=uB[int(bon.y+.5)]; vec4 p=mix(a*vec4(position,1.),b*vec4(position,1.),bon.z); vN=mix(mat3(a)*normal,mat3(b)*normal,bon.z); vC=col; vD=vec2(dat.x,dat.z);
  if(dat.y>.5&&abs(dat.y-uKind)>.5&&abs(dat.y-uKind2)>.5){ gl_Position=vec4(2.,2.,2.,1.); return; }
  float n=sin(position.x*2.1+position.z*1.3)+sin(position.x*5.3-position.z*3.1); p.y+=uWarp*uWarp*uSize*(.10+.16*n); gl_Position=uVP*p; }`;
-const FRAG = `precision highp float; in vec3 vC; in vec3 vN; flat in vec2 vD; uniform float uWarp; uniform vec3 uVD; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; float h(float n){ return fract(sin(n*91.7)*4371.5); }
-void main(){ float c=floor(gl_FragCoord.x/3.); if(uWarp>0.&&h(c)*.92+.06<uWarp) discard; vec3 n=normalize(vN); if(!gl_FrontFacing&&dot(n,uVD)<0.) n=-n; float e=1.-max(0.,dot(n,uVD)); vec3 b=vC+(vec3(.50,.42,.78)-vC*.4)*smoothstep(.5,.95,e)*.42*(1.-smoothstep(.2,.55,dot(vC,vec3(.3,.6,.1)))); vec3 k=mix(b,vec3(.86,.84,1.),uWarp*step(.45,h(c+5.))); o0=vec4(k,max(vD.y,uWarp*.9)); o1=vec4(n*.5+.5,1.); o2=vec4(fract(vD.x*.0390625),fract(vD.x/512.),.24,1.); }`;
+const FRAG = `precision highp float; in vec3 vC; in vec3 vN; flat in vec2 vD; in float vH; uniform float uWarp; uniform vec3 uVD; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; float h(float n){ return fract(sin(n*91.7)*4371.5); }
+void main(){ float c=floor(gl_FragCoord.x/3.); if(uWarp>0.&&h(c)*.92+.06<uWarp) discard; vec3 n=normalize(vN); if(!gl_FrontFacing&&dot(n,uVD)<0.) n=-n; float e=1.-max(0.,dot(n,uVD)); vec3 b=vC+(vec3(.50,.42,.78)-vC*.4)*smoothstep(.5,.95,e)*.42*(1.-smoothstep(.2,.55,dot(vC,vec3(.3,.6,.1)))); vec3 k=mix(b,vec3(.86,.84,1.),uWarp*step(.45,h(c+5.))); o0=vec4(k,max(vD.y,uWarp*.9)); o1=vec4(n*.5+.5,1.); o2=vec4(fract(vD.x*.0390625),fract(vD.x/512.),vH>.5?.26:.22,1.); }`;
 
 const v3 = () => new T.Vector3(), _a = v3(), _b = v3(), _c = v3(), _d = v3(), X = v3(), Y = v3(), Z = v3(), _q = new T.Quaternion(), _e = new T.Euler(0, 0, 0, "YXZ"), _m = new T.Matrix4(), ONE = v3().set(1, 1, 1);
 let shape = null;
@@ -150,7 +151,7 @@ export class Figure {
   pose(P) {
     this.trunk(P); const chest = this.q.chest, C = this.at.chest;
     this.q.head.setFromEuler(_e.set(P.hd[0] - 0.13, P.hd[1], P.hd[2])); this.q.neck.copy(chest).slerp(this.q.head, 0.5); this.put("neck", _a.set(0, 17, -0.6).applyQuaternion(chest).add(C), this.q.neck); this.put("head", _b.set(0, 5, 0.8).applyQuaternion(this.q.neck).add(_a), this.q.head, BIG);
-    const sub = (b, off, s) => { _a.set(...REST[b]).sub(_b.set(...REST.head)).add(off).multiplyScalar(HEAD).applyQuaternion(this.q.head).add(this.at.head); this.put(b, _a, this.q.head, s); }; sub("eyes", _d.set(P.ey[0], P.ey[1], 0), v3().set(HEAD, HEAD * max(0.12, P.ey[2]), HEAD)); sub("mouth", _d.set(0, 0, 0), v3().set(HEAD * P.mo[0], HEAD * P.mo[1], HEAD));
+    const sub = (b, off, s) => { _a.set(...REST[b]).sub(_b.set(...REST.head)).add(off).multiplyScalar(HEAD).applyQuaternion(this.q.head).add(this.at.head); this.put(b, _a, this.q.head, s); }; sub("eyes", _d.set(P.ey[0], P.ey[1], 0), v3().set(HEAD, HEAD * max(0.12, P.ey[2]), HEAD)); const shut = P.ey[2] < 0.3 ? HEAD : 1e-4; sub("lids", _d.set(0, 0, 0), v3().set(shut, shut, shut)); sub("mouth", _d.set(0, 0, 0), v3().set(HEAD * P.mo[0], HEAD * P.mo[1], HEAD));
     for (const s of [1, -1]) { const k = s > 0 ? "L" : "R", H = s > 0 ? P.lh : P.rh, pole = s > 0 ? P.lp : P.rp, O = s > 0 ? P.lo : P.ro, F = s > 0 ? P.lc : P.rc;
       const lift = ramp(H[1], 4, 26); const from = v3().set((11 - 0.6 * lift) * s, 13.4 + 2 * lift, H[2] * 0.09).applyQuaternion(chest).add(C), to = v3().set(...H).applyQuaternion(chest).add(C), end = this.reach(from, to, UP_ARM, FORE, v3().set(...pole).applyQuaternion(chest), `arm${k}`, `fore${k}`, -1);
       const h = this.q[`hand${k}`].copy(this.q[`fore${k}`]); if (O[0] > 0.001) { Y.set(-O[1], -O[2], -O[3]).normalize(); X.set(O[4], O[5], O[6]).multiplyScalar(-s); X.addScaledVector(Y, -X.dot(Y)).normalize(); Z.crossVectors(X, Y); _q.setFromRotationMatrix(_m.makeBasis(X, Y, Z)); h.slerp(_q, min(1, O[0])); } if (P.flop) h.multiply(_q.setFromEuler(_e.set(P.flop[s > 0 ? 0 : 1], 0, 0))); // loose wrists: the hand trails the arm

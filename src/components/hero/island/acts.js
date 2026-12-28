@@ -73,7 +73,7 @@ export function perch(u, h) {
 }
 /** On to the bed: sits on its edge, swings one leg up and then the other, and lies back */
 export function recline(u, h) {
-  const P = rest(), sit = ease(u, 0.02, 0.4), back = ease(u, 0.52, 0.98), a = ease(u, 0.42, 0.74), b = ease(u, 0.5, 0.84), bend = hump(u, 0, 0.2, 0.28, 0.46), prop = hump(u, 0.24, 0.42, 0.7, 0.92), L = nap(0, h);
+  const P = rest(), sit = ease(u, 0.02, 0.4), back = ease(u, 0.4, 0.94), a = ease(u, 0.4, 0.74), b = ease(u, 0.5, 0.84), bend = hump(u, 0, 0.2, 0.28, 0.46), prop = hump(u, 0.24, 0.42, 0.62, 0.86), L = nap(0, h); // he is already leaning back as he turns, so his head stays under the roof
   P.hip = [0, mix(42.2, L.hip[1], sit), 0]; P.hr = [0.22 * bend + L.hr[0] * back, 0, 0]; P.cr = [0.2 * bend + 0.12 * prop + L.cr[0] * back, 0, 0]; P.hd = [0.12 * prop + L.hd[0] * back, 0.3 * prop, 0];
   planted(P, h, [L.lf, a], [L.rf, b]); P.lf[1] += 3 * sin(PI * a); P.rf[1] += 3 * sin(PI * b); P.lw = [L.lw[0] * a, mix(0.15, L.lw[1], a)]; P.rw = [L.rw[0] * b, mix(-0.15, L.rw[1], b)]; P.lk = [mix(0.18, L.lk[0], a)]; P.rk = [mix(0.18, L.rk[0], b)];
   for (const [k, s] of [["lh", 1], ["rh", -1]]) { to(P[k], h.toChest(P, [15 * s, 23, -5]), prop * (1 - back)); to(P[k], L[k], back); } for (const k of ["lp", "rp", "lo", "ro", "lc", "rc"]) to(P[k], L[k], back); return P;
@@ -102,10 +102,10 @@ export function work(t, h) {
 }
 /** On the bed: one arm behind his head, a knee up, and soon asleep. Lengths up are from the floor he stood on */
 export function nap(t) {
-  const P = rest(), b = sin(t * 1.25), deep = ease(t, 2.4, 4), stir = hump(t % 19, 12, 13, 15.5, 16.5); // slow breaths, and now and then he shifts
+  const P = rest(), b = sin(t * 1.25), deep = ease(t, 0.9, 1.9), stir = hump(t % 19, 12, 13, 15.5, 16.5); // slow breaths, and now and then he shifts
   P.hip = [0, 24.6, 0]; P.hr = [-1.56, 0, 0]; P.cr = [0.05 - 0.012 * b, 0, 0]; P.hd = [0.18 - 0.012 * b, 0.32 * deep * (1 - stir), 0.04];
   P.lf = [6, 24.8, 40.5]; P.lw = [-1.35, 0.3]; P.lk = [0.1]; P.rf = [-6.4, 25.6, mix(22, 26, stir)]; P.rw = [0.05, -0.05]; P.rk = [0.02];
-  P.rh = [-7.5, 25, -5.5]; P.rp = [-1, 0.25, 0.1]; P.ro = [1, 0.85, 0.4, 0, 0, 0.1, 1]; P.rc = [0.3, 0.4]; P.lh = [2.5, -3.5, 10.8 + 0.5 * b]; P.lp = [1, -0.3, -0.1]; P.lo = [1, -0.9, -0.2, 0, 0, 0, -1]; P.lc = [0.3, 0.4];
+  P.rh = [-6.5, 23.5, -7]; P.rp = [-1, -0.1, -0.7]; P.ro = [1, 0.85, 0.4, 0, 0, 0.1, 1]; P.rc = [0.3, 0.4]; P.lh = [2.5, -3.5, 10.8 + 0.5 * b]; P.lp = [1, -0.3, -0.1]; P.lo = [1, -0.9, -0.2, 0, 0, 0, -1]; P.lc = [0.3, 0.4];
   P.ey[2] = mix(blink(t), 0.04, deep); P.mo = [1 - 0.1 * deep, 1]; return mirror(P); // the arm behind his head and the raised knee are on the far side, his face on yours
 }
 /** On the phone: listens, talks with his free hand, laughs, shifts about */
