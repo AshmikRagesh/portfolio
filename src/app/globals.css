@@ -100,6 +100,28 @@ html[data-leaving] .page-enter {
   .nav-container {
     @apply mx-auto w-full max-w-[1440px] px-[20px] md:px-[80px] lg:px-[100px];
   }
+  /* The hero island's box: one exact size per screen width, always 740 by 660 in shape. Beside
+     the text from 1024px, where it reaches past the content's edge by --out: more on
+     big screens, as the content stays 1120px wide. */
+  .hero-stand { width: 320px; height: 284px; }
+  @media (min-width: 360px) { .hero-stand { width: 360px; height: 320px; } }
+  @media (min-width: 390px) { .hero-stand { width: 388px; height: 344px; } }
+  @media (min-width: 414px) { .hero-stand { width: 412px; height: 368px; } }
+  @media (min-width: 480px) { .hero-stand { width: 480px; height: 428px; } }
+  @media (min-width: 600px) { .hero-stand { width: 560px; height: 500px; } }
+  @media (min-width: 768px) { .hero-stand { width: 640px; height: 572px; } }
+  @media (min-width: 1024px) { .hero-stand { --out: 100px; width: 540px; height: 482px; margin-right: calc(-1 * var(--out)); } }
+  @media (min-width: 1200px) { .hero-stand { --out: 86px; width: 680px; height: 608px; } }
+  @media (min-width: 1280px) { .hero-stand { --out: 96px; width: 700px; height: 624px; } }
+  @media (min-width: 1360px) and (min-height: 760px) { .hero-stand { --out: 52px; width: 740px; height: 660px; } }
+  /* From 1600px the headline is larger, so the island gives way to it: what is left of the
+     1120px (606, 572, 536) is what the text needs, whatever height the window is */
+  @media (min-width: 1600px) { .hero-stand { --w: 740px; --out: calc(var(--w) - 606px); width: var(--w); } }
+  @media (min-width: 1600px) and (min-height: 860px) { .hero-stand { --w: 840px; height: 750px; } }
+  @media (min-width: 1920px) { .hero-stand { --out: calc(var(--w) - 572px); } }
+  @media (min-width: 1920px) and (min-height: 900px) { .hero-stand { --w: 920px; height: 820px; } }
+  @media (min-width: 2400px) { .hero-stand { --out: calc(var(--w) - 536px); } }
+  @media (min-width: 2400px) and (min-height: 1100px) { .hero-stand { --w: 1000px; height: 892px; } }
   /* Same gap between every section: 96 / 128 / 160px */
   .section-spacing {
     @apply pt-[96px] md:pt-[128px] lg:pt-[160px];
@@ -1217,6 +1239,8 @@ html[data-leaving] .page-enter {
   .work-media__img { transition: none; }
   .group:hover .work-media__img { transform: none; }
 }
+/* What is under the pointer answers to it (the hero islands set this as the pointer moves) */
+[data-cursor="hover"] { cursor: pointer; }
 /* The site's CTA (components/Cta): a solid button with stepped corners and its arrow beside
    the label. Grape; hover, or the card around it being hovered: blackcurrant, tighter steps, and the
    arrow moves on 2px. Pressing dips it, and PixelPress plays its wave inside .work-cta__bg */
