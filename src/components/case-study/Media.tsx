@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useReportOnScreen, useReportWatching } from "@/lib/curiosity/watching";
 import ChevronIcon from "@/components/icons/ChevronIcon";
+import { claimClipSound, stopClipSound, useClipSound } from "./clipSound";
 
 /**
  * A case study screenshot or clip that opens larger when clicked — an expanded view over a
@@ -18,6 +19,8 @@ import ChevronIcon from "@/components/icons/ChevronIcon";
  *
  * A silent clip plays itself on loop while it's on screen (never with reduced motion, and
  * never again once the reader has paused it); a `narrated` clip waits and plays with sound.
+ * A `sound` clip sits between the two: it plays itself silently, with a button on it that
+ * turns the sound on for every such clip on the page (see clipSound.ts).
  * The expanded clip picks up where the inline one was, and hands its place back on close.
  * While any clip plays in view, Bella wears her 3D glasses.
  */
@@ -163,6 +166,7 @@ function Player({
   poster,
   label,
   narrated,
+  sound,
   speed = DEFAULT_SPEED,
   expanded,
   place,
@@ -174,6 +178,7 @@ function Player({
   poster?: string;
   label: string;
   narrated?: boolean;
+  sound?: boolean; // has sound, but plays silently until the reader turns it on
   speed?: number; // starting speed, kept through loads and replays
   expanded?: boolean;
   place?: Place | null; // where to pick up from
@@ -188,7 +193,11 @@ function Player({
   const [waiting, setWaiting] = useState(false);
   const [rate, setRate] = useState(speed);
   const speeds = speedsFor(speed);
-  const [muted, setMuted] = useState(!narrated);
+  const [off, setOff] = useState(!narrated);
+  const id = useId();
+  const heard = useClipSound(id);
+  const muted = sound ? !heard : off;
+  const audible = narrated || sound; // has a sound button
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [loaded, setLoaded] = useState(0);
@@ -222,6 +231,11 @@ function Player({
     io.observe(video);
     return () => io.disconnect();
   }, [narrated, expanded, hold]);
+
+  // Once the reader has sound on, the clip they're looking at is the one they hear
+  useEffect(() => {
+    if (sound && !hold && (expanded || inView)) claimClipSound(id);
+  }, [sound, hold, expanded, inView, id]);
 
   // Pick up from a hand-over, and pause while the other view has the clip
   useEffect(() => {
@@ -292,6 +306,16 @@ function Player({
     else video.pause();
   };
 
+  const toggleSound = () => {
+    const video = ref.current;
+    if (!sound || !video) return setOff((m) => !m);
+    if (heard) return stopClipSound();
+    claimClipSound(id, true);
+    // From the start, so the first thing heard matches what's on screen
+    if (!expanded) video.currentTime = 0;
+    video.play().catch(() => {});
+  };
+
   const setSpeed = (next: number) => {
     if (ref.current) ref.current.playbackRate = next;
     setRate(next);
@@ -318,7 +342,7 @@ function Player({
     } else if (k === ">" || k === "<") {
       const i = speeds.indexOf(rate) + (k === ">" ? 1 : -1);
       if (speeds[i]) setSpeed(speeds[i]);
-    } else if (k === "m" && narrated) setMuted((m) => !m);
+    } else if (k === "m" && audible) toggleSound();
     else if (k === "f" && !expanded) onOpen?.(where());
     else return;
     wake();
@@ -336,7 +360,7 @@ function Player({
       onKeyDown={onKey}
       onPointerMove={wake}
       onPointerLeave={() => setActive(false)}
-      className={`group/player relative isolate h-full w-full overflow-hidden ${expanded ? "bg-black" : "bg-transparent"} outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grape ${
+      className={`group/player ${sound ? "clip-player" : ""} relative isolate h-full w-full overflow-hidden ${expanded ? "bg-black" : "bg-transparent"} outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grape ${
         shown ? "" : "cursor-none"
       }`}
     >
@@ -395,6 +419,22 @@ function Player({
         )}
       </div>
 
+      {/* The sound is half the point of these clips, so its button stays in view: named while
+          it's off, just the speaker once it's on, or on a clip as narrow as a phone screen */}
+      {sound && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={muted ? "Turn sound on" : "Turn sound off"}
+          className={`clip-sound absolute right-[12px] top-[12px] z-[1] flex h-[40px] items-center gap-[8px] rounded-full bg-black/60 font-geist text-[14px] font-medium leading-[20px] text-white ring-1 ring-white/20 backdrop-blur-md transition-[background-color,transform] duration-200 hover:bg-black/75 active:scale-[0.96] motion-reduce:transition-none ${FOCUS} ${
+            muted ? "clip-sound--named" : "w-[40px] justify-center"
+          }`}
+        >
+          {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+          {muted && <span className="clip-sound__label">Turn sound on</span>}
+        </button>
+      )}
+
       {/* Bottom: scrim and control bar */}
       <div
         className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-[8px] pb-[6px] pt-[40px] transition-opacity duration-300 focus-within:opacity-100 motion-reduce:transition-none md:px-[12px] md:pb-[8px] ${
@@ -432,8 +472,8 @@ function Player({
           <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={ICON_BTN}>
             {playing ? <PauseIcon /> : <PlayIcon />}
           </button>
-          {narrated && (
-            <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Turn sound on" : "Turn sound off"} className={ICON_BTN}>
+          {audible && (
+            <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className={ICON_BTN}>
               {muted ? <SoundOffIcon /> : <SoundOnIcon />}
             </button>
           )}
@@ -594,6 +634,8 @@ export default function Media({
   poster,
   label,
   narrated,
+  sound,
+  ratio: start = 16 / 9,
   speed,
 }: {
   src?: string;
@@ -601,13 +643,17 @@ export default function Media({
   poster?: string;
   label: string;
   narrated?: boolean;
+  /** The clip has sound: it plays silently, with a button that turns the sound on */
+  sound?: boolean;
+  /** A clip's width over height, when it isn't 16:9, so its space is right before it loads */
+  ratio?: number;
   /** Starting speed, e.g. 1.2 for a narration that drags at normal speed */
   speed?: number;
 }) {
   const [open, setOpen] = useState<Place | null>(null); // where the expanded clip starts
   const [back, setBack] = useState<Place | null>(null); // where the inline clip picks up
   const [image, setImage] = useState(false);
-  const [ratio, setRatio] = useState(16 / 9);
+  const [ratio, setRatio] = useState(start);
   const big = useRef<HTMLDivElement>(null);
   const shut = useCallback(() => {
     const v = big.current?.querySelector("video");
@@ -620,12 +666,12 @@ export default function Media({
     return (
       <>
         <div style={{ aspectRatio: ratio }}>
-          <Player src={video} poster={poster} label={label} narrated={narrated} speed={speed} place={back} hold={!!open} onOpen={setOpen} onRatio={setRatio} />
+          <Player src={video} poster={poster} label={label} narrated={narrated} sound={sound} speed={speed} place={back} hold={!!open} onOpen={setOpen} onRatio={setRatio} />
         </div>
         {open && (
           <Expanded label={label} ratio={ratio} onClose={shut}>
             <div ref={big} className="h-full w-full">
-              <Player src={video} poster={poster} label={label} narrated={narrated} speed={speed} expanded place={open} onRatio={setRatio} />
+              <Player src={video} poster={poster} label={label} narrated={narrated} sound={sound} speed={speed} expanded place={open} onRatio={setRatio} />
             </div>
           </Expanded>
         )}

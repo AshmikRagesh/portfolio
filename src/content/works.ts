@@ -105,7 +105,7 @@ export const bella: FeaturedWork = {
 export const dodoPayments: FeaturedWork = {
   type: "Side project",
   discipline: "Product design",
-  title: "Redesigning Dodo Payments' calculators as a dodo that prints receipts",
+  title: "I turned Dodo Payments' calculators into a dodo that prints receipts",
   description:
     "Dodo Payments' free calculators in one place, with a dodo that prints your answer as a receipt.",
   image: "/images/dodo-payments/cover.webp",

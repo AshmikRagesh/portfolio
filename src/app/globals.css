@@ -564,6 +564,10 @@ html[data-leaving] .page-enter {
   .cs-visual.cs-narrow {
     @apply w-[720px];
   }
+  /* Wider than the rest, for a row of clips or pictures that need the room */
+  .cs-visual.cs-wide {
+    @apply w-[1200px];
+  }
 
   .cs-chapter {
     @apply mt-[104px] scroll-mt-[128px] md:mt-[160px];
@@ -3544,4 +3548,29 @@ a.folder-card--row:active { background: #f8f7f5; }
 /* Short phones, or with the browser's bars showing: titles and demos only, still all four in view */
 @media (max-width: 767px) and (max-height: 640px) {
   .folder-sheet-list[data-count="4"] .folder-card-summary { display: none; }
+}
+
+/* ── Replies on X (XThread) ────────────────────────────────────────────────────── */
+/* X's own font falls back to the system one, so the thread uses that, not Geist */
+.x-sheet { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; }
+@media (hover: hover) {
+  .x-post:hover { background: #f7f9f9; }
+}
+/* The dodo blinks: shut for a moment, twice in a while */
+.dodo-blink { transform-origin: 504px 148px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dodo-blink { animation: dodo-blink 6.4s linear infinite; }
+}
+@keyframes dodo-blink {
+  0%, 46%, 49%, 92%, 95%, 100% { transform: none; }
+  47.5%, 93.5% { transform: scaleY(0.08); }
+}
+
+/* The sound button on a clip (Media's `sound`): named where there's room, just the speaker on a
+   clip as narrow as a phone screen, where the name would cover what's playing */
+.clip-player { container-type: inline-size; }
+.clip-sound--named { padding: 0 16px 0 10px; }
+@container (max-width: 359px) {
+  .clip-sound--named { width: 40px; padding: 0; justify-content: center; }
+  .clip-sound__label { display: none; }
 }

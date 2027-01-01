@@ -60,4 +60,6 @@ export { default as AttemptCards } from "./AttemptCards";
 export { default as BellaShowcase } from "./BellaShowcase";
 export { default as MediaRail } from "./MediaRail";
 export { default as PrototypeCard } from "./PrototypeCard";
-export { default as PostCards } from "./PostCards";
+export { default as PostHero } from "./PostHero";
+export { default as ClipCard } from "./ClipCard";
+export { default as XThread, type XPost } from "./XThread";
