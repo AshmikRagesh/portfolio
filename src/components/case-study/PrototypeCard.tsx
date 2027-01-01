@@ -217,12 +217,12 @@ export default function PrototypeCard({
     // Flying past at speed (a jump to another chapter) would only flash the page dark, so then
     // it waits for the scroll to slow down. Speed is read over the last 80ms (or since
     // the last look, when the browser is busy): one frame on its own can look slow in the
-    // middle of a fast scroll
+    // middle of a fast scroll, and so can the first one after a pause, hence the 200ms limit
     const FAST = 1.1; // px per ms
     let track = [{ y: window.scrollY, t: performance.now() }];
     const moving = () => {
       const now = { y: window.scrollY, t: performance.now() };
-      const speed = Math.max(...track.map((p) => Math.abs(now.y - p.y) / Math.max(80, now.t - p.t)));
+      const speed = Math.max(...track.map((p) => Math.abs(now.y - p.y) / Math.min(200, Math.max(80, now.t - p.t))));
       track = [...track.filter((p) => now.t - p.t < 80), now];
       return speed > FAST;
     };

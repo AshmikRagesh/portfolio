@@ -50,7 +50,7 @@ function Idea() {
       <Copy>
         <p>
           Dodo Payments helps software companies sell online, and its site has a set
-          of free calculators for founders. I was trying them out when a few small
+          of free calculators for founders. While I was trying them out, a few small
           things kept slowing me down. I could have just tidied up the forms, but the
           company is named after a bird, so I gave the bird the job.
         </p>
@@ -84,9 +84,8 @@ function Audit() {
     <Chapter id="audit" num={1} title="What I found when I audited their calculators">
       <Copy>
         <p>
-          I went through the tools on their site, on a desktop and on a phone.{" "}
-          <Highlight>Getting a quick answer took more work than it should</Highlight>,
-          and it came down to four problems.
+          I went through the tools on their site, on a desktop and on a phone, and
+          four problems stood out.
         </p>
       </Copy>
       <Visual>
@@ -240,80 +239,74 @@ function Dodo() {
           problem with the same number</Highlight>.
         </p>
         <p>
-          These clips have sound. Press the speaker on one and it stays on.
+          I also added two questions I couldn&apos;t find on the site: what do I keep
+          from a sale, and what do I keep each month? The receipt lists every fee, so
+          you can see where the money went.
         </p>
       </Copy>
       <Visual>
-        <div className="cs-stagger flex flex-col gap-[16px] md:gap-[24px]">
-          {/* The biggest change is the biggest card. The columns follow the two clips' shapes,
-              so both clips end up the same height */}
-          <div className="grid grid-cols-1 gap-[16px] md:grid-cols-[minmax(0,636fr)_minmax(0,340fr)] md:gap-[24px]">
-            <ClipCard
-              kind="fix"
-              label="Fix 1"
-              title="Every calculator in one dropdown"
-              video={clip("fix-1")}
-              poster={img("fix-1")}
-              ratio={760 / 860}
-              sound
-              alt="Opening the dropdown and choosing the discount calculator, then what you keep each month, without leaving the page"
-            >
-              You switch in place, so no new page has to load.
-            </ClipCard>
-            <ClipCard
-              kind="fix"
-              label="Fix 2"
-              title="The fee table fits a phone"
-              video={clip("fix-2")}
-              poster={img("fix-2")}
-              ratio={PHONE}
-              narrow
-              sound
-              alt="The fee comparison on a phone: typing monthly sales while all five providers stay on screen"
-            >
-              All five providers on one screen.
-            </ClipCard>
+        <figure className="m-0">
+          <div className="cs-stagger flex flex-col gap-[16px] md:gap-[24px]">
+            {/* The biggest change is the biggest card. The columns follow the two clips' shapes,
+                so both clips end up the same height */}
+            <div className="grid grid-cols-1 gap-[16px] md:grid-cols-[minmax(0,636fr)_minmax(0,340fr)] md:gap-[24px]">
+              <ClipCard
+                kind="fix"
+                label="Fix 1"
+                title="Every calculator in one dropdown"
+                video={clip("fix-1")}
+                poster={img("fix-1")}
+                ratio={760 / 860}
+                sound
+                alt="Opening the dropdown and choosing the discount calculator, then what you keep each month, without leaving the page"
+              >
+                You switch in place, so no new page has to load.
+              </ClipCard>
+              <ClipCard
+                kind="fix"
+                label="Fix 2"
+                title="The fee table fits a phone"
+                video={clip("fix-2")}
+                poster={img("fix-2")}
+                ratio={PHONE}
+                narrow
+                sound
+                alt="The fee comparison on a phone: typing monthly sales while all five providers stay on screen"
+              >
+                All five providers on one screen.
+              </ClipCard>
+            </div>
+            <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2 md:gap-[24px]">
+              <ClipCard
+                kind="fix"
+                label="Fix 3"
+                title="Change one number, keep the rest"
+                video={clip("fix-3")}
+                poster={img("fix-3")}
+                ratio={4 / 3}
+                sound
+                alt="Typing three different growth rates, with the profit and the chart changing after every key"
+              >
+                The answer and the chart update while you type.
+              </ClipCard>
+              <ClipCard
+                kind="fix"
+                label="Fix 4"
+                title="Big numbers fit the chart"
+                video={clip("fix-4")}
+                poster={img("fix-4")}
+                ratio={4 / 3}
+                sound
+                alt="Raising the growth rate on a revenue of $1,200,000, then moving along ten years of bars, with the last profit shown as $13.3M"
+              >
+                It shortens them, so $13,306,572 reads as $13.3M.
+              </ClipCard>
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2 md:gap-[24px]">
-            <ClipCard
-              kind="fix"
-              label="Fix 3"
-              title="Change one number, keep the rest"
-              video={clip("fix-3")}
-              poster={img("fix-3")}
-              ratio={4 / 3}
-              sound
-              alt="Typing three different growth rates, with the profit and the chart changing after every key"
-            >
-              The answer and the chart update while you type.
-            </ClipCard>
-            <ClipCard
-              kind="fix"
-              label="Fix 4"
-              title="Big numbers fit the chart"
-              video={clip("fix-4")}
-              poster={img("fix-4")}
-              ratio={4 / 3}
-              sound
-              alt="Raising the growth rate on a revenue of $1,200,000, then moving along ten years of bars, with the last profit shown as $13.3M"
-            >
-              It shortens them, so $13,306,572 reads as $13.3M.
-            </ClipCard>
-          </div>
-          <ClipCard
-            kind="fix"
-            label="New"
-            title="Two questions I couldn’t find on the site"
-            video={clip("new")}
-            poster={img("new")}
-            ratio={2}
-            sound
-            alt="Choosing what you keep each month and the dodo printing a receipt with every fee on it"
-          >
-            What do I keep from a sale, and what do I keep each month? The receipt
-            lists every fee, so you can see where the money went.
-          </ClipCard>
-        </div>
+          <figcaption className="pt-[16px] text-center font-body text-body-md text-subtle">
+            Recorded from the prototype. Press the speaker on a clip to hear it
+          </figcaption>
+        </figure>
       </Visual>
     </Chapter>
   );
