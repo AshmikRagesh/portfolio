@@ -8,7 +8,8 @@ import { useEffect } from "react";
  * scrolls into view, each kind in its own way (see .cs-reveal in globals.css), with
  * blocks that arrive together a beat apart. The class is added here, so without script nothing is hidden; with reduced
  * motion nothing moves. Blocks with their own entrance motion still run
- * it inside the reveal.
+ * it inside the reveal. A working prototype is left out: its introduction is its entrance, and a
+ * moving parent would hold its full-page dim inside the card.
  */
 const BLOCKS = ".cs-chapter > .cs-column > .cs-h2, .cs-copy > *, .cs-visual";
 
@@ -25,6 +26,7 @@ export default function RevealOnScroll() {
     blocks.forEach((el) => {
       // Already on screen at load: show without a jump
       if (el.getBoundingClientRect().top < window.innerHeight) return;
+      if (el.querySelector("[data-prototype]")) return;
       el.classList.add("cs-reveal");
       pending.push(el);
     });

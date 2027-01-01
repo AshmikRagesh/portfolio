@@ -19,7 +19,7 @@
 // time, and only while the tab is visible.
 
 import { useSyncExternalStore } from "react";
-import { bella, artemisDesignSystem, artemisReservations, featuredWorks, roomFor, type FeaturedWork } from "@/content/works";
+import { bella, dodoPayments, artemisDesignSystem, artemisReservations, featuredWorks, roomFor, type FeaturedWork } from "@/content/works";
 import type { StampKey } from "./stampArt";
 import { track } from "@/lib/curiosity/report";
 import type { BellaEvent } from "@/lib/curiosity/config";
@@ -30,14 +30,15 @@ const SHORT: Record<string, string> = {
   "tcs-search": "TCS Search",
   "tcs-find-a-trip": "TCS Find a Trip",
   bella: "Bella",
+  "dodo-payments": "Dodo Payments",
   "artemis-reservations": "Artemis Reservations",
   "artemis-insurance": "Artemis Insurance",
   "artemis-design-system": "Artemis Design System",
 };
 const room = (w: FeaturedWork, i: number) => (featuredWorks.includes(w) ? roomFor(w) : String(101 + i));
-// The homepage works, then Bella and the Artemis case studies that stay live off the list. Only the
+// The homepage works, then Bella, the Artemis case studies and Dodo Payments, live off the list. Only the
 // listed ones count towards reading every case study
-export const CASE_STUDIES = [...featuredWorks, bella, artemisDesignSystem, artemisReservations]
+export const CASE_STUDIES = [...featuredWorks, bella, artemisDesignSystem, artemisReservations, dodoPayments]
   .filter((w) => w.href.startsWith("/works/"))
   .map((w, i) => {
     const slug = w.href.slice("/works/".length);
