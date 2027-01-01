@@ -412,12 +412,14 @@ function Replies() {
 export default function DodoPaymentsPage() {
   return (
     <CaseStudyLayout sections={SECTIONS}>
-      {/* The desktop and phone screens from the last tweet. Set to the right, so a phone shows
-          the phone screen whole */}
+      {/* The desktop and phone screens from the last tweet; phones get the phone screen alone.
+          Each picture is as narrow as its range starts, so it only ever loses its bottom edge */}
       <Hero
         title="I turned Dodo Payments’ calculators into a dodo that prints receipts"
         image={img("hero")}
-        imagePosition="right top"
+        imageTablet={img("hero-tablet")}
+        imagePhone={img("hero-phone")}
+        imagePosition="top"
       />
       <Idea />
       <Audit />

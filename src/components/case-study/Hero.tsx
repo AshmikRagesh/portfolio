@@ -11,6 +11,8 @@ export default function Hero({
   date,
   link,
   image,
+  imageTablet,
+  imagePhone,
   imagePosition = "center",
 }: {
   title: string;
@@ -18,18 +20,26 @@ export default function Hero({
   date?: string;
   link?: { href: string; label: string };
   image?: string;
+  /** The same picture composed for 640 to 1023px and for under 640px, for one that can't lose
+   *  its sides (two screens next to each other); set both or neither */
+  imageTablet?: string;
+  imagePhone?: string;
   imagePosition?: string;
 }) {
   return (
     <header data-cs-hero className="relative isolate h-[520px] overflow-hidden bg-placeholder">
       {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={image}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: imagePosition }}
-        />
+        <picture>
+          {imagePhone && <source media="(max-width: 639.98px)" srcSet={imagePhone} />}
+          {imageTablet && <source media="(max-width: 1023.98px)" srcSet={imageTablet} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+        </picture>
       ) : (
         <svg
           width="32"
