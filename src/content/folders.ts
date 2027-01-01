@@ -1,7 +1,8 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
 // The two folders in the home page's "Off the clock." section (components/Folders): the
-// products Ashmik has made (Utter, Bella, and Snakes and Ladders) and his articles.
-// A folder holds three items at most; they all come out of the folder when it opens.
+// products Ashmik has made (Utter, Dodo Payments, Bella, and Snakes and Ladders) and his articles.
+// A folder holds four items at most; they all come out of the folder when it opens, and all
+// of them fit on screen without scrolling (see .folder-strip in globals.css).
 //
 // The products are placeholders until their details arrive. To fill one in, replace it with
 // an item like this:
@@ -37,6 +38,8 @@ export interface FolderMedia {
   src: string;
   /** For videos: the still shown before (and instead of, with reduced motion) playing. */
   poster?: string;
+  /** Which part to keep when the card crops it (object-position); the centre by default. */
+  position?: string;
   /** What it shows, for screen readers. */
   alt: string;
 }
@@ -88,6 +91,18 @@ export const folders: Folder[] = [
           src: "/folders/utter.mp4",
           poster: "/folders/utter.jpg",
           alt: "Utter turning speech into text in Slack, WhatsApp and Claude from the Mac's notch",
+        },
+      },
+      {
+        title: "Dodo Payments",
+        summary: "A dodo that prints your fees as a receipt.",
+        href: "/works/dodo-payments",
+        media: {
+          kind: "video",
+          src: "/folders/dodo-payments.mp4",
+          poster: "/folders/dodo-payments.jpg",
+          position: "50% 6%",
+          alt: "A dodo printing a receipt from its beak, listing each fee and what you keep from a sale",
         },
       },
       {

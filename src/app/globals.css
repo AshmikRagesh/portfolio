@@ -2854,6 +2854,10 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 @media (min-width: 1024px) {
   .folders { --fw: 224px; --fh: 320px; --fr: 12px; --cw: 216px; }
 }
+/* Tablets: a taller folder, so four cards fit beside it as two rows of two */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .folders { --fw: 168px; --fh: 256px; }
+}
 
 /* Tones. Same material as the footer's social badges (.social-badge): soft-touch matte,
    powder-coated. --face is the solid colour, --hi the light falling from the top left,
@@ -2913,17 +2917,16 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   --folder-tex: url("/textures/folder-card-stock.webp");
 }
 
-/* One row, always: the folders never wrap. Closed folders keep their size; if an open
-   folder's cards don't fit, its strip gives way and scrolls sideways instead. */
+/* One row, always: the folders never wrap. Closed folders keep their size; the open folder
+   takes the rest of the row and its cards share it, so every card is in view at once. */
 .folders-shelf {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-start;
   gap: 32px;
 }
-@media (min-width: 1024px) { .folders-shelf { gap: 64px; } }
 .folder-slot { display: flex; align-items: flex-start; flex-shrink: 0; min-width: 0; max-width: 100%; }
-.folder-slot[data-open] { flex-shrink: 1; }
+.folder-slot[data-open] { flex: 1 1 0; }
 
 /* The folder: a button. Its shadow stays on the table; its body lifts. */
 .folder {
@@ -3173,6 +3176,7 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
   position: relative;
   z-index: 1;
   display: flex;
+  flex: 1 1 0;
   align-items: flex-start;
   gap: var(--gap);
   min-width: 0;
@@ -3190,7 +3194,9 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 
 .folder-strip-item {
   --from: calc((var(--i) * (var(--cw) + var(--gap)) + var(--fw) * 0.36) * -1);
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--cw);
   scroll-snap-align: start;
   animation: folder-card-in 620ms var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 55ms + 70ms);
@@ -3489,3 +3495,53 @@ a.folder-card--row:active { background: #f8f7f5; }
 .folder-card--row .folder-card-title { font-size: 20px; }
 .folder-card--row[data-title="one"] .folder-card-title { line-height: 28px; }
 .folder-card--row[data-title="two"] .folder-card-title { line-height: 24px; }
+
+/* ── Four items ──
+   Desktop: one row, each card about 180px wide, its title a step smaller to stay on one line.
+   Below 1280px: two rows of two beside the folder. Phones: two rows of two in the sheet.
+   Nothing to scroll for at any size. */
+@media (min-width: 1280px) {
+  .folder-strip[data-count="4"] .folder-card { padding: 16px 12px 12px; }
+  .folder-strip[data-count="4"] .folder-card-body { margin: 0 -12px; padding: 0 12px; }
+  /* Three lines for every card, so the demos all start at the same height */
+  .folder-strip[data-count="4"] .folder-card-summary { -webkit-line-clamp: 3; min-height: 60px; }
+  .folder-strip[data-count="4"] .folder-card-title { font-size: 18px; letter-spacing: -0.6px; }
+}
+@media (min-width: 1280px) and (max-width: 1327px) {
+  .folder-strip[data-count="4"] .folder-card-title { font-size: 16px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .folder-strip[data-count="4"] {
+    --ch: calc((var(--fh) - var(--gap)) / 2);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 12px; /* lines the first row up with the folder */
+  }
+  .folder-strip[data-count="4"] .folder-strip-item { width: auto; max-width: none; margin-top: 0; }
+  .folder-strip[data-count="4"] .folder-strip-item:nth-child(odd) { --from: calc(var(--fw) * -0.36); }
+  .folder-strip[data-count="4"] .folder-strip-item:nth-child(even) { --from: calc(var(--fw) * -0.36 - var(--cw) - var(--gap)); }
+  .folder-strip[data-count="4"] .folder-card { gap: 8px; padding: 8px 10px 10px; }
+  .folder-strip[data-count="4"] .folder-card-body { margin: 0 -10px; padding: 0 10px; }
+  .folder-strip[data-count="4"] .folder-card-summary { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .folder-strip[data-count="4"] .folder-card-title { letter-spacing: -0.6px; }
+}
+@media (max-width: 767px) {
+  .folder-sheet-list[data-count="4"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .folder-sheet-list[data-count="4"] .folder-media { aspect-ratio: 16 / 10; margin: 4px 0; }
+  .folder-sheet-list[data-count="4"] li + li { border-top: 0; }
+  .folder-sheet-list[data-count="4"] .folder-card { padding: 0; }
+  .folder-sheet-list[data-count="4"] .folder-card-title { font-size: 16px; line-height: 24px; }
+  .folder-sheet-list[data-count="4"] .folder-card-summary { -webkit-line-clamp: 3; min-height: 60px; }
+}
+/* Short phones, or with the browser's bars showing: titles and demos only, still all four in view */
+@media (max-width: 767px) and (max-height: 640px) {
+  .folder-sheet-list[data-count="4"] .folder-card-summary { display: none; }
+}

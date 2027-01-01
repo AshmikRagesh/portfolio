@@ -8,7 +8,7 @@
 // Tablets and up (side by side, portrait):
 //   Hover    the folder lifts off its shadow, the cover swings a little on its left edge
 //            and the sheets slide out to the right.
-//   Open     a click swings the cover wide, its items (three at most) slide out from under
+//   Open     a click swings the cover wide, its items (four at most) slide out from under
 //            it one after another, and the folders after it glide over to make room (FLIP).
 //            Each item links straight to it; clicking the folder again tucks them back in.
 // Phones (stacked, landscape):
@@ -144,6 +144,7 @@ export default function Folders() {
                 <div
                   id={`folder-${f.id}`}
                   className="folder-strip"
+                  data-count={n}
                   data-leaving={leaving === f.id ? "" : undefined}
                   style={{ "--n": n } as React.CSSProperties}
                 >
