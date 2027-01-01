@@ -124,8 +124,6 @@ export function Figure({
   video,
   poster,
   narrated,
-  sound,
-  ratio,
   speed,
   aspect = "aspect-[16/9]",
   kicker,
@@ -140,10 +138,6 @@ export function Figure({
   video?: string;
   poster?: string;
   narrated?: boolean;
-  /** The clip has sound, turned on from its bar (see Media) */
-  sound?: boolean;
-  /** A clip's width over height, when it isn't 16:9 */
-  ratio?: number;
   /** Starting playback speed for the clip (1 by default) */
   speed?: number;
   aspect?: string;
@@ -155,7 +149,7 @@ export function Figure({
   const called = name ?? label ?? "Image";
   const media =
     video || src ? (
-      <Media src={src} video={video} poster={poster} label={alt ?? called} narrated={narrated} sound={sound} ratio={ratio} speed={speed} />
+      <Media src={src} video={video} poster={poster} label={alt ?? called} narrated={narrated} speed={speed} />
     ) : (
       <ImagePlaceholder label={called} aspect={aspect} />
     );
@@ -622,7 +616,6 @@ export function OptionCard({
   image,
   src,
   video,
-  sound,
   poster,
   note,
   children,
@@ -631,13 +624,13 @@ export function OptionCard({
   title?: string;
   shipped?: boolean;
   stamp?: string;
-  image: string;
+  /** What the media shows. Left out when the option is shown on its own above the card, e.g.
+   *  as a working prototype: the card is then just its name and what worked and what didn't */
+  image?: string;
   /** An illustration to show in place of the grey stand-in, set whole on the surface colour */
   src?: string;
   /** A clip of the option, played in the case study player */
   video?: string;
-  /** The clip has sound, turned on from its bar (see Media) */
-  sound?: boolean;
   poster?: string;
   /** A short line under the title, e.g. how the option scored */
   note?: string;
@@ -648,10 +641,10 @@ export function OptionCard({
       <CardHeader inset kicker={label} title={title} note={note} className={`min-h-[64px] ${shipped ? "pb-[28px] md:pr-[248px]" : ""}`} />
       {/* The stamp is pressed onto the media's top-right corner, half on the work and half
           above it, and the frame takes a small thud as it lands */}
-      <div className="relative">
+      {image && <div className="relative">
         <div className={`cs-pair-media relative overflow-hidden rounded-sm ${shipped ? "stamp-thud" : ""}`}>
           {video ? (
-            <Media video={video} poster={poster} label={image} sound={sound} />
+            <Media video={video} poster={poster} label={image} />
           ) : src ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img loading="lazy" decoding="async" src={src} alt={image} className="aspect-[16/9] w-full bg-surface object-contain p-[32px]" />
@@ -665,7 +658,7 @@ export function OptionCard({
             className="absolute -top-[24px] right-[12px] z-[2] h-[48px] w-auto md:-top-[40px] md:right-[24px] md:h-[80px]"
           />
         )}
-      </div>
+      </div>}
       <div className="mt-[4px]">{children}</div>
     </div>
   );

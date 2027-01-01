@@ -10,6 +10,7 @@ import {
   ClipCard,
   OptionCard,
   ProsCons,
+  PrototypeCard,
   XThread,
   type XPost,
   NextCase,
@@ -18,9 +19,9 @@ import {
 
 // A side project told as a post (Ashmik, 1 Jan 2027): no date, role, team, timeline or button
 // at the top. The look is the same as every case study: shared hero, chapters and player.
-// It opens on the idea, then what the audit found, the earlier versions, how each problem was
-// fixed, and the replies on X. The final version moves in "The dodo" and nowhere else, so the
-// same screens don't come round again and again.
+// It opens on the idea with the prototype itself to try, then what the audit found, the earlier
+// versions, how each problem was fixed, and the replies on X. The rejected calculator is a
+// prototype too. Both are in public/prototypes, copied from the folder below.
 // Opened from the Products folder, not listed with the case studies.
 // Facts: dodopayments.com checked 29 Dec 2026; the thread is
 // x.com/Ashmik31/status/2138153112032494033. Replies are word for word and never trimmed.
@@ -42,12 +43,8 @@ const SECTIONS: CaseStudySection[] = [
   { id: "replies",  label: "Replies on X"     },
 ];
 
-const LIVE = "https://dodo-calculator-concept.vercel.app";
 const img = (name: string) => `/images/dodo-payments/${name}.webp`;
 const clip = (name: string) => `/videos/dodo-payments/${name}.mp4`;
-
-const LINK =
-  "font-medium text-heading underline decoration-line decoration-[1.5px] underline-offset-[4px] transition-colors duration-200 hover:text-grape hover:decoration-grape";
 
 function Idea() {
   return (
@@ -65,14 +62,19 @@ function Idea() {
           paper chatters on its way out and tears when you take it.
         </p>
         <p>
-          I designed it and built it as a working prototype with Claude Code, so you
-          can{" "}
-          <a href={LIVE} target="_blank" rel="noopener noreferrer" className={LINK}>
-            ask the dodo something yourself
-          </a>
-          . It&apos;s better with the sound on.
+          I designed it and built it as a working prototype with Claude Code. Open it
+          and ask the dodo something yourself. It&apos;s better with the sound on.
         </p>
       </Copy>
+      <Visual>
+        <PrototypeCard
+          src="/prototypes/dodo.html"
+          previewHash="preview"
+          title="The dodo that prints receipts"
+          label="The final version, as a working prototype"
+          hint="Try it: pick a question, type a price, press Print receipt, then take the receipt."
+        />
+      </Visual>
     </Chapter>
   );
 }
@@ -209,23 +211,35 @@ function Iterations() {
           <h3>The concept I rejected</h3>
           <p>
             I finished the calculator as a full working version too, so I could
-            compare it with the dodo properly.
+            compare it with the dodo properly. It was fun to press, but{" "}
+            <Highlight>it asked for more work than a plain form</Highlight>, so I
+            went with the dodo.
           </p>
         </Copy>
         <Visual>
-          <OptionCard
-            label="Rejected concept"
-            title="A calculator with real keys"
-            video={clip("rejected")}
-            poster={img("rejected-poster")}
-            sound
-            image="The rejected calculator: switching tools, typing on its keys and printing a receipt"
-          >
-            <ProsCons
-              pros={["Every calculator is in one dropdown", "The keys sink and click, and the receipt prints from the top"]}
-              cons={["The number keys take up space, though you can already type on your keyboard", "It could belong to any payments company"]}
-            />
-          </OptionCard>
+          <PrototypeCard
+            src="/prototypes/dodo-calculator.html"
+            previewHash="preview"
+            title="Rejected concept: a calculator with real keys"
+            label="The rejected calculator, as a working prototype"
+            hint="Try it: type a price on the keys, press Print, then take the receipt."
+          />
+          <div className="mt-[32px] md:mt-[40px]">
+            <OptionCard label="Rejected concept" title="A calculator with real keys">
+              <ProsCons
+                pros={[
+                  "Every calculator is in one dropdown, the same as in the dodo",
+                  "The answer changes as you type, so there is nothing to submit",
+                  "The keys sink and click, and the receipt prints from the top",
+                ]}
+                cons={[
+                  "You go between a screen, a set of fields and a keypad to get one answer",
+                  "The number keys take up space, though you can already type on your keyboard",
+                  "Take the name away and it could belong to any payments company",
+                ]}
+              />
+            </OptionCard>
+          </div>
         </Visual>
       </div>
     </Chapter>
