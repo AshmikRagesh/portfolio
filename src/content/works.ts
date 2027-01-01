@@ -101,6 +101,19 @@ export const bella: FeaturedWork = {
   layout: "standard",
 };
 
+// A short case study for a side project, opened from the Products folder like Bella
+export const dodoPayments: FeaturedWork = {
+  type: "Side project",
+  discipline: "Product design",
+  title: "I turned Dodo Payments’ calculators into a dodo that prints receipts",
+  description:
+    "Dodo Payments' free calculators in one place, with a dodo that prints your answer as a receipt.",
+  image: "/images/dodo-payments/cover.webp",
+  imageAlt: "A dodo with a lime green face looking out over its own dark green body",
+  href: "/works/dodo-payments",
+  layout: "standard",
+};
+
 // The Artemis case studies stay live at their URLs but are off the homepage list
 export const artemisReservations: FeaturedWork = {
   type: "Case study",

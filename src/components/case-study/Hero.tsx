@@ -2,7 +2,7 @@ import Cta from "@/components/Cta";
 
 /**
  * Case study hero — the case study's image (`image`, cropped to fill; `imagePosition` picks
- * the part to keep) or a grey stand-in until one exists, with the date and optional live
+ * the part to keep) or a grey stand-in until one exists, with the optional date and live
  * link over the title, set left in the reading column over a midnight fade rising from the
  * bottom.
  */
@@ -11,24 +11,35 @@ export default function Hero({
   date,
   link,
   image,
+  imageTablet,
+  imagePhone,
   imagePosition = "center",
 }: {
   title: string;
-  date: string;
+  /** Left out for a side project */
+  date?: string;
   link?: { href: string; label: string };
   image?: string;
+  /** The same picture composed for 640 to 1023px and for under 640px, for one that can't lose
+   *  its sides (two screens next to each other); set both or neither */
+  imageTablet?: string;
+  imagePhone?: string;
   imagePosition?: string;
 }) {
   return (
     <header data-cs-hero className="relative isolate h-[520px] overflow-hidden bg-placeholder">
       {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={image}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: imagePosition }}
-        />
+        <picture>
+          {imagePhone && <source media="(max-width: 639.98px)" srcSet={imagePhone} />}
+          {imageTablet && <source media="(max-width: 1023.98px)" srcSet={imageTablet} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+        </picture>
       ) : (
         <svg
           width="32"
@@ -56,16 +67,20 @@ export default function Hero({
 
       <div className="cs-column pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-[16px] pb-[40px] md:pb-[56px]">
         {/* Date (and live link) above the title — the context you read first */}
-        <div className="flex flex-wrap items-center gap-[12px]">
-          <span className="whitespace-nowrap rounded-full bg-white px-[18px] py-[10px] font-body text-[16px] leading-[20px] text-heading">
-            {date}
-          </span>
-          {link && (
-            <Cta href={link.href} external size="sm" className="pointer-events-auto">
-              {link.label}
-            </Cta>
-          )}
-        </div>
+        {(date || link) && (
+          <div className="flex flex-wrap items-center gap-[12px]">
+            {date && (
+              <span className="whitespace-nowrap rounded-full bg-white px-[18px] py-[10px] font-body text-[16px] leading-[20px] text-heading">
+                {date}
+              </span>
+            )}
+            {link && (
+              <Cta href={link.href} external size="sm" className="pointer-events-auto">
+                {link.label}
+              </Cta>
+            )}
+          </div>
+        )}
         <h1 className="text-balance text-left font-heading text-h1-md font-normal text-white [text-shadow:0_2px_24px_rgba(18,2,15,0.4)] md:text-h1-lg">
           {title}
         </h1>

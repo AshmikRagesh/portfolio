@@ -61,6 +61,7 @@ export default function FolderMedia({ media, placeholder }: { media?: Media; pla
           ref={video}
           src={media.src}
           poster={media.poster}
+          style={{ objectPosition: media.position }}
           muted
           loop
           playsInline
@@ -74,7 +75,7 @@ export default function FolderMedia({ media, placeholder }: { media?: Media; pla
   return (
     <span className="folder-media">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+      <img src={media.src} alt={media.alt} loading="lazy" decoding="async" style={{ objectPosition: media.position }} />
     </span>
   );
 }

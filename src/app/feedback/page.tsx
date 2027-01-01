@@ -22,6 +22,7 @@ const SHORT: Record<string, string> = {
   "/works/tcs-search": "TCS Search",
   "/works/tcs-find-a-trip": "TCS Find a Trip",
   "/works/bella": "Bella",
+  "/works/dodo-payments": "Dodo Payments",
   "/works/artemis-reservations": "Artemis Reservations",
   "/works/artemis-insurance": "Artemis Insurance",
   "/works/artemis-design-system": "Artemis Design System",
