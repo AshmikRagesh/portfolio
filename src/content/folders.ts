@@ -2,7 +2,7 @@
 // The two folders in the home page's "Off the clock." section (components/Folders): the
 // products Ashmik has made (Utter, Dodo Payments, Bella, and Snakes and Ladders) and his articles.
 // They all come out of the folder when it opens, at their full size; what doesn't fit beside
-// the folder is a sideways scroll away (see FolderStrip).
+// the folder is a sideways scroll away (see .folder-strip in globals.css).
 //
 // The products are placeholders until their details arrive. To fill one in, replace it with
 // an item like this:

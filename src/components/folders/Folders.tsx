@@ -26,7 +26,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { folders } from "@/content/folders";
 import FolderArt, { countLabel } from "./FolderArt";
 import FolderSheet from "./FolderSheet";
-import FolderStrip from "./FolderStrip";
+import ItemCard from "./ItemCard";
 import { glide, isPhone, measure, reducedMotion, type Rects } from "./motion";
 
 // How long the items take to tuck back in before the folder closes
@@ -122,6 +122,7 @@ export default function Folders() {
       <ul ref={shelfRef} data-instant={instant ? "" : undefined} className="folders folders-shelf m-0 list-none p-0">
         {folders.map((f) => {
           const isOpen = open === f.id;
+          const n = f.items.length;
           return (
             <li key={f.id} data-flip={f.id} className="folder-slot" data-open={isOpen ? "" : undefined}>
               <button
@@ -139,7 +140,18 @@ export default function Folders() {
               >
                 <FolderArt folder={f} />
               </button>
-              {isOpen && <FolderStrip folder={f} leaving={leaving === f.id} />}
+              {isOpen && (
+                <div
+                  id={`folder-${f.id}`}
+                  className="folder-strip"
+                  data-leaving={leaving === f.id ? "" : undefined}
+                  style={{ "--n": n } as React.CSSProperties}
+                >
+                  {f.items.map((item, i) => (
+                    <ItemCard key={item.title} item={item} className="folder-strip-item" style={{ "--i": i } as React.CSSProperties} />
+                  ))}
+                </div>
+              )}
             </li>
           );
         })}

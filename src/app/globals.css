@@ -3172,59 +3172,21 @@ html[data-cursor] .pw-gate[data-cursor-off] * { cursor: none !important; }
 .folder[data-open] .folder-cover { pointer-events: auto; }
 .folder[data-open] .folder-sheet { opacity: 0; pointer-events: none; transform: translateX(calc(var(--fw) * 0.4)); transition-delay: 0ms; }
 
-/* The strip of items beside an open folder. It tucks under the swung cover. Its frame holds the
-   soft blur at each end, there only while more cards wait past that end. */
-.folder-strip-frame {
-  --edge: 40px;
+/* The strip of items beside an open folder. It tucks under the swung cover. */
+.folder-strip {
   position: relative;
   z-index: 1;
-  display: flex;
-  min-width: 0;
-  margin: 0 0 -12px calc(var(--fw) * -0.6 - 4px);
-}
-@media (min-width: 1024px) { .folder-strip-frame { --edge: 56px; } }
-.folder-strip-frame::before,
-.folder-strip-frame::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: var(--edge);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 240ms ease;
-  --bg: theme("colors.background");
-}
-.folder-strip-frame::before {
-  left: 0;
-  background: linear-gradient(to left, transparent, var(--bg));
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(to left, transparent, #000 72%);
-  mask-image: linear-gradient(to left, transparent, #000 72%);
-}
-.folder-strip-frame::after {
-  right: 0;
-  background: linear-gradient(to right, transparent, var(--bg));
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 72%);
-  mask-image: linear-gradient(to right, transparent, #000 72%);
-}
-.folder-strip-frame[data-more-before]::before,
-.folder-strip-frame[data-more-after]::after { opacity: 1; }
-.folder-strip {
   display: flex;
   align-items: flex-start;
   gap: var(--gap);
   min-width: 0;
   /* A few px of padding on every side: the strip scrolls, so it clips anything outside its
      box, and without it the first card lost its left edge line */
+  margin: 0 0 -12px calc(var(--fw) * -0.6 - 4px);
   padding: 4px 4px 12px 4px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: calc(var(--edge) + 4px) 4px; /* a card stops clear of the left blur */
+  scroll-padding-inline: 4px; /* snap to the padding, not the edge, so the gap stays */
   scrollbar-width: none;
 }
 .folder-strip::-webkit-scrollbar { display: none; }
