@@ -8,8 +8,6 @@ import {
   Figure,
   ProblemStatement,
   ClipCard,
-  OptionCard,
-  ProsCons,
   PrototypeCard,
   XThread,
   type XPost,
@@ -224,22 +222,6 @@ function Iterations() {
             label="The rejected calculator, as a working prototype"
             hint="Try it: type a price on the keys, press Print, then take the receipt."
           />
-          <div className="mt-[32px] md:mt-[40px]">
-            <OptionCard label="Rejected concept" title="A calculator with real keys">
-              <ProsCons
-                pros={[
-                  "Every calculator is in one dropdown, the same as in the dodo",
-                  "The answer changes as you type, so there is nothing to submit",
-                  "The keys sink and click, and the receipt prints from the top",
-                ]}
-                cons={[
-                  "You go between a screen, a set of fields and a keypad to get one answer",
-                  "The number keys take up space, though you can already type on your keyboard",
-                  "Take the name away and it could belong to any payments company",
-                ]}
-              />
-            </OptionCard>
-          </div>
         </Visual>
       </div>
     </Chapter>

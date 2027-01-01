@@ -624,9 +624,7 @@ export function OptionCard({
   title?: string;
   shipped?: boolean;
   stamp?: string;
-  /** What the media shows. Left out when the option is shown on its own above the card, e.g.
-   *  as a working prototype: the card is then just its name and what worked and what didn't */
-  image?: string;
+  image: string;
   /** An illustration to show in place of the grey stand-in, set whole on the surface colour */
   src?: string;
   /** A clip of the option, played in the case study player */
@@ -641,7 +639,7 @@ export function OptionCard({
       <CardHeader inset kicker={label} title={title} note={note} className={`min-h-[64px] ${shipped ? "pb-[28px] md:pr-[248px]" : ""}`} />
       {/* The stamp is pressed onto the media's top-right corner, half on the work and half
           above it, and the frame takes a small thud as it lands */}
-      {image && <div className="relative">
+      <div className="relative">
         <div className={`cs-pair-media relative overflow-hidden rounded-sm ${shipped ? "stamp-thud" : ""}`}>
           {video ? (
             <Media video={video} poster={poster} label={image} />
@@ -658,7 +656,7 @@ export function OptionCard({
             className="absolute -top-[24px] right-[12px] z-[2] h-[48px] w-auto md:-top-[40px] md:right-[24px] md:h-[80px]"
           />
         )}
-      </div>}
+      </div>
       <div className="mt-[4px]">{children}</div>
     </div>
   );
