@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CaseStudyLayout, { CaseStudySection } from "@/components/CaseStudyLayout";
 import {
-  PostHero,
+  Hero,
   Chapter,
   Copy,
   Visual,
@@ -16,9 +16,11 @@ import {
   Highlight,
 } from "@/components/case-study";
 
-// A side project told as a post, not a case study (Ashmik, 1 Jan 2027): no date, role, team,
-// timeline or button at the top, and no chapter numbers. It opens on the dodo, then what the
-// audit found, the earlier versions, how each problem was fixed, and the replies on X.
+// A side project told as a post (Ashmik, 1 Jan 2027): no date, role, team, timeline or button
+// at the top. The look is the same as every case study: shared hero, chapters and player.
+// It opens on the idea, then what the audit found, the earlier versions, how each problem was
+// fixed, and the replies on X. The final version moves in "The dodo" and nowhere else, so the
+// same screens don't come round again and again.
 // Opened from the Products folder, not listed with the case studies.
 // Facts: dodopayments.com checked 29 Dec 2026; the thread is
 // x.com/Ashmik31/status/2138153112032494033. Replies are word for word and never trimmed.
@@ -49,7 +51,7 @@ const LINK =
 
 function Idea() {
   return (
-    <section id="idea" className="cs-chapter">
+    <Chapter id="idea" num={0} title="What I made, and why a dodo">
       <Copy>
         <p>
           Dodo Payments helps software companies sell online, and its site has a set
@@ -59,9 +61,8 @@ function Idea() {
         </p>
         <p>
           You ask it a question about money, and <Highlight>the dodo prints the answer
-          out of its beak as a receipt</Highlight>. The keys click, the paper
-          chatters on its way out and it tears when you take it, so this one is
-          better with the sound on.
+          out of its beak as a receipt</Highlight>. The keys click, and the
+          paper chatters on its way out and tears when you take it.
         </p>
         <p>
           I designed it and built it as a working prototype with Claude Code, so you
@@ -69,34 +70,10 @@ function Idea() {
           <a href={LIVE} target="_blank" rel="noopener noreferrer" className={LINK}>
             ask the dodo something yourself
           </a>
-          .
+          . It&apos;s better with the sound on.
         </p>
       </Copy>
-      <Visual wide>
-        {/* Two clips, one per screen, so neither has to wait for the other. The columns match
-            the clips' own shapes, which keeps both the same height */}
-        <div className="grid grid-cols-1 items-start gap-[32px] lg:grid-cols-[minmax(0,1420fr)_minmax(0,502fr)] lg:gap-[24px]">
-          <Figure
-            video={clip("desktop")}
-            poster={img("desktop-poster")}
-            ratio={1704 / 1200}
-            sound
-            label="On a desktop"
-            alt="The prototype on a desktop: typing a price of $99, then the dodo printing a receipt that says you keep $92.66"
-          />
-          <div className="mx-auto w-full max-w-[320px] lg:max-w-none">
-            <Figure
-              video={clip("phone")}
-              poster={img("phone-poster")}
-              ratio={914 / 1822}
-              sound
-              label="On a phone"
-              alt="The prototype on a phone: choosing what you keep each month and the dodo printing the receipt, which then opens full size"
-            />
-          </div>
-        </div>
-      </Visual>
-    </section>
+    </Chapter>
   );
 }
 
@@ -104,7 +81,7 @@ const SITE = 1200 / 750;
 
 function Audit() {
   return (
-    <Chapter id="audit" title="What I found when I audited their calculators">
+    <Chapter id="audit" num={1} title="What I found when I audited their calculators">
       <Copy>
         <p>
           I went through the tools on their site, on a desktop and on a phone.{" "}
@@ -200,7 +177,7 @@ function Versions({ items }: { items: { src: string; label: string }[] }) {
 
 function Iterations() {
   return (
-    <Chapter id="versions" title="What I tried before the final one">
+    <Chapter id="versions" num={2} title="What I tried before the final one">
       <Copy>
         <h3>Three first ideas</h3>
         <p>
@@ -259,12 +236,15 @@ const PHONE = 390 / 844;
 
 function Dodo() {
   return (
-    <Chapter id="dodo" title="The dodo became the calculator">
+    <Chapter id="dodo" num={3} title="The dodo became the calculator">
       <Copy>
         <p>
           In the final version the head sits on top and everything you type is inside
           its body, on a desktop and on a phone. <Highlight>Each fix answers the
           problem with the same number</Highlight>.
+        </p>
+        <p>
+          These clips have sound. Press the speaker on one and it stays on.
         </p>
       </Copy>
       <Visual>
@@ -425,7 +405,7 @@ const REPLIES: XPost[] = [
 
 function Replies() {
   return (
-    <Chapter id="replies" title="Then I posted it on X and tagged the founders">
+    <Chapter id="replies" num={4} title="Then I posted it on X and tagged the founders">
       <Copy>
         <p>
           I shared the whole thing as a thread, and they both replied. Rishabh,
@@ -443,13 +423,12 @@ function Replies() {
 export default function DodoPaymentsPage() {
   return (
     <CaseStudyLayout sections={SECTIONS}>
-      <PostHero
-        title="I turned Dodo Payments' calculators into a dodo that prints receipts"
-        image={img("header")}
-        alt="The dodo prototype on a desktop, with a receipt coming out of its beak, beside the same calculator on a phone"
-        width={1800}
-        height={920}
-        background="#EEF1EC"
+      {/* The desktop and phone screens from the last tweet. Set to the right, so a phone shows
+          the phone screen whole */}
+      <Hero
+        title="I turned Dodo Payments’ calculators into a dodo that prints receipts"
+        image={img("hero")}
+        imagePosition="right top"
       />
       <Idea />
       <Audit />

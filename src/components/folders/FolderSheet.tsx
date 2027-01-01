@@ -137,7 +137,7 @@ export default function FolderSheet({ folder, onClosed }: { folder: Folder; onCl
             </button>
           </div>
         </div>
-        <ul data-count={folder.items.length} className="folder-sheet-list m-0 list-none p-0">
+        <ul className="folder-sheet-list m-0 list-none p-0">
           {folder.items.map((item, i) => (
             <li key={item.title} className="folders-rise" style={{ "--i": i + 1 } as React.CSSProperties}>
               <ItemCard item={item} variant="row" />

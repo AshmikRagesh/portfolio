@@ -1,8 +1,8 @@
 // ── Folders ───────────────────────────────────────────────────────────────────
 // The two folders in the home page's "Off the clock." section (components/Folders): the
 // products Ashmik has made (Utter, Dodo Payments, Bella, and Snakes and Ladders) and his articles.
-// A folder holds four items at most; they all come out of the folder when it opens, and all
-// of them fit on screen without scrolling (see .folder-strip in globals.css).
+// They all come out of the folder when it opens, at their full size; what doesn't fit beside
+// the folder is a sideways scroll away (see FolderStrip).
 //
 // The products are placeholders until their details arrive. To fill one in, replace it with
 // an item like this:

@@ -140,7 +140,7 @@ export function Figure({
   video?: string;
   poster?: string;
   narrated?: boolean;
-  /** The clip has sound, turned on by a button on it (see Media) */
+  /** The clip has sound, turned on from its bar (see Media) */
   sound?: boolean;
   /** A clip's width over height, when it isn't 16:9 */
   ratio?: number;
@@ -636,7 +636,7 @@ export function OptionCard({
   src?: string;
   /** A clip of the option, played in the case study player */
   video?: string;
-  /** The clip has sound, turned on by a button on it (see Media) */
+  /** The clip has sound, turned on from its bar (see Media) */
   sound?: boolean;
   poster?: string;
   /** A short line under the title, e.g. how the option scored */

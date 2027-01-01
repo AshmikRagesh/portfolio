@@ -19,8 +19,8 @@ import { claimClipSound, stopClipSound, useClipSound } from "./clipSound";
  *
  * A silent clip plays itself on loop while it's on screen (never with reduced motion, and
  * never again once the reader has paused it); a `narrated` clip waits and plays with sound.
- * A `sound` clip sits between the two: it plays itself silently, with a button on it that
- * turns the sound on for every such clip on the page (see clipSound.ts).
+ * A `sound` clip sits between the two: it plays itself silently, with the volume button in
+ * its bar. Turning it on covers every such clip on the page (see clipSound.ts).
  * The expanded clip picks up where the inline one was, and hands its place back on close.
  * While any clip plays in view, Bella wears her 3D glasses.
  */
@@ -360,7 +360,7 @@ function Player({
       onKeyDown={onKey}
       onPointerMove={wake}
       onPointerLeave={() => setActive(false)}
-      className={`group/player ${sound ? "clip-player" : ""} relative isolate h-full w-full overflow-hidden ${expanded ? "bg-black" : "bg-transparent"} outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grape ${
+      className={`group/player relative isolate h-full w-full overflow-hidden [container-type:inline-size] ${expanded ? "bg-black" : "bg-transparent"} outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grape ${
         shown ? "" : "cursor-none"
       }`}
     >
@@ -419,22 +419,6 @@ function Player({
         )}
       </div>
 
-      {/* The sound is half the point of these clips, so its button stays in view: named while
-          it's off, just the speaker once it's on, or on a clip as narrow as a phone screen */}
-      {sound && (
-        <button
-          type="button"
-          onClick={toggleSound}
-          aria-label={muted ? "Turn sound on" : "Turn sound off"}
-          className={`clip-sound absolute right-[12px] top-[12px] z-[1] flex h-[40px] items-center gap-[8px] rounded-full bg-black/60 font-geist text-[14px] font-medium leading-[20px] text-white ring-1 ring-white/20 backdrop-blur-md transition-[background-color,transform] duration-200 hover:bg-black/75 active:scale-[0.96] motion-reduce:transition-none ${FOCUS} ${
-            muted ? "clip-sound--named" : "w-[40px] justify-center"
-          }`}
-        >
-          {muted ? <SoundOffIcon /> : <SoundOnIcon />}
-          {muted && <span className="clip-sound__label">Turn sound on</span>}
-        </button>
-      )}
-
       {/* Bottom: scrim and control bar */}
       <div
         className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-[8px] pb-[6px] pt-[40px] transition-opacity duration-300 focus-within:opacity-100 motion-reduce:transition-none md:px-[12px] md:pb-[8px] ${
@@ -477,7 +461,8 @@ function Player({
               {muted ? <SoundOffIcon /> : <SoundOnIcon />}
             </button>
           )}
-          <span className="ml-[6px] text-[13px] font-medium tabular-nums text-white/90 max-sm:hidden">
+          {/* A clip as narrow as a phone screen has no room for the time */}
+          <span className="ml-[6px] whitespace-nowrap text-[13px] font-medium tabular-nums text-white/90 max-sm:hidden [@container(max-width:259px)]:hidden">
             {clock(time)} <span className="text-white/50">/ {clock(duration)}</span>
           </span>
           <span className="flex-1" />
@@ -643,7 +628,7 @@ export default function Media({
   poster?: string;
   label: string;
   narrated?: boolean;
-  /** The clip has sound: it plays silently, with a button that turns the sound on */
+  /** The clip has sound: it plays silently, with the volume button in its bar */
   sound?: boolean;
   /** A clip's width over height, when it isn't 16:9, so its space is right before it loads */
   ratio?: number;

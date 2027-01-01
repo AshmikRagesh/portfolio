@@ -2,7 +2,7 @@ import Cta from "@/components/Cta";
 
 /**
  * Case study hero — the case study's image (`image`, cropped to fill; `imagePosition` picks
- * the part to keep) or a grey stand-in until one exists, with the date and optional live
+ * the part to keep) or a grey stand-in until one exists, with the optional date and live
  * link over the title, set left in the reading column over a midnight fade rising from the
  * bottom.
  */
@@ -14,7 +14,8 @@ export default function Hero({
   imagePosition = "center",
 }: {
   title: string;
-  date: string;
+  /** Left out for a side project */
+  date?: string;
   link?: { href: string; label: string };
   image?: string;
   imagePosition?: string;
@@ -56,16 +57,20 @@ export default function Hero({
 
       <div className="cs-column pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-[16px] pb-[40px] md:pb-[56px]">
         {/* Date (and live link) above the title — the context you read first */}
-        <div className="flex flex-wrap items-center gap-[12px]">
-          <span className="whitespace-nowrap rounded-full bg-white px-[18px] py-[10px] font-body text-[16px] leading-[20px] text-heading">
-            {date}
-          </span>
-          {link && (
-            <Cta href={link.href} external size="sm" className="pointer-events-auto">
-              {link.label}
-            </Cta>
-          )}
-        </div>
+        {(date || link) && (
+          <div className="flex flex-wrap items-center gap-[12px]">
+            {date && (
+              <span className="whitespace-nowrap rounded-full bg-white px-[18px] py-[10px] font-body text-[16px] leading-[20px] text-heading">
+                {date}
+              </span>
+            )}
+            {link && (
+              <Cta href={link.href} external size="sm" className="pointer-events-auto">
+                {link.label}
+              </Cta>
+            )}
+          </div>
+        )}
         <h1 className="text-balance text-left font-heading text-h1-md font-normal text-white [text-shadow:0_2px_24px_rgba(18,2,15,0.4)] md:text-h1-lg">
           {title}
         </h1>

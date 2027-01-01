@@ -8,7 +8,7 @@
 // Tablets and up (side by side, portrait):
 //   Hover    the folder lifts off its shadow, the cover swings a little on its left edge
 //            and the sheets slide out to the right.
-//   Open     a click swings the cover wide, its items (four at most) slide out from under
+//   Open     a click swings the cover wide, its items slide out from under
 //            it one after another, and the folders after it glide over to make room (FLIP).
 //            Each item links straight to it; clicking the folder again tucks them back in.
 // Phones (stacked, landscape):
@@ -26,7 +26,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { folders } from "@/content/folders";
 import FolderArt, { countLabel } from "./FolderArt";
 import FolderSheet from "./FolderSheet";
-import ItemCard from "./ItemCard";
+import FolderStrip from "./FolderStrip";
 import { glide, isPhone, measure, reducedMotion, type Rects } from "./motion";
 
 // How long the items take to tuck back in before the folder closes
@@ -122,7 +122,6 @@ export default function Folders() {
       <ul ref={shelfRef} data-instant={instant ? "" : undefined} className="folders folders-shelf m-0 list-none p-0">
         {folders.map((f) => {
           const isOpen = open === f.id;
-          const n = f.items.length;
           return (
             <li key={f.id} data-flip={f.id} className="folder-slot" data-open={isOpen ? "" : undefined}>
               <button
@@ -140,19 +139,7 @@ export default function Folders() {
               >
                 <FolderArt folder={f} />
               </button>
-              {isOpen && (
-                <div
-                  id={`folder-${f.id}`}
-                  className="folder-strip"
-                  data-count={n}
-                  data-leaving={leaving === f.id ? "" : undefined}
-                  style={{ "--n": n } as React.CSSProperties}
-                >
-                  {f.items.map((item, i) => (
-                    <ItemCard key={item.title} item={item} className="folder-strip-item" style={{ "--i": i } as React.CSSProperties} />
-                  ))}
-                </div>
-              )}
+              {isOpen && <FolderStrip folder={f} leaving={leaving === f.id} />}
             </li>
           );
         })}

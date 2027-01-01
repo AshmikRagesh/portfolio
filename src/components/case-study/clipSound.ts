@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Sound for clips that play silently first (Media's `sound`). Browsers only let a page make
- * noise once the reader has asked for it, so these clips start muted with a "Turn sound on"
- * button. One press covers the page: from then on the clip that comes into view is the one
+ * noise once the reader has asked for it, so these clips start muted, with the
+ * volume button in their bar. One press covers the page: from then on the clip that comes into view is the one
  * heard, and only ever one at a time. Nothing is remembered between visits.
  */
 let on = false;
