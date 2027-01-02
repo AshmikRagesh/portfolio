@@ -22,11 +22,21 @@ export type LockedCase = {
   open: string[]; // exact paths that stay public (the cover)
 };
 
-// None right now: every case study is open. To lock one, add it here and list its page and
-// asset folders in middleware.ts:
-//   "my-case": { title, cover, coverAlt, env: "MY_CASE_PASSWORD",
-//     assets: ["/images/my-case/", "/videos/my-case/"], open: ["/images/my-case/cover.webp"] },
-export const LOCKED: Record<string, LockedCase> = {};
+// To lock another one, add it here and list its page and asset folders in middleware.ts.
+export const LOCKED: Record<string, LockedCase> = {
+  "tcs-search": {
+    title: "From every trip at once to just the few that fit: search filters for TCS",
+    cover: "/images/tcs-search/cover.webp",
+    coverAlt: "TCS World Travel search results for Japan, with a result count and tabs for expeditions, destinations and guides",
+    // Set TCS_SEARCH_PASSWORD in Vercel to keep it private: the repo is public, so the
+    // fallback (the agreed password) is readable by anyone
+    env: "TCS_SEARCH_PASSWORD",
+    fallback: "tcs search",
+    assets: ["/images/tcs-search/", "/videos/tcs-search/"],
+    // the home page card: its cover, and the 10s filter loop with its first frame
+    open: ["/images/tcs-search/cover.webp", "/images/tcs-search/card-poster.webp", "/videos/tcs-search/card.mp4"],
+  },
+};
 
 export const MAX_AGE = 60 * 60 * 24 * 30; // a month
 
@@ -47,9 +57,9 @@ export function lockedPath(path: string): { slug: string; kind: "page" | "asset"
 
 const encoder = new TextEncoder();
 
-/** Passwords are forgiving about case and spaces: "TCS search", "tcs search" and
+/** Passwords are forgiving about case, spaces and hyphens: "TCS search", "tcs-search" and
  *  "tcssearch" all match. */
-const loose = (password: string) => password.toLowerCase().replace(/\s+/g, "");
+const loose = (password: string) => password.toLowerCase().replace(/[\s-]+/g, "");
 
 export async function tokenFor(slug: string, password: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", encoder.encode(loose(password)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);

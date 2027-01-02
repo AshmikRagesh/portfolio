@@ -18,6 +18,19 @@ const nextConfig: NextConfig = {
   // A dev server can build into its own folder (NEXT_DIST_DIR=.next-preview), so two servers
   // running from this folder don't overwrite each other's build cache. Vercel uses .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The image resizer reads and caches files without checking a case study's password, so it
+  // never touches a locked folder (lib/caseLock), apart from the two images on its home card.
+  // Folder names with encoded characters are refused, so the name can't be disguised
+  images: {
+    localPatterns: [
+      { pathname: "/!(images|*%*)/**" },
+      { pathname: "/*" },
+      { pathname: "/images/*" },
+      { pathname: "/images/!(tcs-search|*%*)/**" },
+      { pathname: "/images/tcs-search/cover.webp" },
+      { pathname: "/images/tcs-search/card-poster.webp" },
+    ],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: baseHeaders },
