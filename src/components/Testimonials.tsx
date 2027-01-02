@@ -22,7 +22,7 @@ export default async function Testimonials() {
   // reach the page only when featured into the big row from the inbox
   const { featured } = await getGuestbook();
   return (
-    <section aria-labelledby="testimonials-heading" className="section-spacing bg-background">
+    <section aria-labelledby="testimonials-heading" className="section-spacing">
       {/* A full-width band of blackcurrant with the footer's paper tooth; the content keeps
           the shared container and its inset */}
       <div className="relative w-full bg-primary py-10 text-white md:py-14 lg:py-20">

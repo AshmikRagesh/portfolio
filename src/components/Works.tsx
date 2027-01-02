@@ -9,8 +9,7 @@ import { EMAIL } from "@/lib/contact";
 import { LockKeyhole, Mail } from "lucide-react";
 import { CtaPill } from "@/components/Cta";
 import NdaStamp from "@/components/NdaStamp";
-import PixelClouds from "@/components/PixelClouds";
-import { featuredWorks, roomFor, type FeaturedWork } from "@/content/works";
+import { featuredWorks, type FeaturedWork } from "@/content/works";
 
 // ── Card video ────────────────────────────────────────────────────────────────
 // A short muted loop over the card's image, which is the loop's first frame, so nothing
@@ -34,13 +33,11 @@ function CardVideo({ src, className }: { src: string; className: string }) {
 }
 
 // ── Featured card ─────────────────────────────────────────────────────────────
-// A soft grey card in two parts with the same padding all round: the words and the work.
+// A pale card with stepped pixel corners, in two parts with the same padding all round: the words and the work.
 // The words read in one order on every card: the title in the heading serif, a line about it (lead, 18/28 from md), and a pill "Read case study"
 // pinned to the foot. Flagships sit side by side from lg (words 0.82fr, image 1.18fr); every
 // card image keeps one fixed aspect; the smaller pair always stack.
-// Hovering the card rolls pink pixel clouds (grey for NDA works) in round the image, and
-// turns the pill grape as it makes room for an arrow
-// circle (see .work-cta). NDA works grey their image and take a stamp while hovered.
+// Hovering the card zooms its image a touch and turns the button blackcurrant (see .work-cta). NDA works grey their image and take a stamp while hovered.
 // NDA media keep their colour until the card is hovered or focused, then turn grey under the
 // stamp; on touch screens (no hover) they turn grey when the stamp lands on scroll-in
 const NDA_GREY =
@@ -74,7 +71,7 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
   // Locked works: unlock to read. NDA works can't be shown, so the card asks for access by email.
   // Both greyed, as they can't simply be opened.
   const cta = locked ? (
-    // Short, so it fits a phone-width card; the lock slides out in the circle on hover
+    // Short, so it fits a phone-width card; the lock sits beside the label
     <CtaPill muted icon={<LockKeyhole size={18} strokeWidth={2} />}>
       <span className="sr-only">Locked: </span>
       Read case study
@@ -103,7 +100,8 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
             }
           : undefined
       }
-      className={`work-card group relative grid h-full min-w-0 rounded-xl text-heading ${
+      data-guides=""
+      className={`work-card group relative grid h-full min-w-0 text-heading ${
         isFlagship
           ? "grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:grid-rows-1"
           : // The smaller pair share three rows (title, words + pill, image) through a subgrid, so
@@ -141,7 +139,7 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
       <div className={`flex min-w-0 items-center ${pad}`}>
         <div className="relative w-full">
           <div
-            className={`work-media relative aspect-[1071/608] overflow-hidden rounded-lg bg-placeholder ${work.nda ? "stamp-thud" : ""}`}
+            className={`work-media pixel-cut relative aspect-[1071/608] overflow-hidden bg-placeholder ${work.nda ? "stamp-thud" : ""}`}
           >
             {/* With a loop, the image is its first frame (lazy and resized like any card image), so
                 the video takes over without a jump and no separate poster has to load */}
@@ -154,9 +152,6 @@ export function FeaturedCard({ work }: { work: FeaturedWork }) {
               className={`work-media__img object-cover ${work.nda ? NDA_GREY : ""}`}
             />
             {work.video && <CardVideo src={work.video} className={`work-media__img absolute inset-0 h-full w-full object-cover ${work.nda ? NDA_GREY : ""}`} />}
-
-            {/* Pixel clouds roll in round the image's edges on hover: pink, or grey for NDA */}
-            <PixelClouds seed={Number(roomFor(work))} palette={work.nda ? "grey" : "brand"} className="z-[1]" />
 
             {/* NDA: while the card is hovered or focused the image greys and the stamp presses
                 down in the centre; it lifts off after (on touch: stamps on scroll-in, stays) */}
@@ -190,7 +185,7 @@ export default function Works() {
     <section
       id="works"
       aria-labelledby="works-heading"
-      className="page-container section-spacing scroll-mt-20 bg-background"
+      className="page-container section-spacing scroll-mt-20"
     >
       <div className="w-full">
         {/* Header */}

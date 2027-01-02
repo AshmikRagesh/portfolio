@@ -14,6 +14,7 @@ import SoundLayer from "@/components/SoundLayer";
 import PageTransition from "@/components/PageTransition";
 import OwnerBadge from "@/components/OwnerBadge";
 import Cursor from "@/components/Cursor";
+import PixelPress from "@/components/PixelPress";
 
 export default function GlobalLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -32,6 +33,8 @@ export default function GlobalLayout({ children }: { children: ReactNode }) {
       <TabPresence />
       {/* The DS interface sounds: ticks on links, notes on bars, a page-turn between pages */}
       <SoundLayer />
+      {/* Pressing any CTA sends a wave of pixels across it */}
+      <PixelPress />
       <PageTransition />
       <BellaDirector />
       {/* The navbar and footer bells take turns — only one is up at a time */}
