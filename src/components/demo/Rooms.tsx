@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { featuredWorks, type FeaturedWork } from "@/content/works";
+import { featuredWorks, isLocked, type FeaturedWork } from "@/content/works";
 
 // Works, re-dressed as rooms. Same card layout as the live Works section, plus:
 //   • a room key fob that swings on hover
@@ -95,7 +95,8 @@ function RoomCard({ work, room, stayed, onEnter }: { work: FeaturedWork; room: s
 }
 
 export default function Rooms({ stamps, onStamp }: { stamps: string[]; onStamp: (room: string) => void }) {
-  const withRooms = featuredWorks.map((work, i) => ({ work, room: ROOM_NUMBERS[i] }));
+  // Password-locked works (lib/caseLock) are left out: the home page card is their only way in
+  const withRooms = featuredWorks.map((work, i) => ({ work, room: ROOM_NUMBERS[i] })).filter(({ work }) => !isLocked(work));
   const card = ({ work, room }: (typeof withRooms)[number]) => (
     <RoomCard key={room} work={work} room={room} stayed={stamps.includes(room)} onEnter={() => onStamp(room)} />
   );

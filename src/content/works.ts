@@ -25,8 +25,8 @@ export interface FeaturedWork {
   layout: FeaturedLayout;
 }
 
-// Four case studies, all open, one flagship row each: Helix, insurance, TCS search and
-// Find a Trip. Each description is one line: what changed for whom, and why it matters; no
+// Four case studies, one flagship row each: Helix, insurance, TCS search (locked behind a
+// password) and Find a Trip. Each description is one line: what changed for whom, and why it matters; no
 // build details.
 export const artemisInsurance: FeaturedWork = {
   type: "Case study",
@@ -67,7 +67,8 @@ export const featuredWorks: FeaturedWork[] = [
     video: "/videos/tcs-search/card.mp4",
     poster: "/images/tcs-search/card-poster.webp",
     imageAlt: "TCS World Travel search results for Japan, with a result count and tabs for expeditions, destinations and guides",
-    href: "/works/tcs-search",
+    href: "/works/tcs-search", // password-locked (lib/caseLock)
+    nda: true, // under NDA: the stamp presses down on the greyed media on first hover
     layout: "flagship",
   },
   {
@@ -147,7 +148,7 @@ export const roomFor = (work: FeaturedWork) => String(101 + Math.max(0, featured
 // page and wrapping round to the start; a page that isn't listed leads to the first ones.
 // Password-locked case studies (lib/caseLock) are never offered: the home page card is the
 // only way in, so no other page links to them.
-const isLocked = (w: FeaturedWork) => w.href.startsWith("/works/") && w.href.slice(7) in LOCKED;
+export const isLocked = (w: FeaturedWork) => w.href.startsWith("/works/") && w.href.slice(7) in LOCKED;
 export function nextWorks(href: string, count = 2): FeaturedWork[] {
   const pages = featuredWorks.filter((w) => w.href !== "#");
   const i = pages.findIndex((w) => w.href === href);
