@@ -73,19 +73,20 @@ export function normaliseLinkedIn(raw: string) {
 // ── Hand-picked notes ─────────────────────────────────────────────────────────
 // They live here, not in storage, so a fresh database still has a guestbook. They're
 // featured until the inbox picks other notes for the big row; then they show as slips.
+// Each keeps the point its writer made on Ashmik's earlier portfolio, reworded by Ashmik.
+// TODO: get each writer's okay on the new wording.
 // The signature strokes are drawn to read as each name, not their real signatures.
 export const HOUSE_NOTES: GuestNote[] = [
   {
-    id: "house-amlan",
-    text: "His ability to take full ownership, navigate tough situations, and apply his solid design-system expertise makes him stand out. He leads with clarity, confidence, and accountability.",
-    name: "Amlan Mukherjee",
-    role: "Ex-Design Manager, Travelopia",
-    relation: "manager",
+    id: "house-sneha",
+    text: "I've worked with Ashmik on several projects now, and each time the designs came back better than I'd pictured. He's a pleasure to work with.",
+    name: "Sneha PK",
+    role: "Senior Visual Designer, Meesho",
+    relation: "colleague",
     link: "",
     signature: [
-      "M10 56C16 42 22 26 30 12C31 24 33 40 36 54C30 44 22 40 16 42C24 40 34 42 42 46C44 42 46 40 48 42C49 46 48 52 48 54C50 46 53 41 56 42C58 44 57 50 58 54C62 44 68 28 70 18C71 14 67 14 66 22C65 32 66 46 70 54C72 50 72 46 76 44C80 43 81 50 78 53C76 55 73 52 76 48C78 46 80 50 82 54C84 48 86 44 89 44C92 44 91 50 94 54",
-      "M104 54C106 40 108 26 110 14C113 26 116 36 118 42C122 32 126 22 130 14C130 28 130 42 132 54C134 48 135 44 137 46C138 50 139 54 142 52C144 50 145 46 146 44C146 48 147 52 150 54C154 46 156 34 158 24",
-      "M12 64C50 60 100 60 160 50",
+      "M40 16C36 11 26 11 21 17C16 25 30 30 34 36C38 44 31 54 21 54C15 54 12 50 14 46",
+      "M36 54C38 48 40 44 43 45C46 46 45 52 47 54C50 52 56 48 56 44C56 41 51 41 50 46C49 52 54 55 60 52C64 44 68 30 70 18C70 14 66 15 66 22C66 32 66 46 67 54C69 48 72 44 75 45C78 46 77 52 80 54C82 50 84 46 88 45C92 44 92 52 89 54C86 55 84 51 88 48C90 47 92 51 96 54C112 50 132 44 154 34",
     ],
     createdAt: 0,
     status: "approved",
@@ -93,16 +94,14 @@ export const HOUSE_NOTES: GuestNote[] = [
     house: true,
   },
   {
-    id: "house-muzammil",
-    text: "Ashmik designs with the components we already have and builds the flow himself, so his handoff is close to finished code. We spend our time shipping it, not decoding it.",
-    name: "Muzammil Osman",
-    role: "Software Engineer, Travelopia",
+    id: "house-meera",
+    text: "The first thing you notice is how good Ashmik's designs look. Then you use them, and you can tell he was thinking about you the whole time.",
+    name: "Meera",
+    role: "Graphic Designer, Flipkart",
     relation: "colleague",
     link: "",
     signature: [
-      "M10 54C12 40 14 26 16 14C20 26 23 36 26 44C30 34 34 22 38 14C38 28 38 42 40 54C42 48 44 44 46 44C46 48 46 52 49 54C52 52 54 48 55 44C55 48 56 52 59 54C62 50 64 46 68 44C66 44 64 44 62 45C66 47 69 50 66 54C64 56 62 55 63 53C66 52 68 50 72 46C70 44 67 49 69 53C71 55 75 50 76 45C76 49 77 52 80 54C81 50 83 46 85 44C87 46 86 50 87 54C88 49 90 45 92 44C94 46 93 50 94 54C95 49 97 45 99 44C101 46 100 50 102 54C103 49 105 45 107 44C109 46 108 50 109 54C110 49 112 45 114 44C116 46 115 50 117 54C119 50 120 47 121 44C121 48 121 52 124 54C126 50 128 47 129 44C129 48 129 52 132 54C136 46 139 32 141 20C142 14 138 14 137 22C136 32 137 46 140 54C146 52 152 48 158 44",
-      "M120.5 37l1.2 0.6",
-      "M128.5 37l1.2 0.6",
+      "M10 54C12 40 14 26 16 14C20 26 23 36 26 44C30 34 34 22 38 14C38 28 38 42 40 54C46 52 52 48 52 44C52 41 47 41 46 46C45 52 50 55 56 52C62 52 68 48 68 44C68 41 63 41 62 46C61 52 66 55 72 52C75 49 77 46 78 43C79 46 82 46 85 45C83 48 83 54 87 54C89 50 91 46 95 45C99 44 99 52 96 54C93 55 91 51 95 48C97 47 99 51 103 54C119 50 136 45 152 36",
       "M12 64C50 60 100 60 158 50",
     ],
     createdAt: 0,
@@ -111,16 +110,14 @@ export const HOUSE_NOTES: GuestNote[] = [
     house: true,
   },
   {
-    id: "house-anish",
-    text: "Ashmik turns a rough brief into a flow the team can actually build, and every design decision comes with a reason.",
-    name: "Anish",
-    role: "Product Manager, Enchanting Travels",
+    id: "house-akshay",
+    text: "I'm a banker, not a designer, but I know good work when I see it. Ashmik's has impressed me every single time, and he's great to work with.",
+    name: "Akshay",
+    role: "Investment Banker, Goldman Sachs",
     relation: "colleague",
     link: "",
     signature: [
-      "M10 56C16 42 22 26 30 12C31 24 33 40 36 54C30 44 22 40 16 42C24 40 34 42 42 46C44 42 46 40 48 42C50 45 49 52 50 54C52 50 54 46 56 45C56 49 56 52 59 54C61 52 63 49 65 46C69 48 69 52 65 54C63 55 61 54 62 52C66 54 70 50 72 42C74 32 76 24 78 18C78 14 74 15 74 22C74 32 74 46 75 54C77 48 80 44 83 45C86 46 85 52 88 54C100 52 116 46 130 40",
-      "M56 36l1.2 0.6",
-      "M12 64C50 60 100 60 158 50",
+      "M10 56C16 42 22 26 30 12C31 24 33 40 36 54C30 44 22 40 16 42C24 40 34 42 42 46C46 38 49 26 50 18C50 14 46 15 46 22C46 32 46 46 47 54C49 48 52 43 56 43C59 44 57 49 49 50C54 50 57 54 61 54C65 50 68 46 70 42C71 46 75 51 71 54C68 56 65 54 66 52C72 54 76 50 78 46C82 38 84 28 85 18C85 14 81 15 81 22C81 32 81 46 82 54C84 48 87 44 90 45C93 46 92 52 95 54C97 50 99 46 103 45C107 44 107 52 104 54C101 55 99 51 103 48C105 47 107 51 110 54C113 51 114 47 115 44C115 50 117 54 121 53C124 51 126 47 127 44C127 54 126 66 120 68C114 69 116 60 126 55C138 51 148 45 158 36",
     ],
     createdAt: 0,
     status: "approved",

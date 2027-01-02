@@ -137,13 +137,24 @@ export async function deleteNote(id: string) {
   ]);
 }
 
+/** A saved pick can name a hand-picked note that's since left the code. A current one that
+ *  isn't already in the row takes its place, so the row never shows a gap. */
+function replaceRetired(ids: string[]) {
+  const spare = DEFAULT_FEATURED.filter((d) => !ids.includes(d));
+  return ids.flatMap((id) => {
+    if (!id.startsWith("house-") || HOUSE_NOTES.some((n) => n.id === id)) return [id];
+    const next = spare.shift();
+    return next ? [next] : [];
+  });
+}
+
 export async function getFeaturedIds(): Promise<string[]> {
   if (!storeConfigured) return memory.featured ?? DEFAULT_FEATURED;
   const [{ result }] = await pipeline([["GET", `${GB_NS}:featured`]]);
   if (result === null) return DEFAULT_FEATURED;
   try {
     const ids = JSON.parse(result);
-    return Array.isArray(ids) ? ids.filter((i): i is string => typeof i === "string" && ID_RE.test(i)) : DEFAULT_FEATURED;
+    return Array.isArray(ids) ? replaceRetired(ids.filter((i): i is string => typeof i === "string" && ID_RE.test(i))) : DEFAULT_FEATURED;
   } catch {
     return DEFAULT_FEATURED;
   }
@@ -179,5 +190,6 @@ async function readGuestbook(): Promise<{ featured: PublicNote[]; slips: PublicN
   return { featured: featured.map(toPublic), slips: slips.map(toPublic) };
 }
 
-/** Cached for the home page; revalidated by tag whenever the inbox changes something */
-export const getGuestbook = unstable_cache(readGuestbook, ["guestbook"], { tags: [GUESTBOOK_TAG], revalidate: 3600 });
+/** Cached for the home page; revalidated by tag whenever the inbox changes something. The
+ *  hand-picked notes are part of the key, so a release that changes them shows at once. */
+export const getGuestbook = unstable_cache(readGuestbook, ["guestbook", JSON.stringify(HOUSE_NOTES.map(toPublic))], { tags: [GUESTBOOK_TAG], revalidate: 3600 });
