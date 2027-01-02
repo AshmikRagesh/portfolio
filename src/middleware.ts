@@ -13,7 +13,15 @@ export async function middleware(request: NextRequest) {
     return res;
   }
 
-  const hit = lockedPath(pathname);
+  // Decoded first, so an address written as /images/%74cs-search/… is caught too
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname).replace(/\/{2,}/g, "/");
+  } catch {
+    return new NextResponse(null, { status: 400 });
+  }
+
+  const hit = lockedPath(path);
   if (!hit) return NextResponse.next();
 
   if (await isUnlocked(hit.slug, request.cookies.get(cookieName(hit.slug))?.value)) {
@@ -35,5 +43,9 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // The internal password route, then one entry per locked case study in lib/caseLock
   // (its page, plus any asset folders)
-  matcher: ["/locked", "/locked/:path*"],
+  matcher: [
+    "/locked", "/locked/:path*", "/works/tcs-search", "/works/tcs-search/:path*", "/images/tcs-search/:path*", "/videos/tcs-search/:path*",
+    // any address with encoded characters, which the patterns above would miss
+    "/(.*%.*)",
+  ],
 };

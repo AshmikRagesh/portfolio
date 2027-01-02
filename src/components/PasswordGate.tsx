@@ -245,7 +245,12 @@ const PasswordGate = forwardRef<PasswordGateHandle, Props>(function PasswordGate
             tabIndex={-1}
             aria-hidden="true"
             data-resting={resting || undefined}
-            style={{ transform: `translate(${pillPos.x}px, ${pillPos.y}px) translate(-50%, -50%)` }}
+            // At rest it's placed by CSS, so it sits right from the first paint and at any width
+            style={
+              resting
+                ? { top: "auto", bottom: EDGE, left: "50%", transform: "translateX(-50%)" }
+                : { transform: `translate(${pillPos.x}px, ${pillPos.y}px) translate(-50%, -50%)` }
+            }
           >
             <LockKeyhole size={16} strokeWidth={2} aria-hidden="true" />
             Enter password
